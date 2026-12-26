@@ -33,6 +33,7 @@ review of 2026-12-25.
 
 - **Module 18's quiz** numbered two questions as 6. Its answers were right for the correct numbers.
 - **Six module pages** linked to their lab with a path that was wrong on GitHub.
+- **Four Brown Belt labs** linked to a part of the theory that doesn't exist. The new check found them.
 
 ## Verification Strategy
 
@@ -46,6 +47,6 @@ review of 2026-12-25.
 
 ## Not checked
 
-- Whether the quiz questions are good. Some answers are much longer than the other options, which
-  gives them away in another manner.
+- Whether the quiz questions are good. The right answer is the longest option in 120 of the 164
+  questions, which gives it away in another manner.
 - The practice questions in the labs, and in Module 0. They list our answers under the questions.
