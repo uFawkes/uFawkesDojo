@@ -976,40 +976,92 @@ sum(rate(argocd_app_sync_failed_total[7d])) / sum(rate(argocd_app_sync_total[7d]
 
 ### Quiz Questions
 
-1. **What are the four GitOps principles?**
+#### Question 1
 
-   - [ ] Push-based, Manual, Versioned, Automated
-   - [x] Declarative, Versioned, Pulled, Reconciled
-   - [ ] Scripted, Immutable, Pushed, Monitored
+**What are the four GitOps principles?**
 
-2. **Which sync policy enforces Git as the single source of truth?**
+- A) Push-based, Manual, Versioned, Automated
+- B) Declarative, Versioned, Pulled, Reconciled
+- C) Scripted, Immutable, Pushed, Monitored
 
-   - [ ] Automated
-   - [ ] Automated with Prune
-   - [x] Automated with Self-Heal
-   - [ ] Manual
+<details>
+<summary>Show answer</summary>
 
-3. **What happens when you enable `prune: true`?**
+**Answer: B**
 
-   - [ ] ArgoCD removes old versions from Git
-   - [x] ArgoCD deletes resources removed from Git
-   - [ ] ArgoCD archives deleted resources
-   - [ ] Nothing, it's a deprecated option
+</details>
 
-4. **How does GitOps improve Lead Time for Changes?**
+---
 
-   - [ ] By requiring manual approval
-   - [x] By automating deployment from Git commits
-   - [ ] By adding more testing
-   - [ ] By using faster servers
+#### Question 2
 
-5. **What is the purpose of ArgoCD Projects?**
-   - [ ] Organize Git repositories
-   - [x] Implement multi-tenancy and access control
-   - [ ] Store application secrets
-   - [ ] Generate Kubernetes manifests
+**Which sync policy enforces Git as the single source of truth?**
 
-**Answers**: 1-B, 2-C, 3-B, 4-B, 5-B
+- A) Automated
+- B) Automated with Prune
+- C) Automated with Self-Heal
+- D) Manual
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
+
+---
+
+#### Question 3
+
+**What happens when you enable `prune: true`?**
+
+- A) ArgoCD removes old versions from Git
+- B) ArgoCD deletes resources removed from Git
+- C) ArgoCD archives deleted resources
+- D) Nothing, it's a deprecated option
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 4
+
+**How does GitOps improve Lead Time for Changes?**
+
+- A) By requiring manual approval
+- B) By automating deployment from Git commits
+- C) By adding more testing
+- D) By using faster servers
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 5
+
+**What is the purpose of ArgoCD Projects?**
+
+- A) Organize Git repositories
+- B) Implement multi-tenancy and access control
+- C) Store application secrets
+- D) Generate Kubernetes manifests
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
 
 ---
 

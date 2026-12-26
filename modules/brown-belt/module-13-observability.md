@@ -152,7 +152,7 @@ You'll deploy the uFawkesObs stack, explore the pre-built observability componen
 **Difficulty**: Advanced
 **Prerequisites**: Modules 9-12 complete, uFawkesObs v1.0.1 running locally
 
-➡️ **[Lab 01: Observability Stack with uFawkesObs](brown-belt/module-13-observability/lab-01/instructions.md)**
+➡️ **[Lab 01: Observability Stack with uFawkesObs](../../brown-belt/module-13-observability/lab-01/instructions.md)**
 
 This lab walks you through:
 1. Deploying the uFawkesObs stack with `make up`
@@ -177,12 +177,19 @@ This lab walks you through:
 
 **What are the three pillars of observability?**
 
-- [ ] A) Metrics, Alerts, Dashboards
-- [ ] B) CPU, Memory, Disk
-- [x] C) Metrics, Logs, Traces
-- [ ] D) Prometheus, Grafana, Loki
+- A) Metrics, Alerts, Dashboards
+- B) CPU, Memory, Disk
+- C) Metrics, Logs, Traces
+- D) Prometheus, Grafana, Loki
 
-**Explanation**: The three pillars are **Metrics** (numerical measurements), **Logs** (event records), and **Traces** (request flows).
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The three pillars are **Metrics** (numerical measurements), **Logs** (event records), and **Traces** (request flows).
+
+</details>
 
 ---
 
@@ -190,12 +197,19 @@ This lab walks you through:
 
 **In uFawkesObs, which component collects container logs and forwards them to Loki?**
 
-- [ ] A) Promtail
-- [ ] B) Fluent Bit
-- [x] C) Alloy
-- [ ] D) Promtail
+- A) Promtail
+- B) Fluent Bit
+- C) Alloy
+- D) Promtail
 
-**Explanation**: **Alloy** (Grafana Alloy) replaces Promtail as the log collector in uFawkesObs, scraping Docker container logs and forwarding to Loki.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+**Alloy** (Grafana Alloy) replaces Promtail as the log collector in uFawkesObs, scraping Docker container logs and forwarding to Loki.
+
+</details>
 
 ---
 
@@ -203,12 +217,19 @@ This lab walks you through:
 
 **Which component receives OTLP telemetry and routes it to Prometheus, Loki, and Tempo?**
 
-- [ ] A) Prometheus
-- [ ] B) Grafana
-- [x] C) OpenTelemetry Collector
-- [ ] D) Alertmanager
+- A) Prometheus
+- B) Grafana
+- C) OpenTelemetry Collector
+- D) Alertmanager
 
-**Explanation**: The **OpenTelemetry Collector** receives OTLP telemetry (metrics, logs, traces) and routes them to the appropriate backend.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The **OpenTelemetry Collector** receives OTLP telemetry (metrics, logs, traces) and routes them to the appropriate backend.
+
+</details>
 
 ---
 
@@ -216,12 +237,19 @@ This lab walks you through:
 
 **What query language does Loki use?**
 
-- [ ] A) PromQL
-- [ ] B) SQL
-- [x] C) LogQL
-- [ ] D) TraceQL
+- A) PromQL
+- B) SQL
+- C) LogQL
+- D) TraceQL
 
-**Explanation**: **LogQL** is Loki's query language for filtering and aggregating logs.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+**LogQL** is Loki's query language for filtering and aggregating logs.
+
+</details>
 
 ---
 
@@ -229,12 +257,19 @@ This lab walks you through:
 
 **In uFawkesObs, how do you enable the DORA metrics profile?**
 
-- [ ] A) Set environment variable DORA_ENABLED=true
-- [x] B) Run `make up-dora`
-- [ ] C) Deploy separate DORA stack
-- [ ] D) Configure in Grafana UI
+- A) Set environment variable DORA_ENABLED=true
+- B) Run `make up-dora`
+- C) Deploy separate DORA stack
+- D) Configure in Grafana UI
 
-**Explanation**: Run **`make up-dora`** to start the stack with the DORA profile — the core observability stack plus **dora-api**, which receives events and computes the DORA metrics in-process (self-contained, SQLite).
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Run **`make up-dora`** to start the stack with the DORA profile — the core observability stack plus **dora-api**, which receives events and computes the DORA metrics in-process (self-contained, SQLite).
+
+</details>
 
 ---
 
@@ -242,12 +277,19 @@ This lab walks you through:
 
 **Which component handles alert routing and notification delivery?**
 
-- [ ] A) Prometheus
-- [ ] B) Grafana
-- [x] C) Alertmanager
-- [ ] D) Loki
+- A) Prometheus
+- B) Grafana
+- C) Alertmanager
+- D) Loki
 
-**Explanation**: **Alertmanager** receives alerts from Prometheus, deduplicates, groups, and routes them to receivers (Slack, PagerDuty, email, etc.).
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+**Alertmanager** receives alerts from Prometheus, deduplicates, groups, and routes them to receivers (Slack, PagerDuty, email, etc.).
+
+</details>
 
 ---
 
@@ -255,12 +297,19 @@ This lab walks you through:
 
 **What is the key difference between metrics and logs?**
 
-- [ ] A) Metrics are faster
-- [ ] B) Logs are cheaper
-- [x] C) Metrics are aggregated; logs are event records
-- [ ] D) Logs are real-time
+- A) Metrics are faster
+- B) Logs are cheaper
+- C) Metrics are aggregated; logs are event records
+- D) Logs are real-time
 
-**Explanation**: **Metrics** are pre-aggregated numerical measurements; **logs** are discrete event records with full context.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+**Metrics** are pre-aggregated numerical measurements; **logs** are discrete event records with full context.
+
+</details>
 
 ---
 
@@ -268,12 +317,19 @@ This lab walks you through:
 
 **How do you query logs in Grafana when using Loki as a datasource?**
 
-- [ ] A) PromQL
-- [ ] B) SQL
-- [x] C) LogQL
-- [ ] D) TraceQL
+- A) PromQL
+- B) SQL
+- C) LogQL
+- D) TraceQL
 
-**Explanation**: Use **LogQL** (Loki Query Language) to filter, parse, and aggregate logs in Grafana Explore.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Use **LogQL** (Loki Query Language) to filter, parse, and aggregate logs in Grafana Explore.
+
+</details>
 
 ---
 
@@ -281,12 +337,19 @@ This lab walks you through:
 
 **What is the purpose of the OTel Collector in uFawkesObs?**
 
-- [ ] A) Store metrics
-- [ ] B) Visualize dashboards
-- [x] C) Receive OTLP telemetry and route to Prometheus, Loki, Tempo
-- [ ] D) Send alerts
+- A) Store metrics
+- B) Visualize dashboards
+- C) Receive OTLP telemetry and route to Prometheus, Loki, Tempo
+- D) Send alerts
 
-**Explanation**: The **OTel Collector** receives OTLP telemetry (metrics, logs, traces) and routes them to Prometheus (metrics), Loki (logs), Tempo (traces).
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The **OTel Collector** receives OTLP telemetry (metrics, logs, traces) and routes them to Prometheus (metrics), Loki (logs), Tempo (traces).
+
+</details>
 
 ---
 
@@ -294,12 +357,19 @@ This lab walks you through:
 
 **How do you enable the DORA metrics profile in uFawkesObs?**
 
-- [ ] A) Set DORA_ENABLED=true in .env
-- [x] B) Run `make up-dora`
-- [ ] C) Deploy separate DORA stack
-- [ ] D) Configure in Grafana
+- A) Set DORA_ENABLED=true in .env
+- B) Run `make up-dora`
+- C) Deploy separate DORA stack
+- D) Configure in Grafana
 
-**Explanation**: Run **`make up-dora`** to start the stack with the DORA profile — the core stack plus **dora-api** (self-contained, SQLite-only), which receives events and computes the DORA metrics in-process.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Run **`make up-dora`** to start the stack with the DORA profile — the core stack plus **dora-api** (self-contained, SQLite-only), which receives events and computes the DORA metrics in-process.
+
+</details>
 
 ---
 

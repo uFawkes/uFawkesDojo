@@ -107,12 +107,19 @@ where to look. Then you can try that part of the lab again with a finding of you
 
 **What turns a scan into a gate?**
 
-- [ ] A) It runs every night
-- [ ] B) It writes a report
-- [x] C) A finding makes the pipeline stop
-- [ ] D) The security team reads the results
+- A) It runs every night
+- B) It writes a report
+- C) A finding makes the pipeline stop
+- D) The security team reads the results
 
-**Explanation**: In the lab, `--exit-code 1` does that. *Missed it? Look at the `dependency-scan` step in your `.woodpecker.yml`.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+In the lab, `--exit-code 1` does that. *Missed it? Look at the `dependency-scan` step in your `.woodpecker.yml`.*
+
+</details>
 
 ---
 
@@ -120,12 +127,19 @@ where to look. Then you can try that part of the lab again with a finding of you
 
 **`dependency-scan` failed, and its log doesn't say why. What do you do?**
 
-- [ ] A) Run the pipeline again
-- [x] B) Read the report it wrote
-- [ ] C) Remove the newest library
-- [ ] D) Switch the scan off until someone has time
+- A) Run the pipeline again
+- B) Read the report it wrote
+- C) Remove the newest library
+- D) Switch the scan off until someone has time
 
-**Explanation**: The report names the library, the hole and the version that fixes it. *Missed it? Do Step 3 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+The report names the library, the hole and the version that fixes it. *Missed it? Do Step 3 again.*
+
+</details>
 
 ---
 
@@ -133,12 +147,19 @@ where to look. Then you can try that part of the lab again with a finding of you
 
 **A report shows two holes in one library. One is fixed in 2.20.0 and the other in 2.31.0. What do you choose?**
 
-- [ ] A) 2.20.0
-- [x] B) 2.31.0 or newer
-- [ ] C) Either one
-- [ ] D) An older version, from before the holes were found
+- A) 2.20.0
+- B) 2.31.0 or newer
+- C) Either one
+- D) An older version, from before the holes were found
 
-**Explanation**: 2.20.0 still has the second hole. *Missed it? Do Step 3's "Your turn" again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+2.20.0 still has the second hole. *Missed it? Do Step 3's "Your turn" again.*
+
+</details>
 
 ---
 
@@ -146,12 +167,19 @@ where to look. Then you can try that part of the lab again with a finding of you
 
 **You pushed a real key to a public repository, and removed it a minute later. What comes first?**
 
-- [ ] A) Rewrite the Git history
-- [ ] B) Nothing, since the file is gone
-- [x] C) Switch that key off and make a new one
-- [ ] D) Make the repository private
+- A) Rewrite the Git history
+- B) Nothing, since the file is gone
+- C) Switch that key off and make a new one
+- D) Make the repository private
 
-**Explanation**: Someone may have copied it in that minute. Only switching it off makes the copy useless. *Missed it? Do Step 4 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Someone may have copied it in that minute. Only switching it off makes the copy useless. *Missed it? Do Step 4 again.*
+
+</details>
 
 ---
 
@@ -159,12 +187,19 @@ where to look. Then you can try that part of the lab again with a finding of you
 
 **Bandit stops the pipeline on code that is safe where your app runs. What's a good answer?**
 
-- [ ] A) Remove Bandit
-- [ ] B) Add `# nosec` and move on
-- [x] C) Add `# nosec B104` with the reason next to it
-- [ ] D) Lower the level for all findings
+- A) Remove Bandit
+- B) Add `# nosec` and move on
+- C) Add `# nosec B104` with the reason next to it
+- D) Lower the level for all findings
 
-**Explanation**: It accepts one finding, and tells the next reader why. *Missed it? Do Step 5 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+It accepts one finding, and tells the next reader why. *Missed it? Do Step 5 again.*
+
+</details>
 
 ---
 
@@ -172,12 +207,19 @@ where to look. Then you can try that part of the lab again with a finding of you
 
 **A page passes what a visitor types to a shell command. Bandit reports it. Which answer fits?**
 
-- [ ] A) Accept it, because the page is only for colleagues
-- [ ] B) Upgrade Bandit
-- [x] C) Change the code so that no shell reads what the visitor typed
-- [ ] D) Move the page to another file
+- A) Accept it, because the page is only for colleagues
+- B) Upgrade Bandit
+- C) Change the code so that no shell reads what the visitor typed
+- D) Move the page to another file
 
-**Explanation**: A visitor could add a command of their own. This one can hurt you, so you fix it. *Missed it? Do Step 6 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+A visitor could add a command of their own. This one can hurt you, so you fix it. *Missed it? Do Step 6 again.*
+
+</details>
 
 ---
 
@@ -185,12 +227,19 @@ where to look. Then you can try that part of the lab again with a finding of you
 
 **An image scan reports 200 holes in the system your image is built on, and 12 of them have a fix. Which rule is the most useful gate?**
 
-- [ ] A) Stop on any finding
-- [x] B) Stop on serious findings that have a fix, and list the rest
-- [ ] C) Never stop on an image scan
-- [ ] D) Stop when there are more than last week
+- A) Stop on any finding
+- B) Stop on serious findings that have a fix, and list the rest
+- C) Never stop on an image scan
+- D) Stop when there are more than last week
 
-**Explanation**: People can act on it, so they'll keep it. The rest still needs someone to look, but not on every change. *Missed it? Do Step 7 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+People can act on it, so they'll keep it. The rest still needs someone to look, but not on every change. *Missed it? Do Step 7 again.*
+
+</details>
 
 ---
 
@@ -198,12 +247,19 @@ where to look. Then you can try that part of the lab again with a finding of you
 
 **All scans pass. What do you know?**
 
-- [ ] A) The app is secure
-- [ ] B) The app has no bugs
-- [x] C) The scans found none of the problems they look for, today
-- [ ] D) Nobody has to review the code
+- A) The app is secure
+- B) The app has no bugs
+- C) The scans found none of the problems they look for, today
+- D) Nobody has to review the code
 
-**Explanation**: Scans know published holes and common patterns, and the list grows every day. *Missed it? Read the "Misses" column again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Scans know published holes and common patterns, and the list grows every day. *Missed it? Read the "Misses" column again.*
+
+</details>
 
 ---
 

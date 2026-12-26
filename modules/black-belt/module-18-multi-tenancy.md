@@ -1001,62 +1001,147 @@ Design multi-tenancy for 10 engineering teams.
 
 ## 🎓 Part 8: Knowledge Check
 
-1. **What's the lightest multi-tenancy model?**
+### Question 1
 
-   - [x] Namespace-per-team
-   - [ ] vCluster
-   - [ ] Cluster-per-team
-   - [ ] Virtual machines
+**What's the lightest multi-tenancy model?**
 
-2. **What does RBAC stand for?**
+- A) Namespace-per-team
+- B) vCluster
+- C) Cluster-per-team
+- D) Virtual machines
 
-   - [ ] Resource-Based Access Control
-   - [x] Role-Based Access Control
-   - [ ] Rule-Based Access Control
-   - [ ] Rights-Based Access Control
+<details>
+<summary>Show answer</summary>
 
-3. **Which is cluster-scoped?**
+**Answer: A**
 
-   - [ ] Role
-   - [x] ClusterRole
-   - [ ] RoleBinding
-   - [ ] ResourceQuota
+</details>
 
-4. **What does OPA stand for?**
+---
 
-   - [ ] Optimal Policy Agent
-   - [x] Open Policy Agent
-   - [ ] Orchestrated Policy Administration
-   - [ ] Operational Policy Automation
+### Question 2
 
-5. **What enforces resource limits per namespace?**
+**What does RBAC stand for?**
 
-   - [ ] NetworkPolicy
-   - [ ] PodSecurityPolicy
-   - [x] ResourceQuota
-   - [ ] RBAC
+- A) Resource-Based Access Control
+- B) Role-Based Access Control
+- C) Rule-Based Access Control
+- D) Rights-Based Access Control
 
-   6. **Default network policy should be:**
+<details>
+<summary>Show answer</summary>
 
-   - [x] Deny all, whitelist specific traffic
-   - [ ] Allow all, blacklist bad traffic
-   - [ ] No policy needed
-   - [ ] Allow within cluster only
+**Answer: B**
 
-6. **What does vCluster provide?**
+</details>
 
-   - [ ] Virtual machines
-   - [ ] Virtual networks
-   - [x] Virtual Kubernetes control planes
-   - [ ] Virtual storage
+---
 
-7. **Priority Classes are used for:**
-   - [ ] Security levels
-   - [ ] Network priority
-   - [x] Pod scheduling priority during resource contention
-   - [ ] RBAC levels
+### Question 3
 
-**Answers**: 1-A, 2-B, 3-B, 4-B, 5-C, 6-A, 7-C, 8-C
+**Which is cluster-scoped?**
+
+- A) Role
+- B) ClusterRole
+- C) RoleBinding
+- D) ResourceQuota
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+### Question 4
+
+**What does OPA stand for?**
+
+- A) Optimal Policy Agent
+- B) Open Policy Agent
+- C) Orchestrated Policy Administration
+- D) Operational Policy Automation
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+### Question 5
+
+**What enforces resource limits per namespace?**
+
+- A) NetworkPolicy
+- B) PodSecurityPolicy
+- C) ResourceQuota
+- D) RBAC
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
+
+---
+
+### Question 6
+
+**Default network policy should be:**
+
+- A) Deny all, whitelist specific traffic
+- B) Allow all, blacklist bad traffic
+- C) No policy needed
+- D) Allow within cluster only
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+</details>
+
+---
+
+### Question 7
+
+**What does vCluster provide?**
+
+- A) Virtual machines
+- B) Virtual networks
+- C) Virtual Kubernetes control planes
+- D) Virtual storage
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
+
+---
+
+### Question 8
+
+**Priority Classes are used for:**
+
+- A) Security levels
+- B) Network priority
+- C) Pod scheduling priority during resource contention
+- D) RBAC levels
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
 
 ---
 

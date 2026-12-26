@@ -939,62 +939,147 @@ spec:
 
 ### Quiz Questions
 
-1. **What's the main difference between CD and Progressive Delivery?**
+#### Question 1
 
-   - [ ] Speed of deployment
-   - [x] Automated analysis and gradual rollout
-   - [ ] Number of environments
-   - [ ] Cost
+**What's the main difference between CD and Progressive Delivery?**
 
-2. **What does Argo Rollouts use to make promotion decisions?**
+- A) Speed of deployment
+- B) Automated analysis and gradual rollout
+- C) Number of environments
+- D) Cost
 
-   - [ ] Random selection
-   - [ ] Time-based only
-   - [x] Metrics analysis and success conditions
-   - [ ] Manual approval only
+<details>
+<summary>Show answer</summary>
 
-3. **In an AnalysisTemplate, what is failureLimit?**
+**Answer: B**
 
-   - [ ] Maximum deployment failures allowed
-   - [x] Number of times metric can fail before rollback
-   - [ ] Timeout duration
-   - [ ] Percentage threshold
+</details>
 
-4. **What happens if analysis fails during a canary rollout?**
+---
 
-   - [ ] Deployment pauses indefinitely
-   - [ ] Continues to next step anyway
-   - [x] Automatic rollback to stable version
-   - [ ] Manual intervention required
+#### Question 2
 
-5. **Which traffic management option provides most precise control?**
+**What does Argo Rollouts use to make promotion decisions?**
 
-   - [ ] Kubernetes Service
-   - [x] Istio VirtualService
-   - [ ] NodePort
-   - [ ] LoadBalancer
+- A) Random selection
+- B) Time-based only
+- C) Metrics analysis and success conditions
+- D) Manual approval only
 
-6. **What is the purpose of baseline vs canary comparison?**
+<details>
+<summary>Show answer</summary>
 
-   - [ ] Save costs
-   - [x] Detect regressions by comparing versions
-   - [ ] Speed up deployment
-   - [ ] Reduce complexity
+**Answer: C**
 
-7. **When should you use manual approval gates?**
+</details>
 
-   - [ ] Every deployment
-   - [ ] Never, always automate
-   - [x] Before high-risk steps like 100% rollout
-   - [ ] Only in development
+---
 
-8. **What metric provider can Argo Rollouts integrate with?**
-   - [ ] Only Prometheus
-   - [ ] Only Datadog
-   - [ ] Only custom webhooks
-   - [x] Multiple providers (Prometheus, Datadog, New Relic, etc.)
+#### Question 3
 
-**Answers**: 1-B, 2-C, 3-B, 4-C, 5-B, 6-B, 7-C, 8-D
+**In an AnalysisTemplate, what is failureLimit?**
+
+- A) Maximum deployment failures allowed
+- B) Number of times metric can fail before rollback
+- C) Timeout duration
+- D) Percentage threshold
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 4
+
+**What happens if analysis fails during a canary rollout?**
+
+- A) Deployment pauses indefinitely
+- B) Continues to next step anyway
+- C) Automatic rollback to stable version
+- D) Manual intervention required
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
+
+---
+
+#### Question 5
+
+**Which traffic management option provides most precise control?**
+
+- A) Kubernetes Service
+- B) Istio VirtualService
+- C) NodePort
+- D) LoadBalancer
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 6
+
+**What is the purpose of baseline vs canary comparison?**
+
+- A) Save costs
+- B) Detect regressions by comparing versions
+- C) Speed up deployment
+- D) Reduce complexity
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 7
+
+**When should you use manual approval gates?**
+
+- A) Every deployment
+- B) Never, always automate
+- C) Before high-risk steps like 100% rollout
+- D) Only in development
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
+
+---
+
+#### Question 8
+
+**What metric provider can Argo Rollouts integrate with?**
+
+- A) Only Prometheus
+- B) Only Datadog
+- C) Only custom webhooks
+- D) Multiple providers (Prometheus, Datadog, New Relic, etc.)
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+</details>
 
 ---
 

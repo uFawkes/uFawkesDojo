@@ -913,62 +913,147 @@ spec:
 
 ### Quiz Questions
 
-1. **What is the main benefit of Blue-Green deployment?**
+#### Question 1
 
-   - [ ] Lowest cost
-   - [x] Instant rollback
-   - [ ] No infrastructure changes
-   - [ ] Automatic testing
+**What is the main benefit of Blue-Green deployment?**
 
-2. **In a Rolling Update, what does maxSurge: 2 mean?**
+- A) Lowest cost
+- B) Instant rollback
+- C) No infrastructure changes
+- D) Automatic testing
 
-   - [ ] Maximum 2 pods total
-   - [ ] Update 2 pods per minute
-   - [x] Can have 2 extra pods temporarily during update
-   - [ ] Must have 2 pods available
+<details>
+<summary>Show answer</summary>
 
-3. **When should you use Recreate strategy?**
+**Answer: B**
 
-   - [ ] Production critical apps
-   - [ ] Never, it's deprecated
-   - [x] When downtime is acceptable or for incompatible versions
-   - [ ] Only for initial deployment
+</details>
 
-4. **What's the primary advantage of Canary deployment?**
+---
 
-   - [ ] Fastest deployment
-   - [ ] Simplest to implement
-   - [x] Lowest risk with gradual rollout
-   - [ ] Requires least infrastructure
+#### Question 2
 
-5. **In Blue-Green, when do you delete the Blue environment?**
+**In a Rolling Update, what does maxSurge: 2 mean?**
 
-   - [ ] Immediately after switching
-   - [ ] Never
-   - [x] After Green is validated in production
-   - [ ] Before deploying Green
+- A) Maximum 2 pods total
+- B) Update 2 pods per minute
+- C) Can have 2 extra pods temporarily during update
+- D) Must have 2 pods available
 
-6. **What's required for precise canary traffic control?**
+<details>
+<summary>Show answer</summary>
 
-   - [ ] Multiple data centers
-   - [x] Advanced routing (like Istio or ingress controller)
-   - [ ] Minimum 100 pods
-   - [ ] Manual intervention
+**Answer: C**
 
-7. **Which strategy has the highest infrastructure cost during deployment?**
+</details>
 
-   - [x] Blue-Green
-   - [ ] Rolling Update
-   - [ ] Canary
-   - [ ] Recreate
+---
 
-8. **What's the main drawback of Rolling Update?**
-   - [ ] Requires downtime
-   - [ ] Very complex
-   - [x] Both versions run simultaneously
-   - [ ] Can't rollback
+#### Question 3
 
-**Answers**: 1-B, 2-C, 3-C, 4-C, 5-C, 6-B, 7-A, 8-C
+**When should you use Recreate strategy?**
+
+- A) Production critical apps
+- B) Never, it's deprecated
+- C) When downtime is acceptable or for incompatible versions
+- D) Only for initial deployment
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
+
+---
+
+#### Question 4
+
+**What's the primary advantage of Canary deployment?**
+
+- A) Fastest deployment
+- B) Simplest to implement
+- C) Lowest risk with gradual rollout
+- D) Requires least infrastructure
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
+
+---
+
+#### Question 5
+
+**In Blue-Green, when do you delete the Blue environment?**
+
+- A) Immediately after switching
+- B) Never
+- C) After Green is validated in production
+- D) Before deploying Green
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
+
+---
+
+#### Question 6
+
+**What's required for precise canary traffic control?**
+
+- A) Multiple data centers
+- B) Advanced routing (like Istio or ingress controller)
+- C) Minimum 100 pods
+- D) Manual intervention
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 7
+
+**Which strategy has the highest infrastructure cost during deployment?**
+
+- A) Blue-Green
+- B) Rolling Update
+- C) Canary
+- D) Recreate
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+</details>
+
+---
+
+#### Question 8
+
+**What's the main drawback of Rolling Update?**
+
+- A) Requires downtime
+- B) Very complex
+- C) Both versions run simultaneously
+- D) Can't rollback
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
 
 ---
 

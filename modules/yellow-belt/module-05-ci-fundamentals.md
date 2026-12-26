@@ -318,7 +318,7 @@ cd uFawkesPipe && make up
 - ✅ SonarQube at http://localhost:9001 (the compose file maps it there, not 9000; 9000 is Woodpecker's agent port)
 - ✅ Portainer CE at https://localhost:9443
 
-➡️ **[Lab 01: Your First Pipeline with uFawkesPipe](yellow-belt/module-05-ci-fundamentals/lab-01/instructions.md)**
+➡️ **[Lab 01: Your First Pipeline with uFawkesPipe](../../yellow-belt/module-05-ci-fundamentals/lab-01/instructions.md)**
 
 **Validation**: `bash yellow-belt/module-05-ci-fundamentals/lab-01/validate.sh`
 
@@ -334,12 +334,19 @@ cd uFawkesPipe && make up
 
 **What is the primary goal of Continuous Integration?**
 
-- [ ] A) Deploy to production automatically
-- [x] B) Integrate code changes frequently and catch issues early
-- [ ] C) Write better documentation
-- [ ] D) Reduce server costs
+- A) Deploy to production automatically
+- B) Integrate code changes frequently and catch issues early
+- C) Write better documentation
+- D) Reduce server costs
 
-**Explanation**: CI is about **integrating code changes frequently** and catching issues early through automated builds and tests.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+CI is about **integrating code changes frequently** and catching issues early through automated builds and tests.
+
+</details>
 
 ---
 
@@ -347,12 +354,19 @@ cd uFawkesPipe && make up
 
 **In uFawkesPipe, which component orchestrates pipelines?**
 
-- [ ] A) SonarQube
-- [ ] B) Portainer
-- [x] C) Woodpecker Server
-- [ ] D) Trivy
+- A) SonarQube
+- B) Portainer
+- C) Woodpecker Server
+- D) Trivy
 
-**Explanation**: **Woodpecker Server** orchestrates pipelines, serves the UI, manages GitHub OAuth, and schedules builds.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+**Woodpecker Server** orchestrates pipelines, serves the UI, manages GitHub OAuth, and schedules builds.
+
+</details>
 
 ---
 
@@ -360,12 +374,19 @@ cd uFawkesPipe && make up
 
 **What file defines the pipeline contract in uFawkesPipe?**
 
-- [ ] A) Makefile
-- [ ] B) .woodpecker.yml
-- [x] C) .fawkespipe.yml
-- [ ] D) pipeline.yaml
+- A) Makefile
+- B) .woodpecker.yml
+- C) .fawkespipe.yml
+- D) pipeline.yaml
 
-**Explanation**: The **`.fawkespipe.yml`** is the standard pipeline contract. It's translated to `.woodpecker.yml` by `scripts/generate_woodpecker_yml.py`.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The **`.fawkespipe.yml`** is the standard pipeline contract. It's translated to `.woodpecker.yml` by `scripts/generate_woodpecker_yml.py`.
+
+</details>
 
 ---
 
@@ -373,12 +394,19 @@ cd uFawkesPipe && make up
 
 **Which stage runs first in the uFawkesPipe pipeline?**
 
-- [ ] A) test
-- [ ] B) security
-- [x] C) validate (lint-yaml, lint-shell)
-- [ ] D) build
+- A) test
+- B) security
+- C) validate (lint-yaml, lint-shell)
+- D) build
 
-**Explanation**: The **validate** stage runs first, executing `init`, `lint-yaml`, and `lint-shell` in parallel.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The **validate** stage runs first, executing `init`, `lint-yaml`, and `lint-shell` in parallel.
+
+</details>
 
 ---
 
@@ -386,12 +414,19 @@ cd uFawkesPipe && make up
 
 **What security tool acts as a hard gate in the pipeline?**
 
-- [ ] A) SonarQube
-- [ ] B) Trivy
-- [x] C) Gitleaks
-- [ ] D) Bandit
+- A) SonarQube
+- B) Trivy
+- C) Gitleaks
+- D) Bandit
 
-**Explanation**: **Gitleaks** is the single secret-scanning tool that acts as a hard gate — if secrets are detected, the pipeline fails immediately.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+**Gitleaks** is the single secret-scanning tool that acts as a hard gate — if secrets are detected, the pipeline fails immediately.
+
+</details>
 
 ---
 
@@ -399,12 +434,19 @@ cd uFawkesPipe && make up
 
 **How does uFawkesPipe build container images by default?**
 
-- [ ] A) Dockerfile with `docker build`
-- [x] B) Cloud Native Buildpacks (CNB)
-- [ ] C) Kaniko
-- [ ] D) BuildKit
+- A) Dockerfile with `docker build`
+- B) Cloud Native Buildpacks (CNB)
+- C) Kaniko
+- D) BuildKit
 
-**Explanation**: uFawkesPipe uses **Cloud Native Buildpacks (CNB)** to build OCI-compliant container images without Dockerfiles, reducing attack surface.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+uFawkesPipe uses **Cloud Native Buildpacks (CNB)** to build OCI-compliant container images without Dockerfiles, reducing attack surface.
+
+</details>
 
 ---
 
@@ -412,12 +454,19 @@ cd uFawkesPipe && make up
 
 **What does the `dependency_scan` stage do in uFawkesPipe?**
 
-- [ ] A) Scans container images for vulnerabilities
-- [x] B) Scans application dependencies for known vulnerabilities
-- [ ] C) Checks for hardcoded secrets
-- [ ] D) Runs SonarQube analysis
+- A) Scans container images for vulnerabilities
+- B) Scans application dependencies for known vulnerabilities
+- C) Checks for hardcoded secrets
+- D) Runs SonarQube analysis
 
-**Explanation**: The **dependency_scan** stage scans application dependencies for known vulnerabilities using Trivy (default) or OSV-Scanner.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+The **dependency_scan** stage scans application dependencies for known vulnerabilities using Trivy (default) or OSV-Scanner.
+
+</details>
 
 ---
 
@@ -425,12 +474,19 @@ cd uFawkesPipe && make up
 
 **What happens when Gitleaks detects a secret in the pipeline?**
 
-- [ ] A) Logs a warning and continues
-- [ ] B) Uploads to DefectDojo
-- [x] C) Fails the pipeline immediately
-- [ ] D) Marks build as unstable
+- A) Logs a warning and continues
+- B) Uploads to DefectDojo
+- C) Fails the pipeline immediately
+- D) Marks build as unstable
 
-**Explanation**: Gitleaks acts as a **hard gate** — any detected secret fails the pipeline immediately. This prevents secrets from ever reaching the registry or production.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Gitleaks acts as a **hard gate** — any detected secret fails the pipeline immediately. This prevents secrets from ever reaching the registry or production.
+
+</details>
 
 ---
 
@@ -438,12 +494,19 @@ cd uFawkesPipe && make up
 
 **Which tool provides code quality gates in uFawkesPipe?**
 
-- [ ] A) Trivy
-- [ ] B) Gitleaks
-- [x] C) SonarQube
-- [ ] D) Portainer
+- A) Trivy
+- B) Gitleaks
+- C) SonarQube
+- D) Portainer
 
-**Explanation**: **SonarQube** provides code quality analysis and quality gates. The pipeline waits for the quality gate result before proceeding.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+**SonarQube** provides code quality analysis and quality gates. The pipeline waits for the quality gate result before proceeding.
+
+</details>
 
 ---
 
@@ -451,12 +514,19 @@ cd uFawkesPipe && make up
 
 **How does CI improve Lead Time for Changes?**
 
-- [ ] A) By slowing down the build process
-- [x] B) By eliminating manual steps between commit and deploy-ready artifact
-- [ ] C) By requiring more approvals
-- [ ] D) By running tests only on main branch
+- A) By slowing down the build process
+- B) By eliminating manual steps between commit and deploy-ready artifact
+- C) By requiring more approvals
+- D) By running tests only on main branch
 
-**Explanation**: CI reduces lead time by **eliminating manual steps** — commit → auto build → auto test → auto package → deploy-ready in minutes instead of hours.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+CI reduces lead time by **eliminating manual steps** — commit → auto build → auto test → auto package → deploy-ready in minutes instead of hours.
+
+</details>
 
 ---
 

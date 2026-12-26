@@ -451,12 +451,19 @@ uses, then find it in the DORA metrics and in the logs (20 minutes).
 
 **Which metric measures "how often" you deploy to production?**
 
-- [x] A) Deployment Frequency
-- [ ] B) Lead Time for Changes
-- [ ] C) Failed Deployment Recovery Time
-- [ ] D) Change Failure Rate
+- A) Deployment Frequency
+- B) Lead Time for Changes
+- C) Failed Deployment Recovery Time
+- D) Change Failure Rate
 
-**Explanation**: **Deployment Frequency** measures how often deployments occur.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+**Deployment Frequency** measures how often deployments occur.
+
+</details>
 
 ---
 
@@ -464,12 +471,19 @@ uses, then find it in the DORA metrics and in the logs (20 minutes).
 
 **In DORA's 2023 report, an elite performer's Lead Time for Changes was:**
 
-- [ ] A) Between one week and one month
-- [ ] B) Between one day and one week
-- [x] C) Less than one day
-- [ ] D) More than one month
+- A) Between one week and one month
+- B) Between one day and one week
+- C) Less than one day
+- D) More than one month
 
-**Explanation**: The 2023 elite group took **less than one day** from commit to production. The 2021 report put it at less than one hour, which is why the year matters.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The 2023 elite group took **less than one day** from commit to production. The 2021 report put it at less than one hour, which is why the year matters.
+
+</details>
 
 ---
 
@@ -477,12 +491,19 @@ uses, then find it in the DORA metrics and in the logs (20 minutes).
 
 **What does Failed Deployment Recovery Time measure?**
 
-- [ ] A) How long a deployment takes to run
-- [ ] B) How long any outage lasts, whatever caused it
-- [x] C) How long it takes to recover from a deployment that failed
-- [ ] D) How long a rollback script takes
+- A) How long a deployment takes to run
+- B) How long any outage lasts, whatever caused it
+- C) How long it takes to recover from a deployment that failed
+- D) How long a rollback script takes
 
-**Explanation**: It counts failures caused by a deployment. DORA used it to replace time to restore (MTTR), which mixed in other outages.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+It counts failures caused by a deployment. DORA used it to replace time to restore (MTTR), which mixed in other outages.
+
+</details>
 
 ---
 
@@ -490,12 +511,19 @@ uses, then find it in the DORA metrics and in the logs (20 minutes).
 
 **In DORA's 2023 report, the elite group's Change Failure Rate was:**
 
-- [x] A) 5%
-- [ ] B) 10%
-- [ ] C) 15%
-- [ ] D) 64%
+- A) 5%
+- B) 10%
+- C) 15%
+- D) 64%
 
-**Explanation**: The groups were at **5%** (elite), 10% (high), 15% (medium) and 64% (low).
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+The groups were at **5%** (elite), 10% (high), 15% (medium) and 64% (low).
+
+</details>
 
 ---
 
@@ -503,13 +531,20 @@ uses, then find it in the DORA metrics and in the logs (20 minutes).
 
 **What does Deployment Rework Rate measure?**
 
-- [ ] A) Deployments that fail before reaching production
-- [x] B) Unplanned deployments made in response to production incidents
-- [ ] C) Code changes requested during review
-- [ ] D) Time spent refactoring planned features
+- A) Deployments that fail before reaching production
+- B) Unplanned deployments made in response to production incidents
+- C) Code changes requested during review
+- D) Time spent refactoring planned features
 
-**Explanation**: Deployment Rework Rate is the percentage of deployments that
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Deployment Rework Rate is the percentage of deployments that
 are unplanned responses to production incidents.
+
+</details>
 
 ---
 
@@ -517,12 +552,19 @@ are unplanned responses to production incidents.
 
 **Your team deploys twice a week. Which group in DORA's 2023 report deployed that often?**
 
-- [ ] A) Elite
-- [x] B) High
-- [ ] C) Medium
-- [ ] D) Low
+- A) Elite
+- B) High
+- C) Medium
+- D) Low
 
-**Explanation**: Twice a week is in the **High** band (between once per day and once per week). It says how often you deploy, not how well: compare all five metrics, over time.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Twice a week is in the **High** band (between once per day and once per week). It says how often you deploy, not how well: compare all five metrics, over time.
+
+</details>
 
 ---
 
@@ -530,12 +572,19 @@ are unplanned responses to production incidents.
 
 **Lead Time for Changes measures:**
 
-- [ ] A) Time spent writing code
-- [x] B) Time from commit to production
-- [ ] C) Time in code review
-- [ ] D) Time spent in planning
+- A) Time spent writing code
+- B) Time from commit to production
+- C) Time in code review
+- D) Time spent in planning
 
-**Explanation**: Lead time is **commit to production**—how long code waits in your process.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Lead time is **commit to production**—how long code waits in your process.
+
+</details>
 
 ---
 
@@ -543,12 +592,19 @@ are unplanned responses to production incidents.
 
 **Why do DORA metrics matter to business leaders?**
 
-- [ ] A) They're required for compliance
-- [x] B) Good delivery performance goes with meeting goals like profitability, market share and customer satisfaction
-- [ ] C) They make engineers look good
-- [ ] D) They're easy to game
+- A) They're required for compliance
+- B) Good delivery performance goes with meeting goals like profitability, market share and customer satisfaction
+- C) They make engineers look good
+- D) They're easy to game
 
-**Explanation**: In DORA's 2019 report, elite performers were **twice as likely to meet or exceed their organizational performance goals**. It is a link found in survey answers, not a guarantee.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+In DORA's 2019 report, elite performers were **twice as likely to meet or exceed their organizational performance goals**. It is a link found in survey answers, not a guarantee.
+
+</details>
 
 ---
 
@@ -556,12 +612,19 @@ are unplanned responses to production incidents.
 
 **A team has 20 deployments and 5 failures in a month. What's their CFR?**
 
-- [ ] A) 5%
-- [ ] B) 15%
-- [x] C) 25%
-- [ ] D) 50%
+- A) 5%
+- B) 15%
+- C) 25%
+- D) 50%
 
-**Explanation**: CFR = (5 failures / 20 deploys) × 100 = **25%**
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+CFR = (5 failures / 20 deploys) × 100 = **25%**
+
+</details>
 
 ---
 
@@ -569,12 +632,19 @@ are unplanned responses to production incidents.
 
 **How does a platform like Fawkes improve DORA metrics?**
 
-- [ ] A) By forcing teams to deploy more frequently
-- [ ] B) By hiding failure metrics
-- [x] C) By automating pipelines, testing, and providing fast feedback
-- [ ] D) By reducing the number of engineers needed
+- A) By forcing teams to deploy more frequently
+- B) By hiding failure metrics
+- C) By automating pipelines, testing, and providing fast feedback
+- D) By reducing the number of engineers needed
 
-**Explanation**: Platforms improve metrics through **automation, quality gates, and fast feedback loops**—making the right things easy.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Platforms improve metrics through **automation, quality gates, and fast feedback loops**—making the right things easy.
+
+</details>
 
 ---
 

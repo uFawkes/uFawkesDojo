@@ -101,12 +101,19 @@ where to look, and then you can try that part of the lab again with a change of 
 
 **You want to know which version of your app is in production. What tells you for certain?**
 
-- [ ] A) The newest commit in Git
-- [x] B) The commit in the running container's image name
-- [ ] C) The last version that passed in staging
-- [ ] D) The message on the app's home page
+- A) The newest commit in Git
+- B) The commit in the running container's image name
+- C) The last version that passed in staging
+- D) The message on the app's home page
 
-**Explanation**: The newest commit may not be deployed, as you saw in Step 4 of the lab. The image name comes from the commit it was built from. *Missed it? Run Step 3's `docker ps` again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+The newest commit may not be deployed, as you saw in Step 4 of the lab. The image name comes from the commit it was built from. *Missed it? Run Step 3's `docker ps` again.*
+
+</details>
 
 ---
 
@@ -114,12 +121,19 @@ where to look, and then you can try that part of the lab again with a change of 
 
 **You edited a file, didn't commit it, and ran `make deploy`. What was deployed?**
 
-- [ ] A) Your edit
-- [ ] B) Nothing, because it stops with an error
-- [x] C) The last commit, without your edit
-- [ ] D) Your edit, but only in staging
+- A) Your edit
+- B) Nothing, because it stops with an error
+- C) The last commit, without your edit
+- D) Your edit, but only in staging
 
-**Explanation**: `make deploy` releases commits. It prints a note that your changes weren't included. *Missed it? Do Step 4's prediction again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+`make deploy` releases commits. It prints a note that your changes weren't included. *Missed it? Do Step 4's prediction again.*
+
+</details>
 
 ---
 
@@ -127,12 +141,19 @@ where to look, and then you can try that part of the lab again with a change of 
 
 **Why run the same image in staging and production, instead of building it again?**
 
-- [ ] A) It uses less disk space
-- [x] B) What you tried is exactly what your users get
-- [ ] C) Docker can't build the same code twice
-- [ ] D) Production has no build tools
+- A) It uses less disk space
+- B) What you tried is exactly what your users get
+- C) Docker can't build the same code twice
+- D) Production has no build tools
 
-**Explanation**: A second build can pick up something different, such as a newer library. *Missed it? Read "Build once, deploy the same thing everywhere".*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+A second build can pick up something different, such as a newer library. *Missed it? Read "Build once, deploy the same thing everywhere".*
+
+</details>
 
 ---
 
@@ -140,12 +161,19 @@ where to look, and then you can try that part of the lab again with a change of 
 
 **The same image works in staging and stops at once in production. Where do you look first?**
 
-- [ ] A) The app's code
-- [ ] B) The Dockerfile
-- [x] C) What differs between the two environments, such as their settings
-- [ ] D) The Score service
+- A) The app's code
+- B) The Dockerfile
+- C) What differs between the two environments, such as their settings
+- D) The Score service
 
-**Explanation**: The code and the image are the same in both places, so they can't be the only cause. *Missed it? Compare the two files in `deploy/`, as in Step 8.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The code and the image are the same in both places, so they can't be the only cause. *Missed it? Compare the two files in `deploy/`, as in Step 8.*
+
+</details>
 
 ---
 
@@ -153,12 +181,19 @@ where to look, and then you can try that part of the lab again with a change of 
 
 **Production is down after your release. The last version worked, and the release changed no data. What do you do first?**
 
-- [ ] A) Find the bug and fix it
-- [x] B) Deploy the last version that worked
-- [ ] C) Restart the container a few times
-- [ ] D) Deploy the same version to staging again
+- A) Find the bug and fix it
+- B) Deploy the last version that worked
+- C) Restart the container a few times
+- D) Deploy the same version to staging again
 
-**Explanation**: Users get the app back in seconds, and you can look for the bug without them waiting. *Missed it? Do Steps 5 and 6 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Users get the app back in seconds, and you can look for the bug without them waiting. *Missed it? Do Steps 5 and 6 again.*
+
+</details>
 
 ---
 
@@ -166,12 +201,19 @@ where to look, and then you can try that part of the lab again with a change of 
 
 **A team deploys 20 times in a month and 3 deploys fail. What is its change failure rate?**
 
-- [ ] A) 3%
-- [x] B) 15%
-- [ ] C) 17.6%
-- [ ] D) 85%
+- A) 3%
+- B) 15%
+- C) 17.6%
+- D) 85%
 
-**Explanation**: 3 of 20 is 15%. The failed deploys count in the total too. *Missed it? Work out yours from Step 7.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+3 of 20 is 15%. The failed deploys count in the total too. *Missed it? Work out yours from Step 7.*
+
+</details>
 
 ---
 
@@ -179,12 +221,19 @@ where to look, and then you can try that part of the lab again with a change of 
 
 **Why doesn't `make deploy` send an event for staging?**
 
-- [ ] A) Staging never fails
-- [ ] B) uFawkesObs refuses events from staging
-- [x] C) DORA's metrics are about changes that reach production
-- [ ] D) Staging has no commit
+- A) Staging never fails
+- B) uFawkesObs refuses events from staging
+- C) DORA's metrics are about changes that reach production
+- D) Staging has no commit
 
-**Explanation**: If staging counted, the numbers would describe your practice runs, not what your users got. *Missed it? Read the start of Step 7.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+If staging counted, the numbers would describe your practice runs, not what your users got. *Missed it? Read the start of Step 7.*
+
+</details>
 
 ---
 
@@ -192,12 +241,19 @@ where to look, and then you can try that part of the lab again with a change of 
 
 **When could going back to the older version make things worse?**
 
-- [ ] A) When the older version is more than a week old
-- [x] B) When the new version already changed the database in a way the older one can't read
-- [ ] C) When staging still runs the new version
-- [ ] D) When the older version has fewer features
+- A) When the older version is more than a week old
+- B) When the new version already changed the database in a way the older one can't read
+- C) When staging still runs the new version
+- D) When the older version has fewer features
 
-**Explanation**: The older code would meet data it doesn't understand. *Missed it? Read "Every release should have a way back".*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+The older code would meet data it doesn't understand. *Missed it? Read "Every release should have a way back".*
+
+</details>
 
 ---
 
