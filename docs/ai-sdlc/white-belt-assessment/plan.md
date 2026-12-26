@@ -69,7 +69,7 @@ luck, and then takes five more.
 | Someone who did the labs can pass the practical | Every command in it runs in order on a clean machine, with one right answer for each task in between, and the check passes | `scripts/run-white-belt-practical.sh`, in Live Acceptance every night |
 | Unfinished work doesn't pass | The check fails, with the right reason, before Task 1, with production down, with the older version live, with a wrong rate, and with the agent stopped | The same script |
 | Modules 3 and 4 still work after their checks moved to shared files | Their labs pass | Live Acceptance |
-| The answers have no pattern | 7 A, 7 B and 6 C in each set | Counted when the sets were written |
+| The answers give nothing away | In each set 7 are A, 7 B and 6 C, and the right answer is the longest one 6 times in 20, about what chance gives | Counted when the sets were written |
 | Its stack tags, targets and ports exist | The checks read `practical.md` like a lab | `check-lab-pins.sh` and `check-lab-commands.sh` |
 | The questions are clear and fair | Three people who did Modules 1 to 4 take both sets. A question that someone who knows the subject gets wrong is rewritten | Before learners are invited |
 

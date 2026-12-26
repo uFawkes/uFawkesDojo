@@ -24,7 +24,7 @@ before you start.
 **3. A new team wants to start a web service. What does a golden path give them?**
 
 - A) A ready-made start with tests, a container and a spec
-- B) A rule that they must follow in every case
+- B) A rule that they must follow in every case, with no exceptions
 - C) A list of people to ask
 
 **4. Spotify reports that starting a new website went from about 14 days to less than five minutes. What does that tell you about your company?**
@@ -50,7 +50,7 @@ before you start.
 **7. Which of these does lead time for changes leave out?**
 
 - A) The time you spent thinking before the first commit
-- B) The time a change waited for review
+- B) The time that a change waited for someone to review it
 - C) The time the pipeline ran
 
 **8. A release fails at 14:00. You put the old version back at 14:10. The bug is fixed and released at 17:00. What is the recovery time?**
@@ -63,12 +63,12 @@ before you start.
 
 - A) Whether the dashboard has the right colours
 - B) Whether the event also reached the service that computes the metrics
-- C) Whether the app is fast enough
+- C) Whether the app still answers fast enough when many people are using it
 
 **10. What is the best use of these metrics?**
 
 - A) Compare one application with its own past
-- B) Rank the teams in your company
+- B) Rank the teams in your company from best to worst
 - C) Reach the numbers of the elite group
 
 ## Module 3: GitOps
@@ -99,7 +99,7 @@ before you start.
 
 **15. What does an agent need, to do its job?**
 
-- A) The right to write to Git
+- A) The right to write to Git, so that it can record what it has changed
 - B) A login to every developer's laptop
 - C) The right to read Git, and to change the environment it runs in
 
@@ -114,13 +114,13 @@ before you start.
 **17. `docker ps` shows the image `my-app:3f1c2a9b7d10`. In these labs, what is the part after the colon?**
 
 - A) The date of the build
-- B) The environment
+- B) The environment that the container runs in
 - C) The commit it was built from
 
 **18. Where does the password of the production database belong?**
 
 - A) Outside Git, in a place made for secrets
-- B) In `deploy/production.env`
+- B) In `deploy/production.env`, beside the other settings
 - C) In the image
 
 **19. Production fails because a setting is missing there. What could have caught that before the release?**
@@ -132,7 +132,7 @@ before you start.
 **20. When is going back to the last version the right first step?**
 
 - A) When it worked, and the new version changed no data
-- B) Only after you've found the bug
+- B) Only after you've found the bug and know how to fix it
 - C) When the new version is less than a day old
 
 ---

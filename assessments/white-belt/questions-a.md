@@ -29,7 +29,7 @@ questions are new, so remembering the quizzes won't be enough.
 **4. In DORA's 2024 survey, people using a platform reported 8% lower delivery throughput. What is a sensible response?**
 
 - A) Measure delivery before and after your own platform change
-- B) Decide against a platform
+- B) Decide against a platform, because it would slow your teams down
 - C) Ignore it, because it is a survey
 
 **5. You post a `score.yaml` with a mistake in its structure. What does the Score service do?**
@@ -62,19 +62,19 @@ questions are new, so remembering the quizzes won't be enough.
 
 - A) Whether failed deployments are reported at all
 - B) Whether you deploy too often
-- C) Nothing, because 0% is the goal
+- C) Nothing, because 0% is the goal for every team
 
 **10. In DORA's 2023 report, the teams that deployed most often also failed least. A colleague says: "So if we deploy more, we'll fail less." What does the report support?**
 
 - A) Your colleague is right
 - B) The two go together, and the cause is open
-- C) Deploying more makes teams fail more
+- C) Deploying more often makes teams fail more often
 
 ## Module 3: GitOps
 
 **11. The agent is running, and you just fixed a setting on the live system by hand. How do you make the fix last?**
 
-- A) Restart the app
+- A) Restart the app, so that it picks up the setting
 - B) Tell the team not to touch it
 - C) Put the same change in Git and push it
 
@@ -98,7 +98,7 @@ questions are new, so remembering the quizzes won't be enough.
 
 **15. Someone steals the password that your pipeline uses. In which setup can they change production with it?**
 
-- A) When an agent pulls from Git
+- A) When an agent beside the app pulls from Git
 - B) In both setups alike
 - C) When the pipeline pushes to production
 
@@ -108,7 +108,7 @@ questions are new, so remembering the quizzes won't be enough.
 
 - A) The settings of production
 - B) A second build
-- C) A passing test
+- C) A test that passes in staging
 
 **17. A user reports a bug in production that you don't see in staging. What do you check first?**
 
@@ -119,7 +119,7 @@ questions are new, so remembering the quizzes won't be enough.
 **18. Why keep the settings of each environment in Git?**
 
 - A) It makes the image smaller
-- B) It is a safe place for passwords
+- B) It is a safe place to keep passwords and other secrets
 - C) An older version can come back with the settings it had
 
 **19. A release passed in staging. What does that tell you about production?**
@@ -131,7 +131,7 @@ questions are new, so remembering the quizzes won't be enough.
 **20. The new version removed a column from the database, and now it fails. A colleague wants the old version back at once. What do you say?**
 
 - A) First check that the old version can work without that column
-- B) Go ahead, because going back is always safe
+- B) Go ahead, because going back to a version that worked is always safe
 - C) Deploy the new version to staging again
 
 ---
