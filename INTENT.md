@@ -75,6 +75,9 @@ been run, for real").
 - `yellow-belt/module-08-artifact-management/lab-01/` — on Docker and a local registry, with
   uFawkesDevX's app template. Every command is run from start to finish on GitHub's Linux
   machines, first on 2026-12-26, then nightly.
+- `assessments/white-belt/` — a practical on uFawkesDevX `v1.5.0` and uFawkesObs `v1.0.0`, and two
+  sets of 20 questions. Every command of the practical is run from start to finish on GitHub's
+  Linux machines, first on 2026-12-26, then nightly. No learner has taken it yet.
 - `yellow-belt/module-05-ci-fundamentals/` and `module-06-golden-path/`
   (`lab-01` each) — on uFawkesPipe `v2.0.0`, run on 2026-11-20 and 2026-11-21.
   Several steps needed workarounds that the labs list; it is not a run of an
@@ -155,7 +158,7 @@ been run, for real").
 
 **Open, needs your call (see spec for detail):**
 - Certification/badge mechanics: not implemented, and no longer claimed
-  on the site. Suggested direction —
+  on the site. The White Belt assessment (2026-12-26) follows the suggested direction:
   a lightweight, self-attested completion artifact tied to a real capstone
   (build/operate something end-to-end), not a verifiable-badge platform,
   per the module-authoring guide's own rule 7 ("badges support competence,

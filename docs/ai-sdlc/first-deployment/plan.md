@@ -122,7 +122,7 @@ recovery time from the app's own events.
 - **Module 1** starts the uFawkesDevX stack that both use. It stays as it is.
 - **Module 5** has a pipeline do the lint and tests the learner ran by hand here.
 - **The White Belt assessment's practical part** asks for Kubernetes, Kustomize and Argo CD, which
-  White Belt doesn't teach. It needs its own change.
+  White Belt doesn't teach. Done since, in [its own plan](../white-belt-assessment/plan.md).
 
 ## Research behind it
 

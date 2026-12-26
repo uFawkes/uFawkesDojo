@@ -172,9 +172,9 @@ misses a check:
 - retest with different questions on the same objectives, not the same
   questions again.
 
-The current belt exams use plain waiting periods (7–30 days, see
-`assessments/`). Replace them with this loop the next time an exam is
-revised.
+The White Belt assessment works this way. The Green, Brown and Black exams
+still use plain waiting periods (7–30 days, see `assessments/`). Replace
+them with this loop the next time an exam is revised.
 
 ### 15. One mastery bar: 80% before the next module
 
