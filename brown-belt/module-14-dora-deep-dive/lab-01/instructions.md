@@ -86,7 +86,7 @@ Health endpoints:
 
 ## Step 0 — Read the Theory First (if you haven't)
 
-This lab assumes you've read the [Module 14 theory](../README.md#theory--concepts-25-minutes) up through "uFawkesObs DORA Architecture". You should be able to name the five DORA metrics and identify the uFawkesObs DORA components.
+This lab assumes you've read the [Module 14 theory](../README.md#theory-summary-25-minutes) up through "uFawkesObs DORA Architecture". You should be able to name the five DORA metrics and identify the uFawkesObs DORA components.
 
 ---
 
