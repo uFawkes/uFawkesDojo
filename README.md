@@ -45,7 +45,12 @@ There is no wrapping CLI — a prior `labs/fawkes-cli.py` prototype was removed 
 
 ## Assessments
 
-Belt certification exams live in [`assessments/`](assessments/).
+- **[White Belt](assessments/white-belt/README.md)**: 20 questions, and a practical on the same stacks
+  as the labs. You mark it yourself, and a script checks the practical.
+- **[Green, Brown and Black Belt](assessments/green%20brown%20black%20exams.md)**: written before the
+  labs changed, and not run for real. There is no Yellow Belt assessment yet.
+
+None of them gives a certificate or a badge.
 
 ## Related repos
 

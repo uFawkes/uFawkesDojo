@@ -223,7 +223,8 @@ If any of these is hard to answer, that is a useful thing to bring to your team.
 
 ---
 
-**Next**: Yellow Belt, [Module 5: CI Fundamentals](../yellow-belt/module-05-ci-fundamentals.md), where a pipeline runs these checks for you.
+**Next**: the [White Belt assessment](../../assessments/white-belt/README.md), to see what has stuck.
+Then Yellow Belt, [Module 5: CI Fundamentals](../yellow-belt/module-05-ci-fundamentals.md), where a pipeline runs these checks for you.
 
 **Questions?** Ask in [Q&A](https://github.com/uFawkes/uFawkesDojo/discussions/categories/q-a), or [report a problem](https://github.com/uFawkes/uFawkesDojo/issues).
 

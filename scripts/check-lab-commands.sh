@@ -2,7 +2,7 @@
 # scripts/check-lab-commands.sh — AC-008: what a lab names exists in the tag it pins.
 #
 #   check-lab-commands.sh [root]
-#       For every lab under [root] (default: repo root) with a "Runs against"
+#       For every lab and belt practical under [root] (default: repo root) with a "Runs against"
 #       line, clone each pinned stack tag (shallow) and check that every
 #       `make <target>` and every `localhost:<port>` in the lab's
 #       instructions.md exists there: the target in a Makefile, the port in a
@@ -19,7 +19,7 @@ set -uo pipefail
 TAG_RE='v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?'
 # Ports a lab has the learner choose (their own app, or an alternative gateway port), not the stack's.
 # shortcut: a flat allow-list, upgrade to a per-lab marker if it grows past a few.
-LEARNER_PORTS=" 8080 3001 5001 8010 8090 8091 8092 "
+LEARNER_PORTS=" 8080 3001 5001 8010 8090 8091 8092 8093 "
 
 targets() { grep -hoE '^[A-Za-z0-9_][A-Za-z0-9_.-]*:' "$1" 2> /dev/null | tr -d ':' | sort -u; }
 
@@ -92,6 +92,6 @@ while IFS= read -r file; do
     echo "FAIL  $file: not in the pinned tag:$missing" >&2
     failed=1
   fi
-done < <(find "$root" -path '*/lab-*/instructions.md' -not -path '*/node_modules/*' | sort)
+done < <(find "$root" \( -path '*/lab-*/instructions.md' -o -path '*/assessments/*/practical.md' \) -not -path '*/node_modules/*' | sort)
 
 exit "$failed"

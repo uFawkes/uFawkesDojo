@@ -228,11 +228,11 @@ jobs:
         if: always()
         run: echo "job-finish:$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
-  # White Belt 1 and 4 share one stack: uFawkesDevX at the tag Lab 1 pins.
+  # White Belt 1 and 4 and the belt's practical share one stack: uFawkesDevX at the tag Lab 1 pins.
   # The job does the labs' setup half (clone, .env, build, up), scripts the
   # student half (scripts/run-devx-labs.sh) and runs each lab's validate.sh.
   white-belt-devx-labs:
-    name: White Belt M01, M04 Labs — uFawkesDevX
+    name: White Belt M01, M04 Labs and Practical — uFawkesDevX
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -291,6 +291,10 @@ jobs:
           git config --global user.email "nightly@example.com"
           sudo mkdir -p /path/to && sudo ln -s "$GITHUB_WORKSPACE" /path/to/uFawkesDojo
           scripts/run-devx-labs.sh
+
+      # The White Belt practical, on the stacks the labs just used
+      - name: Run the White Belt practical
+        run: scripts/run-white-belt-practical.sh
 
       - name: Stack logs on failure
         if: failure()
@@ -353,7 +357,7 @@ jobs:
             echo "| Brown Belt M15 Lab 01 — SLIs and SLOs (stack-only) | ${BB15} |"
             echo "| Brown Belt M16 Lab 01 — Incident Management (stack-only) | ${BB16} |"
             echo "| White Belt M03 Lab 01 — Let Git Run Your App | ${WB03} |"
-            echo "| White Belt M01, M04 Labs — uFawkesDevX | ${WBDX} |"
+            echo "| White Belt M01, M04 Labs and Practical — uFawkesDevX | ${WBDX} |"
             echo "| Yellow Belt M07 Lab 01 — Make Security Findings Stop the Pipeline | ${YB07} |"
             echo "| Yellow Belt M08 Lab 01 — One Image, From Build to Clean-up | ${YB08} |"
           } >> "$GITHUB_STEP_SUMMARY"

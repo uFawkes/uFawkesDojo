@@ -1,9 +1,9 @@
 #!/bin/bash
-# Shared checks for the uFawkesDevX labs (White Belt 1 and 4). White Belt 3 uses only
-# the reporting functions. Sourced by each lab's validate.sh; not run on its own.
+# Shared checks for the uFawkesDevX labs (White Belt 1 and 4) and the White Belt practical.
+# White Belt 3 uses only the reporting functions. Sourced; not run on its own.
 # Pinned stack: uFawkesDevX v1.5.0.
 #
-# Env overrides: GATEWAY_URL, BACKSTAGE_URL, CODER_URL, UFDEVX_DIR.
+# Env overrides: GATEWAY_URL, BACKSTAGE_URL, CODER_URL, UFDEVX_DIR, DORA_API_URL.
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -15,6 +15,7 @@ GATEWAY_URL="${GATEWAY_URL:-http://localhost:8000}"
 SCORE_API_URL="${SCORE_API_URL:-${GATEWAY_URL}/api/score}"
 CODER_URL="${CODER_URL:-}"
 UFDEVX_DIR="${UFDEVX_DIR:-$HOME/dojo-labs/uFawkesDevX}"
+DORA_API_URL="${DORA_API_URL:-http://localhost:8088}"
 
 TOTAL_TESTS=0
 PASSED_TESTS=0
@@ -138,6 +139,54 @@ check_scaffold() {
     record_test "Scaffolded Service" "PASS" "$1 has score.yaml and .fawkespipe.yml"
   else
     record_test "Scaffolded Service" "FAIL" "${UFDEVX_DIR}/$1 not found: re-run the cookiecutter step"
+  fi
+}
+
+# The next checks are for an app released with `make deploy`. Set APP to its name and APP_DIR
+# to its folder first.
+
+# The app has a Git repository of its own, not only the one around it.
+has_own_history() {
+  [ "$(git -C "$APP_DIR" rev-parse --show-toplevel 2> /dev/null)" = "$(cd "$APP_DIR" 2> /dev/null && pwd -P)" ] \
+    && git -C "$APP_DIR" rev-parse --verify --quiet HEAD > /dev/null
+}
+
+# running_commit <compose project>: the commit in the running container's image tag, or nothing.
+running_commit() {
+  local id image
+  id=$(docker compose -p "$1" ps -q --status running 2> /dev/null | head -1)
+  [ -n "$id" ] || return 0
+  image=$(docker inspect --format '{{.Config.Image}}' "$id")
+  git -C "$APP_DIR" rev-parse --verify --quiet "${image#"${APP}":}^{commit}" || true
+}
+
+check_environment() { # <environment> <port> <step>
+  local sha
+  sha=$(running_commit "${APP}-$1")
+  if [ -z "$sha" ]; then
+    record_test "$1" "FAIL" "no commit of ${APP} is running there: see $3"
+  elif [ "$(curl -s --max-time 5 "http://localhost:$2/health" 2> /dev/null | jq -r .status 2> /dev/null)" = "ok" ]; then
+    record_test "$1" "PASS" "commit ${sha:0:12} is running and healthy"
+  else
+    record_test "$1" "FAIL" "commit ${sha:0:12} is running, but http://localhost:$2/health is not ok: see $3"
+  fi
+}
+
+dora() { # <metric>: its value for this app, or nothing
+  curl -s --max-time 5 "${DORA_API_URL}/metrics" 2> /dev/null \
+    | awk -v m="$1" -v t="team_id=\"local/${APP}\"" 'index($0, m "{") == 1 && index($0, t) {print $NF; exit}' || true
+}
+
+check_metrics() { # <steps>
+  local cfr recovery
+  cfr=$(dora dora_cfr_pct)
+  recovery=$(dora dora_fdrt_p50_hours)
+  if [ -z "$cfr" ]; then
+    record_test "Metrics" "FAIL" "dora-api has no deployments for local/${APP}: see Troubleshooting, about DORA_INGESTION_URL"
+  elif awk -v c="$cfr" 'BEGIN {exit !(c > 0 && c < 1)}' && [ -n "$recovery" ]; then
+    record_test "Metrics" "PASS" "dora-api counted a failed release (rate ${cfr}) and your recovery"
+  else
+    record_test "Metrics" "FAIL" "dora-api needs a failed release and a recovery (rate ${cfr}): do $1, then wait 20 seconds"
   fi
 }
 
