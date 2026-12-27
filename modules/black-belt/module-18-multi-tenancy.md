@@ -1005,15 +1005,15 @@ Design multi-tenancy for 10 engineering teams.
 
 **What's the lightest multi-tenancy model?**
 
-- A) Namespace-per-team
-- B) vCluster
-- C) Cluster-per-team
-- D) Virtual machines
+- A) Virtual machine per team
+- B) Cluster per team
+- C) vCluster per team
+- D) Namespace per team
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: A**
+**Answer: D**
 
 </details>
 
@@ -1023,15 +1023,15 @@ Design multi-tenancy for 10 engineering teams.
 
 **What does RBAC stand for?**
 
-- A) Resource-Based Access Control
-- B) Role-Based Access Control
-- C) Rule-Based Access Control
-- D) Rights-Based Access Control
+- A) Rights-Based Access Control
+- B) Rule-Based Access Control
+- C) Role-Based Access Control
+- D) Resource-Based Access Control
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 </details>
 
@@ -1041,15 +1041,15 @@ Design multi-tenancy for 10 engineering teams.
 
 **Which is cluster-scoped?**
 
-- A) Role
-- B) ClusterRole
-- C) RoleBinding
-- D) ResourceQuota
+- A) ResourceQuota
+- B) RoleBinding
+- C) Role
+- D) ClusterRole
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 </details>
 
@@ -1061,8 +1061,8 @@ Design multi-tenancy for 10 engineering teams.
 
 - A) Optimal Policy Agent
 - B) Open Policy Agent
-- C) Orchestrated Policy Administration
-- D) Operational Policy Automation
+- C) Operational Policy Automation
+- D) Orchestrated Policy Administration
 
 <details>
 <summary>Show answer</summary>
@@ -1077,10 +1077,10 @@ Design multi-tenancy for 10 engineering teams.
 
 **What enforces resource limits per namespace?**
 
-- A) NetworkPolicy
-- B) PodSecurityPolicy
+- A) RoleBinding
+- B) NetworkPolicy
 - C) ResourceQuota
-- D) RBAC
+- D) PodSecurityPolicy
 
 <details>
 <summary>Show answer</summary>
@@ -1095,10 +1095,10 @@ Design multi-tenancy for 10 engineering teams.
 
 **Default network policy should be:**
 
-- A) Deny all, whitelist specific traffic
-- B) Allow all, blacklist bad traffic
-- C) No policy needed
-- D) Allow within cluster only
+- A) Deny everything, and allow specific traffic
+- B) Allow everything, and block traffic known to be bad
+- C) Allow everything that stays inside the cluster
+- D) None, because Kubernetes blocks traffic by itself
 
 <details>
 <summary>Show answer</summary>
@@ -1113,15 +1113,15 @@ Design multi-tenancy for 10 engineering teams.
 
 **What does vCluster provide?**
 
-- A) Virtual machines
-- B) Virtual networks
-- C) Virtual Kubernetes control planes
-- D) Virtual storage
+- A) Virtual Kubernetes control planes
+- B) Virtual networks between the nodes
+- C) Virtual machines for each of the teams
+- D) Virtual disks that pods can share
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 </details>
 
@@ -1131,15 +1131,15 @@ Design multi-tenancy for 10 engineering teams.
 
 **Priority Classes are used for:**
 
-- A) Security levels
-- B) Network priority
-- C) Pod scheduling priority during resource contention
-- D) RBAC levels
+- A) Which traffic goes first when the network is busy
+- B) Which pods are scheduled first when resources are short
+- C) Which users may change the resources in a namespace
+- D) Which pods may read the secrets that a namespace holds
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 </details>
 

@@ -508,15 +508,15 @@ This lab walks you through:
 
 **What is an SLI?**
 
-- A) A promise to users about reliability
-- B) A metric that indicates user happiness
-- C) The allowed unreliability
-- D) A dashboard panel
+- A) The amount of unreliability you allow
+- B) A promise to users about reliability
+- C) A panel on a dashboard for managers
+- D) A metric that indicates user happiness
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 An **SLI** is a metric that indicates user happiness (e.g., availability, latency, error rate).
 
@@ -528,15 +528,15 @@ An **SLI** is a metric that indicates user happiness (e.g., availability, latenc
 
 **What is an SLO?**
 
-- A) A metric collection system
-- B) A target value for an SLI over a time window
-- C) An error budget calculation
-- D) A monitoring tool
+- A) A target value for an SLI over a time window
+- B) The amount of errors that is left this month
+- C) A contract that pays users back after an outage
+- D) A system that collects metrics from a service
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 An **SLO** is a target value for an SLI over a time window (e.g., "99.9% availability over 30 days").
 
@@ -548,15 +548,15 @@ An **SLO** is a target value for an SLI over a time window (e.g., "99.9% availab
 
 **How is error budget calculated?**
 
-- A) 100% - SLI
-- B) 100% - SLO
-- C) SLO - SLI
-- D) SLI - SLO
+- A) SLI - SLO
+- B) SLO - SLI
+- C) 100% - SLO
+- D) 100% - SLI
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 Error Budget = 100% - SLO. If SLO is 99.9%, error budget = 0.1%.
 
@@ -568,10 +568,10 @@ Error Budget = 100% - SLO. If SLO is 99.9%, error budget = 0.1%.
 
 **What does a burn rate of 5x mean?**
 
-- A) Service is 5x faster
-- B) 5 errors per minute
-- C) Consuming error budget 5x faster than normal
-- D) 5% error rate
+- A) The service returns 5 errors in each minute that it runs
+- B) The service fails for 5% of the requests that it gets
+- C) The error budget is used up 5 times faster than planned
+- D) The service answers 5 times faster than it did before
 
 <details>
 <summary>Show answer</summary>
@@ -588,15 +588,15 @@ Burn rate = (Error Rate / Error Budget) × Time Window. 5x = consuming budget 5x
 
 **When should you freeze feature deploys?**
 
-- A) Never, always ship features
-- B) Only during incidents
-- C) When error budget is critically low (<10%)
-- D) Every Friday
+- A) Every Friday, whatever is left of the error budget
+- B) When less than 10% of the error budget is left
+- C) Never, because features matter more to users
+- D) During an incident, and at no other time than that
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 Freeze deploys when error budget is critically low (<10% remaining) per error budget policy.
 
@@ -608,15 +608,15 @@ Freeze deploys when error budget is critically low (<10% remaining) per error bu
 
 **What's a good starting point for SLOs?**
 
-- A) 100% (perfection)
-- B) 50% (average)
-- C) Slightly below current performance
-- D) As long as it takes
+- A) 100%, because users expect perfection
+- B) The same number that a large company uses
+- C) 50%, so that you never miss the target
+- D) Slightly below current performance
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 Start slightly below current performance, then tighten as you improve. Easier to tighten than loosen.
 
@@ -624,19 +624,19 @@ Start slightly below current performance, then tighten as you improve. Easier to
 
 ---
 
-#### Question 6
+#### Question 7
 
 **How many SLOs should a service have?**
 
-- A) Exactly 1
-- B) At least 10
-- C) 3-5 most critical metrics
-- D) One per feature
+- A) 3 to 5, for what matters most to users
+- B) One for each feature that the service has
+- C) At least 10, so that nothing goes unseen
+- D) Exactly 1, so that nobody can mix them up
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 3-5 well-chosen SLOs beat 20 mediocre ones. Focus on what users care about.
 
@@ -644,19 +644,19 @@ Start slightly below current performance, then tighten as you improve. Easier to
 
 ---
 
-#### Question 7
+#### Question 8
 
 **What's the purpose of multi-window SLOs?**
 
-- A) Confuse people with more metrics
-- B) Show off monitoring capabilities
-- C) Provide early warning of SLO violations
-- D) Meet compliance requirements
+- A) To give managers more numbers to look at
+- B) To show what your monitoring tools can do
+- C) To meet the rules that an auditor checks
+- D) To warn you early that an SLO is at risk
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 Multi-window SLOs (1h, 1d, 7d, 30d) provide early warning - shorter windows detect trends before 30-day SLO is breached.
 
@@ -664,19 +664,19 @@ Multi-window SLOs (1h, 1d, 7d, 30d) provide early warning - shorter windows dete
 
 ---
 
-#### Question 8
+#### Question 9
 
 **What does Deployment Rework Rate measure?**
 
-- A) All failed deployments
-- B) Incident-driven, unplanned deployments
-- C) All deployments during an incident
-- D) Reverted commits
+- A) All the deployments that failed, whatever the reason
+- B) All the deployments made while an incident was open
+- C) Unplanned deployments, made because of an incident
+- D) All the commits that someone reverted after a release
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 Deployment Rework Rate = unplanned, incident-driven deployments / total deployments. Measures unplanned work due to incidents.
 
@@ -688,10 +688,10 @@ Deployment Rework Rate = unplanned, incident-driven deployments / total deployme
 
 **What should you do when error budget is exhausted?**
 
-- A) Keep deploying and hope for the best
-- B) Freeze feature deploys, focus on reliability
-- C) Blame the team and continue
-- D) Ignore it and keep shipping
+- A) Keep deploying, and hope that nothing else fails
+- B) Freeze feature deploys, and work on reliability
+- C) Find the team that used it up, and carry on
+- D) Raise the budget, and keep on shipping features
 
 <details>
 <summary>Show answer</summary>

@@ -101,15 +101,15 @@ where to look, and then you can try that part of the lab again with a change of 
 
 **You want to know which version of your app is in production. What tells you for certain?**
 
-- A) The newest commit in Git
-- B) The commit in the running container's image name
-- C) The last version that passed in staging
-- D) The message on the app's home page
+- A) The commit in the running container's image name
+- B) The version in the message on the app's home page
+- C) The newest commit on the main branch in Git
+- D) The last version that passed its tests in staging
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 The newest commit may not be deployed, as you saw in Step 4 of the lab. The image name comes from the commit it was built from. *Missed it? Run Step 3's `docker ps` again.*
 
@@ -121,15 +121,15 @@ The newest commit may not be deployed, as you saw in Step 4 of the lab. The imag
 
 **You edited a file, didn't commit it, and ran `make deploy`. What was deployed?**
 
-- A) Your edit
-- B) Nothing, because it stops with an error
-- C) The last commit, without your edit
-- D) Your edit, but only in staging
+- A) Your edit, but only in staging
+- B) Your edit, together with the last commit
+- C) Nothing, because it stops with an error
+- D) The last commit, without your edit
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 `make deploy` releases commits. It prints a note that your changes weren't included. *Missed it? Do Step 4's prediction again.*
 
@@ -141,15 +141,15 @@ The newest commit may not be deployed, as you saw in Step 4 of the lab. The imag
 
 **Why run the same image in staging and production, instead of building it again?**
 
-- A) It uses less disk space
-- B) What you tried is exactly what your users get
-- C) Docker can't build the same code twice
-- D) Production has no build tools
+- A) One image takes less disk space than two images do
+- B) The production server has no tools to build an image
+- C) What you tried is exactly what your users get
+- D) Docker can't build the same code a second time
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 A second build can pick up something different, such as a newer library. *Missed it? Read "Build once, deploy the same thing everywhere".*
 
@@ -161,10 +161,10 @@ A second build can pick up something different, such as a newer library. *Missed
 
 **The same image works in staging and stops at once in production. Where do you look first?**
 
-- A) The app's code
-- B) The Dockerfile
-- C) What differs between the two environments, such as their settings
-- D) The Score service
+- A) The Score service, because it writes the settings
+- B) The app's code, because that's where most bugs are
+- C) What differs between the two, such as their settings
+- D) The Dockerfile, because it decides how the app starts
 
 <details>
 <summary>Show answer</summary>
@@ -181,15 +181,15 @@ The code and the image are the same in both places, so they can't be the only ca
 
 **Production is down after your release. The last version worked, and the release changed no data. What do you do first?**
 
-- A) Find the bug and fix it
-- B) Deploy the last version that worked
-- C) Restart the container a few times
-- D) Deploy the same version to staging again
+- A) Deploy the last version that worked
+- B) Find the bug, fix it and release the fix
+- C) Deploy the same version to staging again
+- D) Restart the container a few times
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 Users get the app back in seconds, and you can look for the bug without them waiting. *Missed it? Do Steps 5 and 6 again.*
 
@@ -221,15 +221,15 @@ Users get the app back in seconds, and you can look for the bug without them wai
 
 **Why doesn't `make deploy` send an event for staging?**
 
-- A) Staging never fails
-- B) uFawkesObs refuses events from staging
-- C) DORA's metrics are about changes that reach production
-- D) Staging has no commit
+- A) Deployments to staging never fail, so there's nothing to count
+- B) DORA's metrics are about changes that reach production
+- C) uFawkesObs refuses an event that comes from staging
+- D) A deployment to staging has no commit that an event could name
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 If staging counted, the numbers would describe your practice runs, not what your users got. *Missed it? Read the start of Step 7.*
 
@@ -241,15 +241,15 @@ If staging counted, the numbers would describe your practice runs, not what your
 
 **When could going back to the older version make things worse?**
 
-- A) When the older version is more than a week old
-- B) When the new version already changed the database in a way the older one can't read
-- C) When staging still runs the new version
-- D) When the older version has fewer features
+- A) When staging still runs the new version, so the two no longer match
+- B) When the older version is missing a feature that users have asked for
+- C) When the older version was built more than a week before the new one
+- D) When the new version changed the database in a way the older one can't read
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 The older code would meet data it doesn't understand. *Missed it? Read "Every release should have a way back".*
 

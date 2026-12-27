@@ -424,21 +424,21 @@ This lab walks you through:
 
 ### Quiz: Advanced Incident Management
 
-**Instructions**: Answer all 10 questions. You need 8/10 (80%) to pass. Unlimited attempts allowed.
+**Instructions**: Answer all 8 questions. You need 7 of 8 (at least 80%) to pass. Unlimited attempts allowed.
 
 #### Question 1
 
 **What is the primary goal of incident response?**
 
-- A) Find who caused the problem
-- B) Restore service as quickly as possible
-- C) Write detailed reports
-- D) Prevent all future incidents
+- A) Restore service as quickly as possible
+- B) Make sure that no incident happens again
+- C) Find out who caused the problem, and why
+- D) Write a detailed report while it happens
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 Incident response primary goal is **service restoration**. Blame comes later (if at all) in blameless postmortems.
 
@@ -450,15 +450,15 @@ Incident response primary goal is **service restoration**. Blame comes later (if
 
 **What makes a postmortem "blameless"?**
 
-- A) Not mentioning anyone's name
-- B) Focusing only on technology
-- C) Assuming good intentions and learning from systems
-- D) Avoiding technical details
+- A) It leaves out the name of everyone who was involved
+- B) It looks only at the technology, and not at the process
+- C) It leaves out technical details that could embarrass a team
+- D) It assumes good intentions, and learns from the system
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 Blameless = assuming good intentions, focusing on systems/processes, learning from the incident.
 
@@ -470,10 +470,10 @@ Blameless = assuming good intentions, focusing on systems/processes, learning fr
 
 **What is the target MTTR for SEV1 incidents?**
 
-- A) < 5 minutes
-- B) < 15 minutes
-- C) < 30 minutes
-- D) < 2 hours
+- A) Less than 5 minutes
+- B) Less than 15 minutes
+- C) Less than 30 minutes
+- D) Less than 2 hours
 
 <details>
 <summary>Show answer</summary>
@@ -490,10 +490,10 @@ Elite MTTR for SEV1 is **< 30 minutes** (Google SRE standard).
 
 **What is the role of an Incident Commander?**
 
-- A) Fix the technical problem
-- B) Coordinate response and make decisions
-- C) Write the postmortem
-- D) Page the oncall engineer
+- A) To wake up the engineer who is on call
+- B) To coordinate the response and make decisions
+- C) To write the postmortem after the incident
+- D) To find the technical problem, and to fix it
 
 <details>
 <summary>Show answer</summary>
@@ -510,15 +510,15 @@ IC coordinates the response, makes decisions, communicates — doesn't necessari
 
 **What is Chaos Engineering?**
 
-- A) Creating random problems in production
-- B) Testing in chaotic environments
-- C) Experimenting to build confidence in system resilience
-- D) Stress testing before launch
+- A) Experiments that build confidence in a system's resilience
+- B) Tests in an environment that nobody has cleaned up for long
+- C) Changes made at random in production, to see what breaks
+- D) Tests with many users at once, before a product's launch
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 Chaos Engineering = disciplined experimentation on a system to build confidence in its ability to withstand turbulent conditions.
 
@@ -530,15 +530,15 @@ Chaos Engineering = disciplined experimentation on a system to build confidence 
 
 **How often should postmortem action items be reviewed?**
 
-- A) Never, they're just documentation
-- B) Only when incidents recur
-- C) Regularly (weekly/bi-weekly) until complete
-- D) Once at the postmortem meeting
+- A) Never, because they're there as documentation
+- B) Once, at the meeting about the postmortem
+- C) When the same incident happens again
+- D) Every week or two, until they're complete
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 Action items must be tracked to completion. Weekly/bi-weekly review ensures follow-through.
 
@@ -552,8 +552,8 @@ Action items must be tracked to completion. Weekly/bi-weekly review ensures foll
 
 - A) Mean Time To Deploy
 - B) Mean Time To Detect
-- C) Mean Time To Document
-- D) Mean Time To Decide
+- C) Mean Time To Decide
+- D) Mean Time To Document
 
 <details>
 <summary>Show answer</summary>
@@ -570,10 +570,10 @@ MTTD = Mean Time To Detect = time from incident start to detection.
 
 **When should you conduct chaos experiments?**
 
-- A) Only in development
-- B) Only during incidents
-- C) Regularly in production with safety measures
-- D) Never, too risky
+- A) During an incident, while everyone is watching
+- B) Never, because the risk is always too high
+- C) Regularly in production, with safety measures
+- D) In development only, where no user can notice
 
 <details>
 <summary>Show answer</summary>

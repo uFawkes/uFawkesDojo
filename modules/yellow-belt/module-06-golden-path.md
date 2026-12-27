@@ -206,15 +206,15 @@ You will:
 
 **What is a golden path?**
 
-- A) The fastest build configuration
-- B) A supported, opinionated way to do a common task
-- C) A deployment strategy
-- D) A security scanning tool
+- A) A supported, opinionated way to do a common task
+- B) A tool that looks for security problems in your code
+- C) The build settings that give the shortest pipeline run
+- D) A way to deploy to a few users before all the others
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 It makes one good way easy. Teams can still leave it when it doesn't fit.
 
@@ -226,15 +226,15 @@ It makes one good way easy. Teams can still leave it when it doesn't fit.
 
 **Which file do you edit to change your pipeline?**
 
-- A) `Makefile`
-- B) `.woodpecker.yml`
-- C) `.fawkespipe.yml`
-- D) `pipeline.yaml`
+- A) `.woodpecker.yml`
+- B) `.fawkespipe.yml`
+- C) `.fawkes/pipeline.yaml`
+- D) `Makefile`
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 `.woodpecker.yml` is generated. An edit there is lost the next time someone runs `make generate-pipeline`.
 
@@ -246,15 +246,15 @@ It makes one good way easy. Teams can still leave it when it doesn't fit.
 
 **A contract enables `lint`, `test` and `dependency_scan`. Which steps start together?**
 
-- A) All three
-- B) `lint` and `dependency-scan`
-- C) `lint` and `test`
-- D) None, unless `advanced.parallel` is on
+- A) None, unless `advanced.parallel` is on
+- B) `lint`, `test` and `dependency-scan`
+- C) `lint` and `dependency-scan`
+- D) `lint` and `test`
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 `test` has `depends_on: [lint]`. The other two have none. `advanced.parallel` is ignored.
 
@@ -266,10 +266,10 @@ It makes one good way easy. Teams can still leave it when it doesn't fit.
 
 **Your second run is as slow as your first in the `test` step. Why?**
 
-- A) The cache is full
-- B) The pipeline has no dependency cache, so `pip install` runs again every time
-- C) `advanced.timeout` is too high
-- D) Woodpecker runs one step at a time
+- A) Woodpecker runs one step at a time, so `test` waits for the others
+- B) Nothing keeps the packages, so `pip install` runs again every time
+- C) `advanced.timeout` is too high, so the step waits before it ends
+- D) The cache is full, so the oldest packages are downloaded again
 
 <details>
 <summary>Show answer</summary>
@@ -286,15 +286,15 @@ Each step starts in a clean container, and the generator sets up no cache.
 
 **You set `advanced.timeout: 30`. What does it do?**
 
-- A) Stops the run after 30 minutes
-- B) Stops each step after 30 minutes
-- C) Adds a comment to `.woodpecker.yml`
-- D) Makes the generator fail
+- A) It adds a comment to `.woodpecker.yml`
+- B) It stops each step after 30 minutes
+- C) It makes the generator fail with an error
+- D) It stops the whole run after 30 minutes
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 Set the real timeout in the repo's settings in Woodpecker.
 
@@ -306,15 +306,15 @@ Set the real timeout in the repo's settings in Woodpecker.
 
 **Which stage fails the run when a package in `requirements.txt` has a known vulnerability?**
 
-- A) `lint`
-- B) `test`
-- C) `dependency_scan`
-- D) `notify_obs`
+- A) `test`
+- B) `dependency_scan`
+- C) `notify_obs`
+- D) `lint`
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 It runs Trivy (or OSV-Scanner) over the repo's files and fails on any finding.
 
@@ -326,15 +326,15 @@ It runs Trivy (or OSV-Scanner) over the repo's files and fails on any finding.
 
 **The platform team improves the `dependency-scan` step. When does your pipeline get it?**
 
-- A) At once
-- B) At your next push
-- C) After you regenerate `.woodpecker.yml` and commit it
-- D) Never
+- A) At your next push, because Woodpecker fetches it then
+- B) Never, because the step was copied when you started
+- C) At once, because all pipelines share the same step
+- D) After you regenerate `.woodpecker.yml` and commit it
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 Woodpecker runs the committed file. `make check-pipeline` tells you when it has fallen behind.
 
@@ -346,15 +346,15 @@ Woodpecker runs the committed file. `make check-pipeline` tells you when it has 
 
 **You want the run to fail when test coverage is under 75%. What works at v2.0.1?**
 
-- A) `stages.test.coverage.threshold: 75`
-- B) `--cov-fail-under=75` in the test command
-- C) `advanced.coverage: 75`
-- D) Nothing
+- A) `advanced.coverage: 75` in the contract
+- B) Nothing, because v2.0.1 can't measure coverage
+- C) `--cov-fail-under=75` in the test command
+- D) `stages.test.coverage.threshold: 75` in the contract
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 The generator runs your command as you wrote it and ignores `coverage`.
 
@@ -366,15 +366,15 @@ The generator runs your command as you wrote it and ignores `coverage`.
 
 **What builds the image when `build.builder` is `cnb`?**
 
-- A) Your `Dockerfile`
-- B) SonarQube
-- C) Cloud Native Buildpacks, through `pack build`
-- D) Portainer
+- A) Cloud Native Buildpacks, through `pack build`
+- B) Portainer, on the server that will run the image
+- C) SonarQube, after its quality gate has passed
+- D) Docker, from the `Dockerfile` in your repository
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 Buildpacks need no `Dockerfile`. The same step also pushes the image.
 
@@ -386,15 +386,15 @@ Buildpacks need no `Dockerfile`. The same step also pushes the image.
 
 **You changed a command, and one run went from 26 to 25 seconds. What have you shown?**
 
-- A) The change made the pipeline faster
-- B) Not much yet: compare several runs before and after
-- C) The cache works
-- D) `test` runs in parallel
+- A) The dependency cache works, and saves one second
+- B) `test` now runs at the same time as the other steps
+- C) The change made the pipeline about 4% faster
+- D) Not much yet: compare several runs before and after
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 In the lab, runs of an unchanged pipeline took 26 and 25 seconds. A gap that size is normal variation.
 

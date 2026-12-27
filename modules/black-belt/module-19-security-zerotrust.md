@@ -950,15 +950,15 @@ Test your understanding with these questions:
 
 Which of the following is NOT a core principle of zero trust?
 
-- A) Never trust, always verify
-- B) Assume breach
-- C) Trust based on network location
-- D) Least privilege access
+- A) Give the least access that works
+- B) Assume that there's been a breach
+- C) Never trust, always verify
+- D) Trust what is inside your network
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 Zero trust explicitly rejects the idea that network location (inside/outside perimeter) should grant trust. All access must be verified regardless of location.
 
@@ -970,15 +970,15 @@ Zero trust explicitly rejects the idea that network location (inside/outside per
 
 What is the main advantage of workload identity over long-lived service account keys?
 
-- A) Easier to configure
-- B) Works with more cloud providers
-- C) Credentials are short-lived and automatically rotated
-- D) Requires less compute resources
+- A) Its credentials are short-lived, and rotate by themselves
+- B) It uses less memory and CPU than checking a key does
+- C) It works with more cloud providers than a key does
+- D) It takes fewer steps to set up than creating a key does
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 Workload identity provides short-lived tokens (typically 1 hour) that are automatically rotated, eliminating the risk of leaked credentials and manual rotation processes.
 
@@ -990,15 +990,15 @@ Workload identity provides short-lived tokens (typically 1 hour) that are automa
 
 What does mTLS (mutual TLS) provide that regular TLS does not?
 
-- A) Faster encryption
-- B) Both client and server authenticate each other
-- C) Compression of network traffic
-- D) Load balancing capabilities
+- A) The requests are spread over all the servers
+- B) The traffic between them is encrypted more quickly
+- C) The traffic between them is compressed on the way
+- D) The client and the server both prove who they are
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 In regular TLS, only the server authenticates to the client. With mTLS, both parties authenticate using certificates, ensuring both ends of the connection are trusted.
 
@@ -1011,14 +1011,14 @@ In regular TLS, only the server authenticates to the client. With mTLS, both par
 Which tool is used to cryptographically sign container images?
 
 - A) Trivy
-- B) Cosign
-- C) Falco
-- D) OPA
+- B) OPA
+- C) Cosign
+- D) Falco
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 Cosign (part of Sigstore project) is used to sign and verify container images. Trivy is for scanning, Falco for runtime security, and OPA for policy enforcement.
 
@@ -1030,15 +1030,15 @@ Cosign (part of Sigstore project) is used to sign and verify container images. T
 
 What happens when a Kubernetes admission controller policy is violated?
 
-- A) The resource is created with a warning
-- B) The resource creation is rejected
-- C) The policy is automatically updated
-- D) An email is sent to administrators
+- A) The resource is rejected, and not created
+- B) The resource is created, and an admin gets an email
+- C) The resource is created, with a warning
+- D) The policy is updated, so that it fits
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 Admission controllers (like Gatekeeper and Kyverno) run before resources are persisted to etcd. If a policy is violated, the API request is rejected and the resource is not created.
 
@@ -1050,10 +1050,10 @@ Admission controllers (like Gatekeeper and Kyverno) run before resources are per
 
 Why should secrets never be stored in Git repositories?
 
-- A) Git is too slow for secret retrieval
-- B) Git history is immutable - secrets remain even if deleted
-- C) Git doesn't support encryption
-- D) Secrets take up too much storage
+- A) Git can't store a file that has been encrypted first
+- B) The history keeps them, even after you delete the file
+- C) Git takes too long to hand a secret to a running app
+- D) Secrets take up more storage than a repository allows
 
 <details>
 <summary>Show answer</summary>
@@ -1070,15 +1070,15 @@ Git history is permanent. Even if you delete a file containing secrets, they rem
 
 What is the primary purpose of an SBOM?
 
-- A) To compress container images
-- B) To list all software components and dependencies in an artifact
-- C) To encrypt network traffic
-- D) To monitor application performance
+- A) To encrypt an artifact on its way to the registry
+- B) To follow how an app performs after its release
+- C) To list every component and dependency in an artifact
+- D) To make a container image smaller before you release it
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 An SBOM provides a complete inventory of all software components, libraries, and dependencies in an artifact, enabling vulnerability tracking and license compliance.
 
@@ -1090,15 +1090,15 @@ An SBOM provides a complete inventory of all software components, libraries, and
 
 Which authentication method is recommended for CI/CD pipelines in a zero trust architecture?
 
-- A) Storing AWS access keys in GitHub Secrets
-- B) Using long-lived service account tokens
-- C) OIDC-based workload identity
-- D) Username and password authentication
+- A) AWS access keys in GitHub Secrets
+- B) OIDC-based workload identity
+- C) Long-lived service account tokens
+- D) A username and a password
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 OIDC-based workload identity (like GitHub Actions OIDC to AWS) provides short-lived credentials without storing long-lived secrets, aligning with zero trust principles.
 

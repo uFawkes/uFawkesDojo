@@ -917,15 +917,15 @@ spec:
 
 **What is the main benefit of Blue-Green deployment?**
 
-- A) Lowest cost
-- B) Instant rollback
-- C) No infrastructure changes
-- D) Automatic testing
+- A) Instant rollback
+- B) No infrastructure changes
+- C) Automatic testing
+- D) Lowest cost
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 </details>
 
@@ -935,10 +935,10 @@ spec:
 
 **In a Rolling Update, what does maxSurge: 2 mean?**
 
-- A) Maximum 2 pods total
-- B) Update 2 pods per minute
-- C) Can have 2 extra pods temporarily during update
-- D) Must have 2 pods available
+- A) At least 2 pods stay available during the update
+- B) There can be at most 2 pods in total during the update
+- C) There can be 2 extra pods during the update
+- D) The update replaces 2 pods every minute
 
 <details>
 <summary>Show answer</summary>
@@ -953,15 +953,15 @@ spec:
 
 **When should you use Recreate strategy?**
 
-- A) Production critical apps
-- B) Never, it's deprecated
-- C) When downtime is acceptable or for incompatible versions
-- D) Only for initial deployment
+- A) Only the first time that you deploy an app to a new cluster
+- B) Never, because Kubernetes has deprecated it in favor of Rolling Update
+- C) When the app is critical, and has to stay available all the time
+- D) When downtime is acceptable, or two versions can't run together
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 </details>
 
@@ -971,15 +971,15 @@ spec:
 
 **What's the primary advantage of Canary deployment?**
 
-- A) Fastest deployment
-- B) Simplest to implement
-- C) Lowest risk with gradual rollout
-- D) Requires least infrastructure
+- A) It needs no more than a single running pod
+- B) It is the simplest strategy to set up and run
+- C) It takes less time than any other strategy
+- D) A problem reaches only a few users at first
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 </details>
 
@@ -989,46 +989,10 @@ spec:
 
 **In Blue-Green, when do you delete the Blue environment?**
 
-- A) Immediately after switching
-- B) Never
-- C) After Green is validated in production
-- D) Before deploying Green
-
-<details>
-<summary>Show answer</summary>
-
-**Answer: C**
-
-</details>
-
----
-
-#### Question 6
-
-**What's required for precise canary traffic control?**
-
-- A) Multiple data centers
-- B) Advanced routing (like Istio or ingress controller)
-- C) Minimum 100 pods
-- D) Manual intervention
-
-<details>
-<summary>Show answer</summary>
-
-**Answer: B**
-
-</details>
-
----
-
-#### Question 7
-
-**Which strategy has the highest infrastructure cost during deployment?**
-
-- A) Blue-Green
-- B) Rolling Update
-- C) Canary
-- D) Recreate
+- A) After Green is validated in production
+- B) Immediately after you switch the traffic
+- C) Never, because the next release needs it
+- D) Before you deploy Green, to free its place
 
 <details>
 <summary>Show answer</summary>
@@ -1039,19 +1003,55 @@ spec:
 
 ---
 
-#### Question 8
+#### Question 6
 
-**What's the main drawback of Rolling Update?**
+**What's required for precise canary traffic control?**
 
-- A) Requires downtime
-- B) Very complex
-- C) Both versions run simultaneously
-- D) Can't rollback
+- A) A second data center to send users to
+- B) A person who moves the traffic by hand
+- C) Advanced routing, such as Istio
+- D) At least 100 pods for each version
 
 <details>
 <summary>Show answer</summary>
 
 **Answer: C**
+
+</details>
+
+---
+
+#### Question 7
+
+**Which strategy has the highest infrastructure cost during deployment?**
+
+- A) Canary
+- B) Blue-Green
+- C) Recreate
+- D) Rolling Update
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 8
+
+**What's the main drawback of Rolling Update?**
+
+- A) You can't go back to the version before it
+- B) Both versions run at the same time for a while
+- C) It needs a service mesh and two full environments
+- D) The app is unavailable until the last pod is replaced
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
 
 </details>
 
