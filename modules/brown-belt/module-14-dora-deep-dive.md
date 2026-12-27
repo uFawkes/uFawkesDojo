@@ -209,7 +209,8 @@ The dora-api accepts events at `POST /event`:
   "repo": "org/my-service",
   "service": "my-service",
   "environment": "production",
-  "commit_sha": "abc123def456",
+  "commit_sha": "3f2a9c41d07be85612fa0c9d7b4e6a1835cd20ef",
+  "first_commit_at": "2026-10-05T11:30:00Z",
   "deployed_at": "2026-10-05T14:30:00Z",
   "status": "success",
   "pipeline_url": "https://ci.example.org/runs/123"
@@ -221,7 +222,7 @@ The dora-api accepts events at `POST /event`:
 | Metric | Computation |
 |--------|-------------|
 | **Deployment Frequency** | `count(deployment_events) / time_window` |
-| **Lead Time for Changes** | `deployment_timestamp - commit_timestamp` (from commit SHA in event) |
+| **Lead Time for Changes** | `deployed_at - first_commit_at`, or `pr_merged_at` when that is all the event has |
 | **Change Failure Rate** | `failed_deployments / total_deployments` (windowed) |
 | **Failed Deployment Recovery Time (FDRT)** | Next successful deployment of the same service after a failed one |
 | **Deployment Rework Rate** | Rework events (hotfix/rollback/patch, matched to a deployment by commit SHA) ÷ total deployments |
@@ -447,19 +448,19 @@ Run `make up-dora` to start the stack with the DORA profile — core observabili
 
 #### Question 9
 
-**What does `stages.image_scan.fail_on: CRITICAL` do?**
+**You send a successful deployment without `first_commit_at` or `pr_merged_at`. What does dora-api do?**
 
-- A) Ignores CRITICAL vulnerabilities, and fails on the others
-- B) Scans for CRITICAL vulnerabilities, and skips the others
-- C) Fails the build if CRITICAL vulnerabilities are found
-- D) Reports CRITICAL vulnerabilities, but never fails the build
+- A) It refuses the event, because a field is missing
+- B) It takes the time of the last commit from Git
+- C) It counts the deployment, but has no lead time for it
+- D) It counts the deployment, with a lead time of zero
 
 <details>
 <summary>Show answer</summary>
 
 **Answer: C**
 
-`fail_on: CRITICAL` sets the severity threshold — the build **fails** if any CRITICAL vulnerabilities are found.
+dora-api never looks in Git. It works out lead time from the times that you send, so an event without them counts for Deployment Frequency only.
 
 </details>
 
@@ -467,19 +468,19 @@ Run `make up-dora` to start the stack with the DORA profile — core observabili
 
 #### Question 10
 
-**How does uFawkesObs handle artifact retention?**
+**Your pipeline sends a deployment event, gets no reply, and sends exactly the same event again. How often is it counted?**
 
-- A) `advanced.artifacts.retention` in `.fawkespipe.yml`
-- B) Someone removes old artifacts by hand, in Harbor's web page
-- C) A Kubernetes TTL controller removes them after some days
-- D) Someone removes old images by hand, with `docker image prune`
+- A) Once, because the two events are the same
+- B) Twice, because each event is stored
+- C) Not at all, because the two cancel each other
+- D) Once, but as a failed deployment
 
 <details>
 <summary>Show answer</summary>
 
 **Answer: A**
 
-uFawkesPipe uses `advanced.artifacts.retention` in `.fawkespipe.yml` to configure artifact retention period (in days).
+dora-api recognizes an identical event and keeps the first one. So a pipeline can safely try again.
 
 </details>
 
@@ -487,19 +488,19 @@ uFawkesPipe uses `advanced.artifacts.retention` in `.fawkespipe.yml` to configur
 
 #### Question 11
 
-**What happens when `stages.image_scan.fail_on: CRITICAL` is set and a CRITICAL vulnerability is found?**
+**A deployment fails at 10:00. At 10:20 you restart the old version by hand. The next deployment succeeds at 11:00. Which recovery time does dora-api report?**
 
-- A) The image is marked as quarantined, and still released
-- B) It logs a warning, and the pipeline goes on
-- C) The pipeline goes on, and opens an issue for you
-- D) The pipeline fails immediately
+- A) None, because you fixed it by hand
+- B) 20 minutes
+- C) 40 minutes
+- D) 1 hour
 
 <details>
 <summary>Show answer</summary>
 
 **Answer: D**
 
-When `fail_on: CRITICAL` is set and a CRITICAL vulnerability is detected, the **pipeline fails immediately**, preventing the vulnerable image from being promoted.
+It measures from the failed deployment to the next successful one, by the time each event arrives. It can't see the restart, so your users may have had the app back sooner than the metric says.
 
 </details>
 

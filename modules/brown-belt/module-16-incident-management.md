@@ -468,19 +468,19 @@ Blameless = assuming good intentions, focusing on systems/processes, learning fr
 
 #### Question 3
 
-**What is the target MTTR for SEV1 incidents?**
+**Your mean time to recover (MTTR) is half an hour shorter than last year. What can you conclude?**
 
-- A) Less than 5 minutes
-- B) Less than 15 minutes
-- C) Less than 30 minutes
-- D) Less than 2 hours
+- A) Your team handles incidents better than it did last year
+- B) Your team has reached the recovery time that Google recommends
+- C) Little from that alone, because chance can move it that much
+- D) Your incidents were less serious than those of last year
 
 <details>
 <summary>Show answer</summary>
 
 **Answer: C**
 
-Elite MTTR for SEV1 is **< 30 minutes** (Google SRE standard).
+A [report by Štěpán Davidovič of Google](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf) simulated this with the incident data of three companies. Nothing was changed, and MTTR still came out at least half an hour better in 10% to 23% of the cases. The report recommends no target time. Look at what happened in each incident as well.
 
 </details>
 
