@@ -1,4 +1,10 @@
 title = "Gitleaks config for uFawkes suite"
+
+# Without this a custom config has no rules at all, and every scan passes.
+# Reviewed findings in old commits are listed by fingerprint in .gitleaksignore.
+[extend]
+useDefault = true
+
 [allowlist]
 description = "Educational/placeholder values allowed in curriculum content"
 paths = []
