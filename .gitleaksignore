@@ -1,0 +1,11 @@
+# Findings a person or agent reviewed: none is a real credential.
+
+# Course examples: a default local login, the AWS documentation key, and a "never do this" sample.
+24c900e551b72d4918cebf0e63ae24d60cbfbaa0:yellow-belt/module-07-security-scanning/lab-01/instructions.md:curl-auth-user:217
+24c900e551b72d4918cebf0e63ae24d60cbfbaa0:yellow-belt/module-07-security-scanning/lab-01/instructions.md:curl-auth-user:265
+24c900e551b72d4918cebf0e63ae24d60cbfbaa0:yellow-belt/module-07-security-scanning/lab-01/instructions.md:generic-api-key:180
+bf5168ed5bcf9b319cc3aa6b5feba273da9a6269:Module 3 GitOps Principles.md:generic-api-key:510
+d3d510bc33f72f2e2b51c3c13abeeef688d11a21:white-belt/module-02-dora-metrics/lab-02/validate.sh:curl-auth-user:152
+
+# The public jwt.io example token, a fixture in the secret validator's self-test.
+a3b67de2133850005070916c8d428b5ec89677fe:scripts/test-check-secret-detection.sh:generic-api-key:101
