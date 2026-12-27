@@ -46,7 +46,7 @@ make status
 
 ## Step 0 — Read the Theory First (if you haven't)
 
-This lab assumes you've read the [Module 16 theory](../README.md#theory--concepts-20-minutes) up through "Incident Command System (ICS)". You should be able to name the incident lifecycle phases, ICS roles, and RCA methods.
+This lab assumes you've read the [Module 16 theory](../README.md#theory-summary-20-minutes) up through "Incident Command System (ICS)". You should be able to name the incident lifecycle phases, ICS roles, and RCA methods.
 
 ---
 

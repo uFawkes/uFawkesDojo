@@ -406,7 +406,7 @@ You'll conduct a complete incident response simulation from detection through po
 
 ### Lab Steps
 
-➡️ **[Lab 01: Full Incident Response Simulation](brown-belt/module-16-incident-management/lab-01/instructions.md)**
+➡️ **[Lab 01: Full Incident Response Simulation](../../brown-belt/module-16-incident-management/lab-01/instructions.md)**
 
 This lab walks you through:
 1. **Detection**: Alert fires, alertmanager pages oncall
@@ -430,12 +430,19 @@ This lab walks you through:
 
 **What is the primary goal of incident response?**
 
-- [ ] A) Find who caused the problem
-- [x] B) Restore service as quickly as possible
-- [ ] C) Write detailed reports
-- [ ] D) Prevent all future incidents
+- A) Find who caused the problem
+- B) Restore service as quickly as possible
+- C) Write detailed reports
+- D) Prevent all future incidents
 
-**Explanation**: Incident response primary goal is **service restoration**. Blame comes later (if at all) in blameless postmortems.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Incident response primary goal is **service restoration**. Blame comes later (if at all) in blameless postmortems.
+
+</details>
 
 ---
 
@@ -443,12 +450,19 @@ This lab walks you through:
 
 **What makes a postmortem "blameless"?**
 
-- [ ] A) Not mentioning anyone's name
-- [ ] B) Focusing only on technology
-- [x] C) Assuming good intentions and learning from systems
-- [ ] D) Avoiding technical details
+- A) Not mentioning anyone's name
+- B) Focusing only on technology
+- C) Assuming good intentions and learning from systems
+- D) Avoiding technical details
 
-**Explanation**: Blameless = assuming good intentions, focusing on systems/processes, learning from the incident.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Blameless = assuming good intentions, focusing on systems/processes, learning from the incident.
+
+</details>
 
 ---
 
@@ -456,12 +470,19 @@ This lab walks you through:
 
 **What is the target MTTR for SEV1 incidents?**
 
-- [ ] A) < 5 minutes
-- [ ] B) < 15 minutes
-- [x] C) < 30 minutes
-- [ ] D) < 2 hours
+- A) < 5 minutes
+- B) < 15 minutes
+- C) < 30 minutes
+- D) < 2 hours
 
-**Explanation**: Elite MTTR for SEV1 is **< 30 minutes** (Google SRE standard).
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Elite MTTR for SEV1 is **< 30 minutes** (Google SRE standard).
+
+</details>
 
 ---
 
@@ -469,12 +490,19 @@ This lab walks you through:
 
 **What is the role of an Incident Commander?**
 
-- [ ] A) Fix the technical problem
-- [x] B) Coordinate response and make decisions
-- [ ] C) Write the postmortem
-- [ ] D) Page the oncall engineer
+- A) Fix the technical problem
+- B) Coordinate response and make decisions
+- C) Write the postmortem
+- D) Page the oncall engineer
 
-**Explanation**: IC coordinates the response, makes decisions, communicates — doesn't necessarily fix the code.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+IC coordinates the response, makes decisions, communicates — doesn't necessarily fix the code.
+
+</details>
 
 ---
 
@@ -482,12 +510,19 @@ This lab walks you through:
 
 **What is Chaos Engineering?**
 
-- [ ] A) Creating random problems in production
-- [ ] B) Testing in chaotic environments
-- [x] C) Experimenting to build confidence in system resilience
-- [ ] D) Stress testing before launch
+- A) Creating random problems in production
+- B) Testing in chaotic environments
+- C) Experimenting to build confidence in system resilience
+- D) Stress testing before launch
 
-**Explanation**: Chaos Engineering = disciplined experimentation on a system to build confidence in its ability to withstand turbulent conditions.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Chaos Engineering = disciplined experimentation on a system to build confidence in its ability to withstand turbulent conditions.
+
+</details>
 
 ---
 
@@ -495,12 +530,19 @@ This lab walks you through:
 
 **How often should postmortem action items be reviewed?**
 
-- [ ] A) Never, they're just documentation
-- [ ] B) Only when incidents recur
-- [x] C) Regularly (weekly/bi-weekly) until complete
-- [ ] D) Once at the postmortem meeting
+- A) Never, they're just documentation
+- B) Only when incidents recur
+- C) Regularly (weekly/bi-weekly) until complete
+- D) Once at the postmortem meeting
 
-**Explanation**: Action items must be tracked to completion. Weekly/bi-weekly review ensures follow-through.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Action items must be tracked to completion. Weekly/bi-weekly review ensures follow-through.
+
+</details>
 
 ---
 
@@ -508,12 +550,19 @@ This lab walks you through:
 
 **What is MTTD?**
 
-- [ ] A) Mean Time To Deploy
-- [x] B) Mean Time To Detect
-- [ ] C) Mean Time To Document
-- [ ] D) Mean Time To Decide
+- A) Mean Time To Deploy
+- B) Mean Time To Detect
+- C) Mean Time To Document
+- D) Mean Time To Decide
 
-**Explanation**: MTTD = Mean Time To Detect = time from incident start to detection.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+MTTD = Mean Time To Detect = time from incident start to detection.
+
+</details>
 
 ---
 
@@ -521,12 +570,19 @@ This lab walks you through:
 
 **When should you conduct chaos experiments?**
 
-- [ ] A) Only in development
-- [ ] B) Only during incidents
-- [x] C) Regularly in production with safety measures
-- [ ] D) Never, too risky
+- A) Only in development
+- B) Only during incidents
+- C) Regularly in production with safety measures
+- D) Never, too risky
 
-**Explanation**: Chaos Engineering requires production experiments (with safety measures) to build real confidence.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Chaos Engineering requires production experiments (with safety measures) to build real confidence.
+
+</details>
 
 ---
 

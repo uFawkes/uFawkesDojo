@@ -950,13 +950,13 @@ Test your understanding with these questions:
 
 Which of the following is NOT a core principle of zero trust?
 
-A) Never trust, always verify
-B) Assume breach
-C) Trust based on network location
-D) Least privilege access
+- A) Never trust, always verify
+- B) Assume breach
+- C) Trust based on network location
+- D) Least privilege access
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: C**
 
@@ -970,13 +970,13 @@ Zero trust explicitly rejects the idea that network location (inside/outside per
 
 What is the main advantage of workload identity over long-lived service account keys?
 
-A) Easier to configure
-B) Works with more cloud providers
-C) Credentials are short-lived and automatically rotated
-D) Requires less compute resources
+- A) Easier to configure
+- B) Works with more cloud providers
+- C) Credentials are short-lived and automatically rotated
+- D) Requires less compute resources
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: C**
 
@@ -990,13 +990,13 @@ Workload identity provides short-lived tokens (typically 1 hour) that are automa
 
 What does mTLS (mutual TLS) provide that regular TLS does not?
 
-A) Faster encryption
-B) Both client and server authenticate each other
-C) Compression of network traffic
-D) Load balancing capabilities
+- A) Faster encryption
+- B) Both client and server authenticate each other
+- C) Compression of network traffic
+- D) Load balancing capabilities
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -1010,13 +1010,13 @@ In regular TLS, only the server authenticates to the client. With mTLS, both par
 
 Which tool is used to cryptographically sign container images?
 
-A) Trivy
-B) Cosign
-C) Falco
-D) OPA
+- A) Trivy
+- B) Cosign
+- C) Falco
+- D) OPA
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -1030,13 +1030,13 @@ Cosign (part of Sigstore project) is used to sign and verify container images. T
 
 What happens when a Kubernetes admission controller policy is violated?
 
-A) The resource is created with a warning
-B) The resource creation is rejected
-C) The policy is automatically updated
-D) An email is sent to administrators
+- A) The resource is created with a warning
+- B) The resource creation is rejected
+- C) The policy is automatically updated
+- D) An email is sent to administrators
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -1050,13 +1050,13 @@ Admission controllers (like Gatekeeper and Kyverno) run before resources are per
 
 Why should secrets never be stored in Git repositories?
 
-A) Git is too slow for secret retrieval
-B) Git history is immutable - secrets remain even if deleted
-C) Git doesn't support encryption
-D) Secrets take up too much storage
+- A) Git is too slow for secret retrieval
+- B) Git history is immutable - secrets remain even if deleted
+- C) Git doesn't support encryption
+- D) Secrets take up too much storage
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -1070,13 +1070,13 @@ Git history is permanent. Even if you delete a file containing secrets, they rem
 
 What is the primary purpose of an SBOM?
 
-A) To compress container images
-B) To list all software components and dependencies in an artifact
-C) To encrypt network traffic
-D) To monitor application performance
+- A) To compress container images
+- B) To list all software components and dependencies in an artifact
+- C) To encrypt network traffic
+- D) To monitor application performance
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -1090,13 +1090,13 @@ An SBOM provides a complete inventory of all software components, libraries, and
 
 Which authentication method is recommended for CI/CD pipelines in a zero trust architecture?
 
-A) Storing AWS access keys in GitHub Secrets
-B) Using long-lived service account tokens
-C) OIDC-based workload identity
-D) Username and password authentication
+- A) Storing AWS access keys in GitHub Secrets
+- B) Using long-lived service account tokens
+- C) OIDC-based workload identity
+- D) Username and password authentication
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: C**
 

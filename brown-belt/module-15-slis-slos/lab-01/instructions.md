@@ -53,7 +53,7 @@ export GRAFANA_PASSWORD=$(grep -E '^GRAFANA_ADMIN_PASSWORD=' .env | cut -d= -f2-
 
 ## Step 0 — Read the Theory First (if you haven't)
 
-This lab assumes you've read the [Module 15 theory](../README.md#theory--concepts-30-minutes) up through "Error Budget Policies". You should be able to define SLI, SLO and error budget, and explain burn rate.
+This lab assumes you've read the [Module 15 theory](../../../modules/brown-belt/module-15-slis-slos.md) up through "Error Budget Policies". You should be able to define SLI, SLO and error budget, and explain burn rate.
 
 ---
 

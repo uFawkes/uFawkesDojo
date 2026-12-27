@@ -110,12 +110,19 @@ where to look. Then you can try that part of the lab again with a change of your
 
 **You edited `compose.yaml` and committed it, but the app didn't change. Why?**
 
-- [ ] A) The agent only looks once a day
-- [x] B) You didn't push, and the agent reads the shared repository
-- [ ] C) You have to restart the agent after each change
-- [ ] D) The agent waits for someone to approve it
+- A) The agent only looks once a day
+- B) You didn't push, and the agent reads the shared repository
+- C) You have to restart the agent after each change
+- D) The agent waits for someone to approve it
 
-**Explanation**: Your commit was only in your own copy. *Missed it? Do Step 3 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Your commit was only in your own copy. *Missed it? Do Step 3 again.*
+
+</details>
 
 ---
 
@@ -123,12 +130,19 @@ where to look. Then you can try that part of the lab again with a change of your
 
 **A colleague changes a setting on the running system by hand. The agent is set to correct drift. What happens?**
 
-- [ ] A) Their change stays until the next release
-- [ ] B) The agent copies their change into Git
-- [x] C) The agent puts the setting from Git back
-- [ ] D) The agent stops and waits
+- A) Their change stays until the next release
+- B) The agent copies their change into Git
+- C) The agent puts the setting from Git back
+- D) The agent stops and waits
 
-**Explanation**: The agent changes what runs, never what's in Git. To keep the fix, they'd have to put it in Git. *Missed it? Do Step 4 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The agent changes what runs, never what's in Git. To keep the fix, they'd have to put it in Git. *Missed it? Do Step 4 again.*
+
+</details>
 
 ---
 
@@ -136,12 +150,19 @@ where to look. Then you can try that part of the lab again with a change of your
 
 **You push a change with a mistake in it. What does the agent do?**
 
-- [ ] A) It refuses the change
-- [x] B) It applies the change
-- [ ] C) It goes back to the last good version
-- [ ] D) It asks you to confirm
+- A) It refuses the change
+- B) It applies the change
+- C) It goes back to the last good version
+- D) It asks you to confirm
 
-**Explanation**: The agent makes things match Git. Finding the mistake is the job of a review and of tests, before that. *Missed it? Do Step 5 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+The agent makes things match Git. Finding the mistake is the job of a review and of tests, before that. *Missed it? Do Step 5 again.*
+
+</details>
 
 ---
 
@@ -149,12 +170,19 @@ where to look. Then you can try that part of the lab again with a change of your
 
 **What does `git revert` do to the mistake in your history?**
 
-- [ ] A) It removes the commit
-- [ ] B) It hides the commit from the agent
-- [x] C) It adds a new commit that undoes it, and keeps the old one
-- [ ] D) It moves the commit to another branch
+- A) It removes the commit
+- B) It hides the commit from the agent
+- C) It adds a new commit that undoes it, and keeps the old one
+- D) It moves the commit to another branch
 
-**Explanation**: You can still see what ran and when. *Missed it? Look at the last output of Step 5.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+You can still see what ran and when. *Missed it? Look at the last output of Step 5.*
+
+</details>
 
 ---
 
@@ -162,12 +190,19 @@ where to look. Then you can try that part of the lab again with a change of your
 
 **Which of these is written declaratively?**
 
-- [ ] A) "Stop the app, download version two, then start it"
-- [x] B) "Version two of the app should be running on port 8093"
-- [ ] C) "If version one runs, upgrade it"
-- [ ] D) "Run the install script again"
+- A) "Stop the app, download version two, then start it"
+- B) "Version two of the app should be running on port 8093"
+- C) "If version one runs, upgrade it"
+- D) "Run the install script again"
 
-**Explanation**: It says what should be true. The others are steps. *Missed it? Read `compose.yaml` again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+It says what should be true. The others are steps. *Missed it? Read `compose.yaml` again.*
+
+</details>
 
 ---
 
@@ -175,12 +210,19 @@ where to look. Then you can try that part of the lab again with a change of your
 
 **What is the main security difference when an agent pulls, instead of a pipeline pushing?**
 
-- [ ] A) Git no longer needs a password
-- [ ] B) Nobody can change the system any more
-- [x] C) No system outside needs the right to change production
-- [ ] D) The app is encrypted
+- A) Git no longer needs a password
+- B) Nobody can change the system any more
+- C) No system outside needs the right to change production
+- D) The app is encrypted
 
-**Explanation**: The agent runs beside the app and only reads Git. It is powerful itself, so it still needs protecting. *Missed it? Read "Push or pull".*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The agent runs beside the app and only reads Git. It is powerful itself, so it still needs protecting. *Missed it? Read "Push or pull".*
+
+</details>
 
 ---
 
@@ -188,12 +230,19 @@ where to look. Then you can try that part of the lab again with a change of your
 
 **The agent says all is well, but users say the app gives wrong answers. How can both be true?**
 
-- [ ] A) The agent is broken
-- [x] B) What runs matches Git, and what's in Git has a bug
-- [ ] C) Git is out of date
-- [ ] D) That can't happen with GitOps
+- A) The agent is broken
+- B) What runs matches Git, and what's in Git has a bug
+- C) Git is out of date
+- D) That can't happen with GitOps
 
-**Explanation**: Matching Git and working well are two different things. *Missed it? Read "What GitOps doesn't do".*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Matching Git and working well are two different things. *Missed it? Read "What GitOps doesn't do".*
+
+</details>
 
 ---
 
@@ -201,12 +250,19 @@ where to look. Then you can try that part of the lab again with a change of your
 
 **A report finds that teams with more GitOps practices deliver better. What can you conclude?**
 
-- [ ] A) GitOps makes teams deliver better
-- [ ] B) Teams without GitOps deliver badly
-- [x] C) The two go together in that survey, and the cause is open
-- [ ] D) Your team will speed up by the same amount
+- A) GitOps makes teams deliver better
+- B) Teams without GitOps deliver badly
+- C) The two go together in that survey, and the cause is open
+- D) Your team will speed up by the same amount
 
-**Explanation**: Strong teams may adopt more practices of every kind. A survey can't tell which came first. *Missed it? Read "What the research says, and doesn't".*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Strong teams may adopt more practices of every kind. A survey can't tell which came first. *Missed it? Read "What the research says, and doesn't".*
+
+</details>
 
 ---
 

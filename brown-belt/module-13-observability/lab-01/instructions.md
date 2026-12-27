@@ -76,7 +76,7 @@ On Linux, also run the three `sudo chown -R …` commands `make init` prints. Wi
 
 ## Step 0 — Read the Theory First (if you haven't)
 
-This lab assumes you've read the [Module 13 theory](../README.md#theory--concepts-25-minutes) up through "uFawkesObs vs. Fawkes Kubernetes Monitoring". You should be able to name the three pillars of observability and identify the uFawkesObs stack components.
+This lab assumes you've read the [Module 13 theory](../../../modules/brown-belt/module-13-observability.md) up through "uFawkesObs vs. Fawkes Kubernetes Monitoring". You should be able to name the three pillars of observability and identify the uFawkesObs stack components.
 
 ---
 

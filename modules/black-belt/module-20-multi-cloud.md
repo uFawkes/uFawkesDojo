@@ -952,15 +952,15 @@ fawkes lab stop --module 20
 
 Which is a VALID reason to adopt multi-cloud architecture?
 
-A) To learn new technologies
-B) Regulatory requirement for data residency in specific regions
-C) To have leverage in vendor negotiations
-D) To avoid making architectural decisions
+- A) To learn new technologies
+- B) Regulatory requirement for data residency in specific regions
+- C) To have leverage in vendor negotiations
+- D) To avoid making architectural decisions
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: B**
 
 Data residency requirements (e.g., GDPR mandating EU data stay in EU) are legitimate drivers for multi-cloud. Learning, negotiation leverage, and avoiding decisions are poor reasons that don't justify the added complexity.
 
@@ -972,15 +972,15 @@ Data residency requirements (e.g., GDPR mandating EU data stay in EU) are legiti
 
 What is the typical operational overhead increase when moving from single-cloud to multi-cloud?
 
-A) 5-10%
-B) 15-20%
-C) 30-50%
-D) 100%+
+- A) 5-10%
+- B) 15-20%
+- C) 30-50%
+- D) 100%+
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** C
+**Answer: C**
 
 Industry studies show multi-cloud typically adds 30-50% operational overhead due to: multiple IAM systems, divergent tooling, team training, lost volume discounts, and increased complexity.
 
@@ -992,15 +992,15 @@ Industry studies show multi-cloud typically adds 30-50% operational overhead due
 
 For a system requiring RTO (Recovery Time Objective) of 30 minutes, which DR strategy is most appropriate?
 
-A) Cold standby (infrastructure provisioned on-demand)
-B) Warm standby (infrastructure pre-provisioned, app in standby)
-C) Hot standby (active-active across clouds)
-D) No DR needed
+- A) Cold standby (infrastructure provisioned on-demand)
+- B) Warm standby (infrastructure pre-provisioned, app in standby)
+- C) Hot standby (active-active across clouds)
+- D) No DR needed
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: B**
 
 Warm standby balances cost and recovery time. Cold standby takes too long (>30 min to provision infrastructure). Hot standby (active-active) is overkill for 30-minute RTO and significantly more expensive.
 
@@ -1012,15 +1012,15 @@ Warm standby balances cost and recovery time. Cold standby takes too long (>30 m
 
 Which component is NOT helpful for multi-cloud Kubernetes portability?
 
-A) CSI (Container Storage Interface) drivers
-B) Crossplane for cloud resource provisioning
-C) AWS Lambda functions
-D) External Secrets Operator
+- A) CSI (Container Storage Interface) drivers
+- B) Crossplane for cloud resource provisioning
+- C) AWS Lambda functions
+- D) External Secrets Operator
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** C
+**Answer: C**
 
 AWS Lambda is cloud-specific and tightly coupled to AWS. CSI drivers, Crossplane, and External Secrets Operator all provide abstraction layers that work across clouds.
 
@@ -1032,15 +1032,15 @@ AWS Lambda is cloud-specific and tightly coupled to AWS. CSI drivers, Crossplane
 
 Why is data transfer between clouds expensive?
 
-A) Bandwidth limitations
-B) Cloud providers charge high egress fees
-C) Encryption overhead
-D) Latency penalties
+- A) Bandwidth limitations
+- B) Cloud providers charge high egress fees
+- C) Encryption overhead
+- D) Latency penalties
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: B**
 
 Cloud providers charge significant egress fees (often $0.08-0.12/GB) when data leaves their network. This makes active-active multi-cloud with frequent data sync very expensive.
 
@@ -1052,15 +1052,15 @@ Cloud providers charge significant egress fees (often $0.08-0.12/GB) when data l
 
 What does an Istio multi-cluster east-west gateway provide?
 
-A) Load balancing within a single cluster
-B) Secure connectivity between clusters in different clouds
-C) DNS resolution for external services
-D) Container image registry
+- A) Load balancing within a single cluster
+- B) Secure connectivity between clusters in different clouds
+- C) DNS resolution for external services
+- D) Container image registry
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: B**
 
 East-west gateways enable secure, mTLS-encrypted communication between services in different Kubernetes clusters, even across cloud providers.
 
@@ -1072,15 +1072,15 @@ East-west gateways enable secure, mTLS-encrypted communication between services 
 
 What is the key difference between Terraform and Crossplane for multi-cloud?
 
-A) Terraform is faster
-B) Crossplane uses Kubernetes APIs, Terraform uses CLI
-C) Terraform only supports AWS
-D) Crossplane is cheaper
+- A) Terraform is faster
+- B) Crossplane uses Kubernetes APIs, Terraform uses CLI
+- C) Terraform only supports AWS
+- D) Crossplane is cheaper
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: B**
 
 Crossplane provisions cloud resources using Kubernetes Custom Resources (declarative, reconciliation loops). Terraform uses its own CLI and state files (imperative with state management).
 
@@ -1092,15 +1092,15 @@ Crossplane provisions cloud resources using Kubernetes Custom Resources (declara
 
 When should you prefer cloud-native services over cloud-agnostic tools?
 
-A) Never, always use cloud-agnostic
-B) When speed-to-market and features outweigh portability concerns
-C) Only for non-production environments
-D) When you have unlimited budget
+- A) Never, always use cloud-agnostic
+- B) When speed-to-market and features outweigh portability concerns
+- C) Only for non-production environments
+- D) When you have unlimited budget
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: B**
 
 Cloud-native services (Lambda, DynamoDB, BigQuery) offer better performance, features, and developer experience. Use them when portability is not a primary concern (which is most startups and many enterprises).
 

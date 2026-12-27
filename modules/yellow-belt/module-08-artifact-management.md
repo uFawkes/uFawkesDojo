@@ -103,12 +103,19 @@ where to look. Then you can try that part of the lab again with a new version of
 
 **Production runs `my-app:latest`. A user reports a bug. What's your first problem?**
 
-- [ ] A) `latest` is slower to download
-- [x] B) You can't tell which commit it was built from
-- [ ] C) `latest` can't be signed
-- [ ] D) Staging can't use the same tag
+- A) `latest` is slower to download
+- B) You can't tell which commit it was built from
+- C) `latest` can't be signed
+- D) Staging can't use the same tag
 
-**Explanation**: `latest` moves with every push and names no commit. *Missed it? Do Step 2 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+`latest` moves with every push and names no commit. *Missed it? Do Step 2 again.*
+
+</details>
 
 ---
 
@@ -116,12 +123,19 @@ where to look. Then you can try that part of the lab again with a new version of
 
 **Which name proves that two servers run exactly the same image?**
 
-- [ ] A) The tag
-- [x] B) The digest
-- [ ] C) The container's name
-- [ ] D) The date it was built
+- A) The tag
+- B) The digest
+- C) The container's name
+- D) The date it was built
 
-**Explanation**: The digest is worked out from the content, so the same digest means the same image. *Missed it? Do Step 4 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+The digest is worked out from the content, so the same digest means the same image. *Missed it? Do Step 4 again.*
+
+</details>
 
 ---
 
@@ -129,12 +143,19 @@ where to look. Then you can try that part of the lab again with a new version of
 
 **Staging looks good. How does the version get to production?**
 
-- [ ] A) Build the same commit again, for production
-- [x] B) Deploy the image that staging runs
-- [ ] C) Copy the code to the production server
-- [ ] D) Push the image again as `latest`
+- A) Build the same commit again, for production
+- B) Deploy the image that staging runs
+- C) Copy the code to the production server
+- D) Push the image again as `latest`
 
-**Explanation**: You tried that image, so that's the one your users should get. *Missed it? Read "Build once, then promote".*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+You tried that image, so that's the one your users should get. *Missed it? Read "Build once, then promote".*
+
+</details>
 
 ---
 
@@ -142,12 +163,19 @@ where to look. Then you can try that part of the lab again with a new version of
 
 **Someone pushes another image under your tag, and you deploy the tag. What stops it?**
 
-- [ ] A) The registry notices the change
-- [ ] B) Docker compares it with the old one
-- [x] C) The deploy checks the signature, and that image has none from your key
-- [ ] D) Nothing can
+- A) The registry notices the change
+- B) Docker compares it with the old one
+- C) The deploy checks the signature, and that image has none from your key
+- D) Nothing can
 
-**Explanation**: The signature belongs to the digest you signed. *Missed it? Do Step 5 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The signature belongs to the digest you signed. *Missed it? Do Step 5 again.*
+
+</details>
 
 ---
 
@@ -155,12 +183,19 @@ where to look. Then you can try that part of the lab again with a new version of
 
 **An image has a valid signature from your team's key. What do you know?**
 
-- [ ] A) It has no known holes
-- [ ] B) It passed all tests
-- [x] C) It's exactly the image that someone with the key signed
-- [ ] D) It was built today
+- A) It has no known holes
+- B) It passed all tests
+- C) It's exactly the image that someone with the key signed
+- D) It was built today
 
-**Explanation**: A signature says who and what, not how good. *Missed it? Read "What a signature tells you".*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+A signature says who and what, not how good. *Missed it? Read "What a signature tells you".*
+
+</details>
 
 ---
 
@@ -168,12 +203,19 @@ where to look. Then you can try that part of the lab again with a new version of
 
 **All your images are signed, but nothing checks the signatures. How much safer are you?**
 
-- [ ] A) Fully safe
-- [ ] B) Safe in production only
-- [x] C) Hardly at all, because an unsigned image still gets deployed
-- [ ] D) Less safe than before
+- A) Fully safe
+- B) Safe in production only
+- C) Hardly at all, because an unsigned image still gets deployed
+- D) Less safe than before
 
-**Explanation**: It's the refusal that protects you. *Missed it? Look at the second step in `deploy.sh`.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+It's the refusal that protects you. *Missed it? Look at the second step in `deploy.sh`.*
+
+</details>
 
 ---
 
@@ -181,12 +223,19 @@ where to look. Then you can try that part of the lab again with a new version of
 
 **Your clean-up keeps the ten newest images. When does that break production?**
 
-- [ ] A) When two images have the same size
-- [x] B) When production runs an older image and has to fetch it again
-- [ ] C) When you build on a weekend
-- [ ] D) Never
+- A) When two images have the same size
+- B) When production runs an older image and has to fetch it again
+- C) When you build on a weekend
+- D) Never
 
-**Explanation**: It may keep running for weeks. Then the server restarts, and the image is gone. *Missed it? Do Step 6 again.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+It may keep running for weeks. Then the server restarts, and the image is gone. *Missed it? Do Step 6 again.*
+
+</details>
 
 ---
 
@@ -194,12 +243,19 @@ where to look. Then you can try that part of the lab again with a new version of
 
 **You deleted old tags, and the registry is as big as before. Why?**
 
-- [ ] A) The tags come back after a restart
-- [ ] B) Digests can't be deleted
-- [x] C) Removing a tag only removes a name. The content goes in a separate step
-- [ ] D) Signatures take up the space
+- A) The tags come back after a restart
+- B) Digests can't be deleted
+- C) Removing a tag only removes a name. The content goes in a separate step
+- D) Signatures take up the space
 
-**Explanation**: That step is called garbage collection. *Missed it? Look at the end of `cleanup.sh`.*
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+That step is called garbage collection. *Missed it? Look at the end of `cleanup.sh`.*
+
+</details>
 
 ---
 

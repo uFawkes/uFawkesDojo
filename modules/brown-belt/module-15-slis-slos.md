@@ -482,7 +482,7 @@ You'll implement a complete SLI/SLO/Error Budget system for a sample service usi
 - ✅ uFawkesObs v1.0.1 running locally
 - ✅ Module 13 (Observability) and Module 14 (DORA) complete
 
-➡️ **[Lab 01: Implementing SLIs/SLOs/Error Budgets](brown-belt/module-15-slis-slos/lab-01/instructions.md)**
+➡️ **[Lab 01: Implementing SLIs/SLOs/Error Budgets](../../brown-belt/module-15-slis-slos/lab-01/instructions.md)**
 
 This lab walks you through:
 1. Creating SLI recording rules for a sample service
@@ -508,12 +508,19 @@ This lab walks you through:
 
 **What is an SLI?**
 
-- [ ] A) A promise to users about reliability
-- [x] B) A metric that indicates user happiness
-- [ ] C) The allowed unreliability
-- [ ] D) A dashboard panel
+- A) A promise to users about reliability
+- B) A metric that indicates user happiness
+- C) The allowed unreliability
+- D) A dashboard panel
 
-**Explanation**: An **SLI** is a metric that indicates user happiness (e.g., availability, latency, error rate).
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+An **SLI** is a metric that indicates user happiness (e.g., availability, latency, error rate).
+
+</details>
 
 ---
 
@@ -521,12 +528,19 @@ This lab walks you through:
 
 **What is an SLO?**
 
-- [ ] A) A metric collection system
-- [x] B) A target value for an SLI over a time window
-- [ ] C) An error budget calculation
-- [ ] D) A monitoring tool
+- A) A metric collection system
+- B) A target value for an SLI over a time window
+- C) An error budget calculation
+- D) A monitoring tool
 
-**Explanation**: An **SLO** is a target value for an SLI over a time window (e.g., "99.9% availability over 30 days").
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+An **SLO** is a target value for an SLI over a time window (e.g., "99.9% availability over 30 days").
+
+</details>
 
 ---
 
@@ -534,12 +548,19 @@ This lab walks you through:
 
 **How is error budget calculated?**
 
-- [ ] A) 100% - SLI
-- [x] B) 100% - SLO
-- [ ] C) SLO - SLI
-- [ ] D) SLI - SLO
+- A) 100% - SLI
+- B) 100% - SLO
+- C) SLO - SLI
+- D) SLI - SLO
 
-**Explanation**: Error Budget = 100% - SLO. If SLO is 99.9%, error budget = 0.1%.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Error Budget = 100% - SLO. If SLO is 99.9%, error budget = 0.1%.
+
+</details>
 
 ---
 
@@ -547,12 +568,19 @@ This lab walks you through:
 
 **What does a burn rate of 5x mean?**
 
-- [ ] A) Service is 5x faster
-- [ ] B) 5 errors per minute
-- [x] C) Consuming error budget 5x faster than normal
-- [ ] D) 5% error rate
+- A) Service is 5x faster
+- B) 5 errors per minute
+- C) Consuming error budget 5x faster than normal
+- D) 5% error rate
 
-**Explanation**: Burn rate = (Error Rate / Error Budget) × Time Window. 5x = consuming budget 5x faster than sustainable rate.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Burn rate = (Error Rate / Error Budget) × Time Window. 5x = consuming budget 5x faster than sustainable rate.
+
+</details>
 
 ---
 
@@ -560,12 +588,19 @@ This lab walks you through:
 
 **When should you freeze feature deploys?**
 
-- [ ] A) Never, always ship features
-- [ ] B) Only during incidents
-- [x] C) When error budget is critically low (<10%)
-- [ ] D) Every Friday
+- A) Never, always ship features
+- B) Only during incidents
+- C) When error budget is critically low (<10%)
+- D) Every Friday
 
-**Explanation**: Freeze deploys when error budget is critically low (<10% remaining) per error budget policy.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Freeze deploys when error budget is critically low (<10% remaining) per error budget policy.
+
+</details>
 
 ---
 
@@ -573,12 +608,19 @@ This lab walks you through:
 
 **What's a good starting point for SLOs?**
 
-- [ ] A) 100% (perfection)
-- [ ] B) 50% (average)
-- [x] C) Slightly below current performance
-- [ ] D) As long as it takes
+- A) 100% (perfection)
+- B) 50% (average)
+- C) Slightly below current performance
+- D) As long as it takes
 
-**Explanation**: Start slightly below current performance, then tighten as you improve. Easier to tighten than loosen.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Start slightly below current performance, then tighten as you improve. Easier to tighten than loosen.
+
+</details>
 
 ---
 
@@ -586,12 +628,19 @@ This lab walks you through:
 
 **How many SLOs should a service have?**
 
-- [ ] A) Exactly 1
-- [ ] B) At least 10
-- [x] C) 3-5 most critical metrics
-- [ ] D) One per feature
+- A) Exactly 1
+- B) At least 10
+- C) 3-5 most critical metrics
+- D) One per feature
 
-**Explanation**: 3-5 well-chosen SLOs beat 20 mediocre ones. Focus on what users care about.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+3-5 well-chosen SLOs beat 20 mediocre ones. Focus on what users care about.
+
+</details>
 
 ---
 
@@ -599,12 +648,19 @@ This lab walks you through:
 
 **What's the purpose of multi-window SLOs?**
 
-- [ ] A) Confuse people with more metrics
-- [ ] B) Show off monitoring capabilities
-- [x] C) Provide early warning of SLO violations
-- [ ] D) Meet compliance requirements
+- A) Confuse people with more metrics
+- B) Show off monitoring capabilities
+- C) Provide early warning of SLO violations
+- D) Meet compliance requirements
 
-**Explanation**: Multi-window SLOs (1h, 1d, 7d, 30d) provide early warning - shorter windows detect trends before 30-day SLO is breached.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Multi-window SLOs (1h, 1d, 7d, 30d) provide early warning - shorter windows detect trends before 30-day SLO is breached.
+
+</details>
 
 ---
 
@@ -612,12 +668,19 @@ This lab walks you through:
 
 **What does Deployment Rework Rate measure?**
 
-- [ ] A) All failed deployments
-- [x] B) Incident-driven, unplanned deployments
-- [ ] C) All deployments during an incident
-- [ ] D) Reverted commits
+- A) All failed deployments
+- B) Incident-driven, unplanned deployments
+- C) All deployments during an incident
+- D) Reverted commits
 
-**Explanation**: Deployment Rework Rate = unplanned, incident-driven deployments / total deployments. Measures unplanned work due to incidents.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Deployment Rework Rate = unplanned, incident-driven deployments / total deployments. Measures unplanned work due to incidents.
+
+</details>
 
 ---
 
@@ -625,12 +688,19 @@ This lab walks you through:
 
 **What should you do when error budget is exhausted?**
 
-- [ ] Keep deploying and hope for the best
-- [x] Freeze feature deploys, focus on reliability
-- [ ] Blame the team and continue
-- [ ] Ignore it and keep shipping
+- A) Keep deploying and hope for the best
+- B) Freeze feature deploys, focus on reliability
+- C) Blame the team and continue
+- D) Ignore it and keep shipping
 
-**Explanation**: Per error budget policy: budget exhausted → deploy freeze + reliability sprint.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Per error budget policy: budget exhausted → deploy freeze + reliability sprint.
+
+</details>
 
 ---
 

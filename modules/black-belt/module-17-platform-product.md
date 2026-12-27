@@ -944,13 +944,13 @@ fawkes lab stop --module 17
 
 What's the key difference between "platform as infrastructure" vs "platform as a product"?
 
-A) Products are externally sold, infrastructure is internal
-B) Products focus on user satisfaction, infrastructure focuses on uptime
-C) Products cost more to build
-D) Infrastructure is more reliable
+- A) Products are externally sold, infrastructure is internal
+- B) Products focus on user satisfaction, infrastructure focuses on uptime
+- C) Products cost more to build
+- D) Infrastructure is more reliable
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -964,13 +964,13 @@ Platform as a product treats internal developers as customers and measures succe
 
 Which user research method provides the deepest insights into developer pain points?
 
-A) Anonymous surveys
-B) Usage analytics
-C) In-person interviews with observation
-D) Support ticket analysis
+- A) Anonymous surveys
+- B) Usage analytics
+- C) In-person interviews with observation
+- D) Support ticket analysis
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: C**
 
@@ -984,13 +984,13 @@ One-on-one interviews combined with observing actual workflows reveal not just w
 
 Why create user personas for your platform?
 
-A) To segment users for marketing
-B) Different roles have different needs requiring tailored solutions
-C) It's a requirement for product management
-D) To decide which users to prioritize
+- A) To segment users for marketing
+- B) Different roles have different needs requiring tailored solutions
+- C) It's a requirement for product management
+- D) To decide which users to prioritize
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -1004,13 +1004,13 @@ Frontend developers, backend engineers, data scientists, and SREs have vastly di
 
 Your platform has an NPS of -15. What does this mean?
 
-A) 15% of users are happy
-B) More detractors than promoters - urgent action needed
-C) Average satisfaction is 15%
-D) Normal score for internal platforms
+- A) 15% of users are happy
+- B) More detractors than promoters - urgent action needed
+- C) Average satisfaction is 15%
+- D) Normal score for internal platforms
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -1024,13 +1024,13 @@ NPS = % Promoters - % Detractors. A negative NPS means you have more unhappy use
 
 You have two features: "Real-time logs" (high impact, high effort) and "Improved docs" (medium impact, low effort). Which should you build first?
 
-A) Real-time logs (higher impact)
-B) Improved docs (faster to ship)
-C) Build both simultaneously
-D) Survey users to decide
+- A) Real-time logs (higher impact)
+- B) Improved docs (faster to ship)
+- C) Build both simultaneously
+- D) Survey users to decide
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -1044,13 +1044,13 @@ Start with "quick wins" (medium impact, low effort) to build momentum and trust.
 
 Your platform has 40% adoption after 6 months. What should you do?
 
-A) Mandate usage via policy
-B) Interview non-adopters to understand barriers
-C) Add more features to attract users
-D) Wait longer for organic adoption
+- A) Mandate usage via policy
+- B) Interview non-adopters to understand barriers
+- C) Add more features to attract users
+- D) Wait longer for organic adoption
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: B**
 
@@ -1064,13 +1064,13 @@ Low adoption indicates your platform doesn't meet user needs. Talk to the 60% wh
 
 Which metric best indicates your platform is succeeding?
 
-A) Number of features shipped
-B) Infrastructure uptime percentage
-C) Improvement in DORA metrics for users
-D) Size of your platform team
+- A) Number of features shipped
+- B) Infrastructure uptime percentage
+- C) Improvement in DORA metrics for users
+- D) Size of your platform team
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: C**
 
@@ -1084,13 +1084,13 @@ The ultimate measure of platform success is whether it improves outcomes for you
 
 A senior engineer requests a niche feature that would take 2 months but only helps their team. How do you respond?
 
-A) "No, we're too busy"
-B) "File a ticket and we'll get to it eventually"
-C) Build it (they're senior so must be important)
-D) Explain current priorities and understand the underlying need
+- A) "No, we're too busy"
+- B) "File a ticket and we'll get to it eventually"
+- C) Build it (they're senior so must be important)
+- D) Explain current priorities and understand the underlying need
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
 **Answer: D**
 
