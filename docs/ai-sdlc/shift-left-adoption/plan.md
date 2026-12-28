@@ -13,6 +13,7 @@ which runs the tools that aren't hooks (doctor, agent gate, triage,
 | ---- | --------------------------------------------------------------------------------------------------------------------- |
 | C5a  | CI calls uFawkesPipe's reusable Pre-flight (both hook stages, the commit-msg hook), pinned by SHA                     |
 | C5b  | The shared hooks (parity, semgrep, Trivy, stamps), actionlint and schema hooks, `require-tool` for tool-backed hooks, `.shift-left.yml`, the doctor at session start, the agent gate, the devcontainer, `make doctor` |
+| C5c  | Move to uFawkesPipe v3.1.2 (uFawkesPipe#378): the shared hooks by tag under the uFawkes address instead of an unreleased commit, every reusable workflow at the same release, and `scripts/shift-left.sh` copied from that release, which reads both addresses |
 
 ## Verification Strategy
 
@@ -21,4 +22,5 @@ which runs the tools that aren't hooks (doctor, agent gate, triage,
 | Every hook runs in CI or says why not   | `bash scripts/shift-left.sh check-shift-left-parity` (also a hook): every hook in CI or listed    |
 | CI's two stages pass                     | Both stages run locally as Pre-flight runs them (`SKIP` from `.shift-left.yml`), then CI |
 | The checks actually run in a clone      | `make doctor`                                                                             |
+| One Pipe release, no unreleased pin     | `grep -rn "uFawkesPipe" .github/workflows .pre-commit-config.yaml` names only v3.1.2       |
 | Nothing slips back                       | uFawkes.dev's `/status/` matrix, rebuilt daily                                            |
