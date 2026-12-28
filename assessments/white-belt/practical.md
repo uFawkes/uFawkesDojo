@@ -1,7 +1,7 @@
 # White Belt Practical
 
 **Time**: about 75 minutes (a guess until learners have timed it)
-**Runs against**: [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0) and [uFawkesObs v1.0.0](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.0.0) (Docker Compose)
+**Runs against**: [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0) and [uFawkesObs v1.2.0](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 **You pass when**: the check at the end shows `Failed : 0`
 
 You take a new app into production, deal with a colleague's faulty change, work out your numbers,
@@ -77,8 +77,10 @@ order that is best for your users.
 
 ## Task 3: Work out your own numbers (5 minutes)
 
-Count your production deploys of `belt-app`, and work out the change failure rate. Write it at the
-top of `notes.md` **before** you look it up.
+Count the commits of `belt-app` that you put into production, and how many of them failed. Work out
+the change failure rate. Write it at the top of `notes.md` **before** you look it up.
+
+A commit counts once, even if you deployed it again to recover.
 
 **Done when**: your number matches the one that uFawkesObs worked out. It needs about 20 seconds
 after your last deploy.

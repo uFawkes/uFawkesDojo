@@ -2,7 +2,7 @@
 
 **Belt Level**: 🟤 Brown Belt
 **Estimated Time**: 3-4 hours (25 min theory + 60 min lab + 10 min quiz)
-**Prerequisites**: Modules 9-12 complete, uFawkesObs v1.0.1 (the lab starts it)
+**Prerequisites**: Modules 9-12 complete, uFawkesObs v1.2.0 (the lab starts it)
 **DORA Capability**: Observability, Monitoring, Alerting
 
 ---
@@ -46,13 +46,13 @@ By the end of this module, you will be able to:
 
 | Component | Version | Role |
 |-----------|---------|------|
-| **Prometheus** | v3.5.4 | Metrics storage & query |
-| **Grafana** | 12.3.7 | Visualization, dashboards, alerting UI |
-| **Loki** | 3.3.2 | Log aggregation |
-| **Tempo** | 2.10.5 | Distributed tracing |
+| **Prometheus** | v3.13.7 | Metrics storage & query |
+| **Grafana** | 12.4.14 | Visualization, dashboards, alerting UI |
+| **Loki** | 3.6.17 | Log aggregation |
+| **Tempo** | 2.10.11 | Distributed tracing |
 | **Alertmanager** | 0.34.1 | Alert routing & notification |
-| **Alloy** | v1.12.2 | Log collection (replaces Promtail) |
-| **OTel Collector** | 0.120.0 | Telemetry ingestion (OTLP) |
+| **Alloy** | v1.22.1 | Log collection (replaces Promtail) |
+| **OTel Collector** | 0.162.0 | Telemetry ingestion (OTLP) |
 
 ### uFawkesObs vs Fawkes (Kubernetes)
 
@@ -79,9 +79,9 @@ This lab walks you through:
 4. Configuring alerting rules and Alertmanager
 5. Enabling DORA metrics profile and verifying metrics collection
 
-**Runs against**: [uFawkesObs `v1.0.1`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) (Docker Compose)
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 
-> **Run for real on 2026-11-10 against `v1.0.1` (stable), from a fresh clone, through the stack's APIs.** Grafana's browser-only clicks were not exercised in a browser. See the [audit](../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
+> **Run for real on 2026-12-28 against `v1.2.0` (stable), from a fresh clone, through the stack's APIs.** Grafana's browser-only clicks were not exercised in a browser. See the [audit](../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
 
 **Prerequisites**: Module 12 complete, a pinned uFawkesObs checkout (the lab shows how)
 

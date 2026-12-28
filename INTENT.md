@@ -29,7 +29,8 @@ Labs follow the suite's release order and pin a released stack tag, never
 uFawkesAI tagged `v2.0.0` on 2026-10-07 (with `fawkes-space:2.0.0`).
 **As of 2026-11-21** the stable tags the labs pin are uFawkesObs `v1.0.1`,
 uFawkesPipe `v2.0.1` and uFawkesDevX `v1.2.0`. **As of 2026-12-26** White Belt 1 and 4
-and Yellow Belt 5 to 8 pin uFawkesDevX `v1.5.0`, and Yellow Belt 7 pins uFawkesPipe `v3.1.1`. Labs written ahead of a release
+and Yellow Belt 5 to 8 pin uFawkesDevX `v1.5.0`, and Yellow Belt 7 pins uFawkesPipe `v3.1.1`.
+**As of 2026-12-28** every lab that uses uFawkesObs pins `v1.2.0`. Labs written ahead of a release
 are marked "not yet run for real" until they are verified against a tag that
 exists (see the audit below).
 
@@ -53,13 +54,13 @@ been run, for real").
 - `white-belt/module-00-vibe-coding-to-agentic/lab-01/` ("Start here") — on
   uFawkesAI `v2.0.0`, 14/14, run verbatim end to end, devcontainer included,
   by `start-here-live.yml` on every change to the lab and nightly.
-- `white-belt/module-02-dora-metrics/lab-01/` — on uFawkesObs `v1.1.0-rc.1`
-  (pre-release pin), re-run in #79.
-- `brown-belt/module-13-observability/lab-01/` — on uFawkesObs
-  `v1.1.0-rc.1` (pre-release pin), run verbatim end to end in #86.
+- `white-belt/module-02-dora-metrics/lab-01/` and `lab-02/` — on uFawkesObs `v1.2.0`
+  (and uFawkesAI `v3.2.0` for lab-02). Every command was run from start to finish on
+  2026-12-28; lab-01 runs as written on GitHub's Linux machines nightly.
 - `brown-belt/module-13-observability/` to `module-16-incident-management/`
-  (`lab-01` each) — on uFawkesObs `v1.0.1` (stable), run on 2026-11-10 through
-  the stack's APIs; Grafana's browser-only clicks were not exercised.
+  (`lab-01` each) — on uFawkesObs `v1.2.0`. Every command was run from start to finish,
+  one lab after the other on one stack, on 2026-12-28. Grafana's browser-only clicks were
+  not exercised.
 - `white-belt/module-03-gitops-principles/lab-01/` — on Docker and Git alone, with a small
   agent the lab ships. Every command is run from start to finish on GitHub's Linux machines,
   first on 2026-12-26, then nightly.
@@ -67,15 +68,14 @@ been run, for real").
   database to set up). Not run: Step 6 (needs the `coder` CLI). Its other commands were
   re-run by script on 2026-12-26, with Module 4's.
 - `white-belt/module-04-first-deployment/lab-01/` — on uFawkesDevX `v1.5.0` and uFawkesObs
-  `v1.0.0`. Every command is run from start to finish on GitHub's Linux machines, first on
-  2026-12-26 against uFawkesDevX's `main` just before v1.5.0, then nightly.
+  `v1.2.0`. Every command is run from start to finish on GitHub's Linux machines, nightly.
 - `yellow-belt/module-07-security-scanning/lab-01/` — on uFawkesPipe `v3.1.1`, whose
   `make ci-exec` runs a pipeline with no server. Every command is run from start to finish on
   GitHub's Linux machines, first on 2026-12-26, then nightly.
 - `yellow-belt/module-08-artifact-management/lab-01/` — on Docker and a local registry, with
   uFawkesDevX's app template. Every command is run from start to finish on GitHub's Linux
   machines, first on 2026-12-26, then nightly.
-- `assessments/white-belt/` — a practical on uFawkesDevX `v1.5.0` and uFawkesObs `v1.0.0`, and two
+- `assessments/white-belt/` — a practical on uFawkesDevX `v1.5.0` and uFawkesObs `v1.2.0`, and two
   sets of 20 questions. Every command of the practical is run from start to finish on GitHub's
   Linux machines, first on 2026-12-26, then nightly. No learner has taken it yet.
 - `yellow-belt/module-05-ci-fundamentals/` and `module-06-golden-path/`

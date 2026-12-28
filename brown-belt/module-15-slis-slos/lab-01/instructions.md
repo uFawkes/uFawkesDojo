@@ -3,9 +3,9 @@
 **Module**: Brown Belt — Module 15: SLIs, SLOs, and Error Budgets
 **Estimated Time**: 45 minutes
 **Difficulty**: Advanced (Modules 13-14 complete required)
-**Runs against**: [uFawkesObs `v1.0.1`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) (Docker Compose)
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 
-> **Run for real on 2026-11-10 against `v1.0.1` (stable), from a fresh clone, through the stack's APIs.** Every rule, query and command below ran, and the outputs are what they printed (your numbers will differ). Step 2.2 and Clean Up restart Prometheus instead of reloading it (see the note in 2.2). `validate.sh` passed 8/8. Grafana's browser-only clicks were not exercised: the dashboard is imported through Grafana's API. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
+> **Run for real on 2026-12-28 against `v1.2.0` (stable), after Module 14 on the same stack, through the stack's APIs.** Every rule, query and command below ran, and the outputs are what they printed (your numbers will differ). Step 2.2 and Clean Up restart Prometheus instead of reloading it (see the note in 2.2). `validate.sh` passed 8/8. Grafana's browser-only clicks were not exercised: the dashboard is imported through Grafana's API. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
 
 ---
 
@@ -30,7 +30,7 @@ uFawkesObs ships Prometheus, Grafana and Alertmanager in Docker Compose, and Pro
 
 ## Prerequisites
 
-**Required**: the uFawkesObs stack from Module 13, running at `v1.0.1`
+**Required**: the uFawkesObs stack from Module 13, running at `v1.2.0`
 
 ```bash
 cd ~/dojo-labs/uFawkesObs

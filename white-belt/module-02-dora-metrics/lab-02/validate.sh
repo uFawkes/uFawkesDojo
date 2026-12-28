@@ -140,7 +140,7 @@ fi
 
 # ── The learner's event reached Loki ─────────────────────────────────────
 # The Step 3 query, over the last 7 days.
-query="{service_name=\"${LAB_REPO##*/}\", exporter=\"OTLP\"} | json | line_format \"{{.body}}\" | json | event=\"deploy-marker\""
+query="{service_name=\"${LAB_REPO##*/}\"} | json | event=\"deploy-marker\""
 loki_out=$(curl -fsSG --max-time 10 http://localhost:3100/loki/api/v1/query_range \
   --data-urlencode "query=${query}" --data-urlencode "since=168h" 2>&1) || true
 if jq -e '.data.result | length > 0' <<< "$loki_out" > /dev/null 2>&1; then

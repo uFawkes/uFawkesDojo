@@ -4,7 +4,7 @@
 **Estimated Time**: 20 minutes
 **Difficulty**: Beginner (no CI/CD pipeline experience required)
 **Prerequisites**: [Lab 01](../lab-01/instructions.md) completed. This lab uses the same uFawkesObs checkout and the two events you sent there.
-**Runs against**: [uFawkesObs `v1.0.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.0.0) (your Lab 01 checkout, Docker Compose) + [uFawkesAI `v2.3.1`](https://github.com/uFawkes/uFawkesAI/releases/tag/v2.3.1) scripts
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (your Lab 01 checkout, Docker Compose) + [uFawkesAI `v3.2.0`](https://github.com/uFawkes/uFawkesAI/releases/tag/v3.2.0) scripts
 
 ---
 
@@ -36,7 +36,7 @@ make status
 
 # Get the scripts, in a folder next to uFawkesObs
 cd ..
-git clone -c advice.detachedHead=false --depth 1 --branch v2.3.1 \
+git clone -c advice.detachedHead=false --depth 1 --branch v3.2.0 \
   https://github.com/uFawkes/uFawkesAI.git
 cd uFawkesAI
 ```
@@ -74,7 +74,7 @@ bash scripts/emit-dora-event.sh deploy-marker --status success --environment pro
 `dora_event`:
 
 ```json
-{"schema_version":"1.0","event_type":"deployment","repo":"your-name/dojo-lab","service":"dojo-lab","environment":"production","commit_sha":"2cf67b4afc9bfa934fd69f9da138a1449deb7d82","deployed_at":"2026-12-25T07:51:59Z","status":"success","pipeline_url":"https://example.com/ci/3","ai_assisted":false}
+{"schema_version":"1.0","event_type":"deployment","repo":"your-name/dojo-lab","service":"dojo-lab","environment":"production","commit_sha":"4d0a17fb3a87607d20de951aededab873fb118d7","deployed_at":"2026-12-25T07:51:59Z","status":"success","pipeline_url":"https://example.com/ci/3","ai_assisted":false}
 ```
 
 If you have `gh` installed, you also see warnings about looking up a pull
@@ -128,14 +128,14 @@ When a number on a dashboard looks wrong, the logs show what was really sent.
 2. Switch the query editor to **Code** and run:
 
    ```logql
-   {service_name="dojo-lab", exporter="OTLP"} | json | line_format "{{.body}}" | json | event="deploy-marker"
+   {service_name="dojo-lab"} | json | event="deploy-marker"
    ```
 
 3. Open the log line. You should see the event from Step 1, with the same
    `commit_sha`.
 
-The query reads from left to right: pick the log stream of your service, unwrap
-the collector's envelope to get the event itself, then keep only deployments.
+The query reads from left to right: pick the logs of your service, read each line
+as JSON, then keep only deployments.
 
 uFawkesAI has a script that checks this path without a browser. It sends a
 marked `job-finish` event, which is not a deployment and changes no DORA number,
@@ -149,7 +149,7 @@ bash scripts/verify-dora-event-in-loki.sh
 **Expected output** (your marker differs):
 
 ```
-LogQL: {service_name="dojo-lab", exporter="OTLP"} | json | line_format "{{.body}}" | json | event="job-finish" | step="verify-20261225T075159Z-22822"
+LogQL: {service_name="dojo-lab"} | json | event="job-finish" | step="verify-20261225T075159Z-22822"
 ✅ Event found in Loki:
 {"@timestamp":"2026-12-25T07:51:59Z","level":"info","logger":"dora",...}
 ```
@@ -226,7 +226,7 @@ Without `gh` there are 13 tests, and the `gh` line reads `[⊘]`. That is fine.
 
 ```bash
 # From your uFawkesObs checkout:
-docker compose --profile core --profile dora down
+make down
 ```
 
 This stops the containers and keeps your events. Nothing else needs removing.

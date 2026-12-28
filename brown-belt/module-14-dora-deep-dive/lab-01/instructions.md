@@ -3,9 +3,9 @@
 **Module**: Brown Belt — Module 14: DORA Metrics Deep Dive
 **Estimated Time**: 60 minutes
 **Difficulty**: Advanced (Module 13 complete required)
-**Runs against**: [uFawkesObs `v1.0.1`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) (Docker Compose), the same checkout as Module 13, with the DORA profile
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose), the same checkout as Module 13, with the DORA profile
 
-> **Run for real on 2026-11-10 against `v1.0.1` (stable), from a fresh clone.** Steps 1 to 7 and `validate.sh` (9/9) were run: the events, the PromQL in Prometheus's HTTP API, the Grafana datasources through its API, and the alert rules (loaded, then checked as `pending` or `inactive`). Steps 2, 5 and 6 changed on 2026-12-25 (lead time, no restarts) and were re-run on `v1.0.0`, whose DORA code is the same. Grafana's browser-only clicks (building and saving the dashboard) were not exercised in a browser. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
+> **Run for real on 2026-12-28 against `v1.2.0` (stable), after Module 13 on the same stack.** Every command ran in order: the events, the PromQL in Prometheus's HTTP API, and the alert rules (loaded, then checked as `pending` or `inactive`). `validate.sh` passed 9/9. `v1.2.0` measures recovery per service, so the hotfixes in Steps 2.4 and 5.3 now go to a service that failed. Grafana's browser-only clicks (building and saving the dashboard) were not exercised in a browser. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
 
 ---
 
@@ -123,7 +123,11 @@ curl -s http://localhost:8088/metrics | grep 'your-name/dojo-lab'
 dora_deployment_frequency_per_week{team_id="your-name/dojo-lab",tier="low"} 0.23333333333333334
 dora_cfr_pct{team_id="your-name/dojo-lab",tier="elite"} 0.0
 dora_rework_rate_pct{team_id="your-name/dojo-lab",tier="elite"} 0.0
+dora_cfr_ratio{team_id="your-name/dojo-lab",tier="elite"} 0.0
+dora_rework_rate_ratio{team_id="your-name/dojo-lab",tier="elite"} 0.0
 ```
+
+The two `_ratio` lines hold the same numbers as the `_pct` lines, under a clearer name. This lab uses `_pct`.
 
 Prometheus scrapes this endpoint directly.
 
@@ -204,14 +208,14 @@ curl -s -w "  HTTP %{http_code}\n" -X POST http://localhost:8088/event \
 Rework is its own event type. It points at the deployment it reworks by that deployment's `commit_sha`, and counts toward the Rework Rate only when `user_visible` is `true`. Send the hotfix deployment first, then the rework event for it:
 
 ```bash
-# The hotfix deployment
+# The hotfix deployment, for the service that failed
 curl -s -w "  HTTP %{http_code}\n" -X POST http://localhost:8088/event \
   -H "Content-Type: application/json" \
   -d '{
     "schema_version": "1.0",
     "event_type": "deployment",
     "repo": "your-name/dojo-lab",
-    "service": "hotfix-service",
+    "service": "failing-service",
     "environment": "production",
     "commit_sha": "'"$(printf '%040d' 1408)"'",
     "deployed_at": "'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'",
@@ -251,9 +255,11 @@ dora_lead_time_p95_hours{team_id="your-name/dojo-lab"} 5.75
 dora_fdrt_p50_hours{team_id="your-name/dojo-lab",tier="elite"} 0.0
 dora_cfr_pct{team_id="your-name/dojo-lab",tier="medium"} 0.1111111111111111
 dora_rework_rate_pct{team_id="your-name/dojo-lab",tier="medium"} 0.1111111111111111
+dora_cfr_ratio{team_id="your-name/dojo-lab",tier="medium"} 0.1111111111111111
+dora_rework_rate_ratio{team_id="your-name/dojo-lab",tier="medium"} 0.1111111111111111
 ```
 
-One failed deployment in nine is a change failure rate of 0.111, and one user-visible rework event in nine deployments is a rework rate of 0.111. `fdrt` is failed deployment recovery time: the next successful deployment of the same repo after the failure. Lead time comes from the six events that carry `first_commit_at`: their first commits were one to six hours old, so the median (p50) is 3.5 hours and the p95 is 5.75.
+The change failure rate counts changes, and a change is a commit: one failed commit in nine is 0.111. The lab uses a new commit for every deployment, so here it is the same as one deployment in nine. One user-visible rework event in nine deployments is a rework rate of 0.111. `fdrt` is failed deployment recovery time: from the failure to the next successful deployment of the same service. You sent the hotfix seconds after the failure, so it is close to 0. Lead time comes from the six events that carry `first_commit_at`: their first commits were one to six hours old, so the median (p50) is 3.5 hours and the p95 is 5.75.
 
 > ✅ **Checkpoint**: Events sent, and all five metrics are served.
 
@@ -297,7 +303,7 @@ dora_cfr_pct * 100
 
 #### Failed Deployment Recovery Time (FDRT)
 ```promql
-# Median hours from a failed deployment to the next success of the same repo
+# Median hours from a failed deployment to the next success of the same service
 dora_fdrt_p50_hours
 
 # In minutes
@@ -382,14 +388,14 @@ sleep 20
 ### 5.3 Test Deployment Rework Rate
 
 ```bash
-# A second hotfix deployment, and the rework event for it
+# A hotfix deployment for one of the failed services, and the rework event for it
 curl -s -w "  HTTP %{http_code}\n" -X POST http://localhost:8088/event \
   -H "Content-Type: application/json" \
   -d '{
     "schema_version": "1.0",
     "event_type": "deployment",
     "repo": "your-name/dojo-lab",
-    "service": "hotfix-service",
+    "service": "chaos-service-1",
     "environment": "production",
     "commit_sha": "'"$(printf '%040d' 1414)"'",
     "deployed_at": "'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'",

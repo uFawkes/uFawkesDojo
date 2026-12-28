@@ -2,7 +2,7 @@
 
 **Belt Level**: 🟤 Brown Belt
 **Duration**: 3-4 hours
-**Prerequisites**: Modules 9-12 complete, uFawkesObs v1.0.1 running locally
+**Prerequisites**: Modules 9-12 complete, uFawkesObs v1.2.0 running locally
 **DORA Capabilities**: Observability, Continuous Delivery, Monitoring
 
 ---
@@ -116,12 +116,12 @@ You've mastered this module when you can:
 
 | Component | Version | Role |
 |-----------|---------|------|
-| **Prometheus** | v3.5.4 | Metrics storage & query |
-| **Grafana** | 12.4.13 | Visualization, dashboards, alerting UI |
+| **Prometheus** | v3.13.7 | Metrics storage & query |
+| **Grafana** | 12.4.14 | Visualization, dashboards, alerting UI |
 | **Loki** | 3.6.17 | Log aggregation |
-| **Tempo** | 2.10.5 | Distributed tracing |
+| **Tempo** | 2.10.11 | Distributed tracing |
 | **Alertmanager** | 0.34.1 | Alert routing & notification |
-| **Alloy** | v1.14.2 | Log collection (replaces Promtail) |
+| **Alloy** | v1.22.1 | Log collection (replaces Promtail) |
 | **OTel Collector** | 0.162.0 | Telemetry ingestion (OTLP) |
 
 ---
@@ -150,7 +150,7 @@ You'll deploy the uFawkesObs stack, explore the pre-built observability componen
 
 **Time Estimate**: 60 minutes
 **Difficulty**: Advanced
-**Prerequisites**: Modules 9-12 complete, uFawkesObs v1.0.1 running locally
+**Prerequisites**: Modules 9-12 complete, uFawkesObs v1.2.0 running locally
 
 ➡️ **[Lab 01: Observability Stack with uFawkesObs](../../brown-belt/module-13-observability/lab-01/instructions.md)**
 
@@ -161,7 +161,7 @@ This lab walks you through:
 3. Configuring alerting rules and Alertmanager
 3. Enabling DORA metrics profile and verifying metrics collection
 
-**Runs against**: [uFawkesObs `v1.0.1`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) (Docker Compose)
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 
 **Validation**: `bash brown-belt/module-13-observability/lab-01/validate.sh`
 

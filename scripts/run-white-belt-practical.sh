@@ -88,12 +88,12 @@ task_2_to_4() {
   release staging
   release production
 
-  # Four deploys to production, and one of them failed, so 25%. A wrong number first.
+  # Three commits went to production, and one of them failed, so 33%. A wrong number first.
   sed -i 's/^Change failure rate: .*/Change failure rate: 50%/
     s/^## .*/&\n\nOne or two sentences go here, in the words of the learner./' "$BELT/notes.md"
   sleep 20
   must_fail "the change failure rate is wrong" "you wrote 50%"
-  sed -i 's/^Change failure rate: .*/Change failure rate: 25%/' "$BELT/notes.md"
+  sed -i 's/^Change failure rate: .*/Change failure rate: 33%/' "$BELT/notes.md"
 
   git init -q --bare -b main "$BELT/environment.git"
   git init -q -b main "$BELT/environment"

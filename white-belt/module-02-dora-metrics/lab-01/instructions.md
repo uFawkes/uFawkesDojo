@@ -3,7 +3,7 @@
 **Module**: White Belt — Module 2: DORA Metrics
 **Estimated Time**: 25 minutes (the dashboard needs up to two minutes to catch up after each event)
 **Difficulty**: Beginner (no Grafana or DORA experience required)
-**Runs against**: [uFawkesObs `v1.0.0`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.0) (Docker Compose), not `fawkes`/Kubernetes. This is the stable release.
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose), not `fawkes`/Kubernetes. This is the stable release.
 
 ---
 
@@ -41,9 +41,9 @@ DORA metrics before starting.
 
 ```bash
 # In a separate directory from your uFawkesDojo checkout:
-export OBS_TAG=v1.0.0
+export OBS_TAG=v1.2.0
 git clone -c advice.detachedHead=false --depth 1 --branch "$OBS_TAG" \
-  https://github.com/paruff/uFawkesObs.git
+  https://github.com/uFawkes/uFawkesObs.git
 cd uFawkesObs
 
 # Copy the env template and set a real Grafana password
@@ -104,8 +104,7 @@ Now open **Dashboards → uFawkesObs — DORA Metrics**. Its first panel says
 **"DORA 2026 — Five Key Metrics"** — not four. Find the panel for the fifth
 metric, **Rework Rate** (% of merged work later reverted or hotfixed). The
 DORA research program added this in late 2025; the theory doc covers it as
-"Deployment Rework Rate", and here you see it live. Ignore the two "uFawkesRes PostgreSQL" panels
-near the bottom: uFawkesRes is deprecated and this lab does not use them.
+"Deployment Rework Rate", and here you see it live.
 
 ✅ **Checkpoint**: You should be able to point at a specific panel for each
 of the five metrics before moving on.
@@ -269,14 +268,10 @@ Failed      : 0
 
 ```bash
 # From your uFawkesObs checkout:
-docker compose --profile core --profile dora down
+make down
 ```
 
-`make down` does not stop this stack at this version: it runs
-`docker compose down` without the profiles `make up-dora` started
-([uFawkesObs#617](https://github.com/paruff/uFawkesObs/issues/617)). This lab
-used the `dora` profile's self-contained SQLite backend — nothing to clean up
-beyond stopping containers.
+This stops the containers and keeps your events in `data/`. Lab 02 uses them.
 
 ---
 
