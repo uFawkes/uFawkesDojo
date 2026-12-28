@@ -190,7 +190,7 @@ jobs:
           fi
           echo "all expected services healthy"
 
-      # uFawkesObs v1.0.1 publishes no dora_* sample until events arrive, and
+      # uFawkesObs publishes no dora_* sample until events arrive, and
       # the labs' Step 2 (the student half) sends them. Send the same shapes:
       # a failure, then a success carrying first_commit_at (lead time needs it;
       # recovery time needs a success after a failure), and a rework event.

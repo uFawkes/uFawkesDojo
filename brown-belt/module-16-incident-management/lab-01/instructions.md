@@ -3,9 +3,9 @@
 **Module**: Brown Belt — Module 16: Advanced Incident Management
 **Estimated Time**: 45 minutes
 **Difficulty**: Advanced (Modules 13-15 complete required)
-**Runs against**: [uFawkesObs `v1.0.1`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) (Docker Compose)
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 
-> **Run for real on 2026-11-10 against `v1.0.1` (stable), from a fresh clone, through the stack's APIs.** The incident is real: you stop a container, the stack's own `ServiceDown` alert fires, and you investigate with the stack's own metrics and logs. The commands ran and the outputs are what they printed (your numbers and times will differ). `validate.sh` passed 8/8. Grafana's browser-only clicks (Explore) were not exercised: the same queries run through the Prometheus, Loki and Alertmanager APIs. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
+> **Run for real on 2026-12-28 against `v1.2.0` (stable), after Module 15 on the same stack, through the stack's APIs.** The incident is real: you stop a container, the stack's own `ServiceDown` alert fires, and you investigate with the stack's own metrics and logs. The commands ran and the outputs are what they printed (your numbers and times will differ). `validate.sh` passed 8/8. Grafana's browser-only clicks (Explore) were not exercised: the same queries run through the Prometheus, Loki and Alertmanager APIs. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
 
 ---
 
@@ -29,7 +29,7 @@ uFawkesObs ships the whole detect → investigate → verify loop in Docker Comp
 
 ## Prerequisites
 
-**Required**: the uFawkesObs stack from Module 13, running at `v1.0.1`
+**Required**: the uFawkesObs stack from Module 13, running at `v1.2.0`
 
 ```bash
 cd ~/dojo-labs/uFawkesObs

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Validate White Belt Module 04 Lab 01 (uFawkesDevX v1.5.0, uFawkesObs v1.0.0).
+# Validate White Belt Module 04 Lab 01 (uFawkesDevX v1.5.0, uFawkesObs v1.2.0).
 # Usage: bash white-belt/module-04-first-deployment/lab-01/validate.sh   (from the uFawkesDojo root)
 # Exit: 0 = all checks passed, 1 = one or more failed.
 set -euo pipefail

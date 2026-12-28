@@ -23,7 +23,7 @@ LOKI_URL="${LOKI_URL:-http://localhost:3100}"
 TEMPO_URL="${TEMPO_URL:-http://localhost:3200}"
 ALERTMANAGER_URL="${ALERTMANAGER_URL:-http://localhost:9093}"
 OTEL_URL="${OTEL_URL:-http://localhost:8888}"
-UF_OBS_DIR="${UF_OBS_DIR:-~/dojo-labs/uFawkesObs}"
+UF_OBS_DIR="${UF_OBS_DIR:-$HOME/dojo-labs/uFawkesObs}"
 
 # Grafana API credentials — anonymous access is disabled by design in
 # uFawkesObs (see SECURITY.md), so the datasource check authenticates.

@@ -3,9 +3,9 @@
 **Module**: Brown Belt — Module 13: Observability
 **Estimated Time**: 60 minutes
 **Difficulty**: Advanced (Modules 9-12 complete required)
-**Runs against**: [uFawkesObs `v1.0.1`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) (Docker Compose)
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 
-> **Run for real on 2026-11-10 against `v1.0.1` (stable), from a fresh clone.** Steps 1 to 7 and `validate.sh` (12/12) were run through the stack's APIs. Steps 3.2, 6 and 7 changed on 2026-12-25 and were re-run on `v1.0.0`, which has the same DORA code: the Step 6 alert now fires. Grafana's browser-only clicks were not exercised in a browser. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
+> **Run for real on 2026-12-28 against `v1.2.0` (stable), from a fresh clone.** Every command ran in order, the queries of Steps 3 to 5 ran through the stack's APIs, the Step 6 alert fired, and `validate.sh` passed 12/12. Grafana's browser-only clicks were not exercised in a browser. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
 
 ---
 
@@ -25,7 +25,7 @@ By the end of this lab you will have:
 
 ## Why This Lab Uses uFawkesObs
 
-This lab runs against **uFawkesObs `v1.0.1`** (stable) — the Observability plane of the uFawkes suite — because it provides a complete, production-grade observability stack in Docker Compose:
+This lab runs against **uFawkesObs `v1.2.0`** (stable) — the Observability plane of the uFawkes suite — because it provides a complete, production-grade observability stack in Docker Compose:
 
 - **Prometheus** — Metrics storage and PromQL query engine
 - **Grafana** — Dashboards, visualization, alerting UI
@@ -46,9 +46,9 @@ No Kubernetes required — runs entirely in Docker Compose on your laptop.
 
 ```bash
 mkdir -p ~/dojo-labs && cd ~/dojo-labs
-export OBS_TAG=v1.0.1
+export OBS_TAG=v1.2.0
 git clone -c advice.detachedHead=false --depth 1 --branch "$OBS_TAG" \
-  https://github.com/paruff/uFawkesObs.git
+  https://github.com/uFawkes/uFawkesObs.git
 cd uFawkesObs
 cp .env.example .env
 # Edit .env and replace GRAFANA_ADMIN_PASSWORD's REPLACE_ME with a real value

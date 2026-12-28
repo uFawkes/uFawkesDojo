@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check the White Belt practical (uFawkesDevX v1.5.0, uFawkesObs v1.0.0), with the agent running.
+# Check the White Belt practical (uFawkesDevX v1.5.0, uFawkesObs v1.2.0), with the agent running.
 # It removes the app on port 8093 once, to see the agent put it back.
 # Usage: bash assessments/white-belt/validate.sh   (from the uFawkesDojo root)
 # Env: APP (default belt-app), BELT_DIR (default ~/dojo-labs/belt)
@@ -51,7 +51,7 @@ check_rate() {
   elif awk -v a="$mine" -v b="$cfr" 'BEGIN {d = a - b * 100; exit !(d < 1 && d > -1)}'; then
     record_test "Your number" "PASS" "you worked out ${mine}%, and so did uFawkesObs"
   else
-    record_test "Your number" "FAIL" "you wrote ${mine}%, and uFawkesObs has another number: count every deploy to production, the failed one too"
+    record_test "Your number" "FAIL" "you wrote ${mine}%, and uFawkesObs has another number: count every commit you put into production once, the failed one too"
   fi
 }
 

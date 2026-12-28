@@ -3,7 +3,7 @@
 **Module**: White Belt, Module 4: Your First Deployment
 **Estimated Time**: 45 minutes (a guess until learners have timed it)
 **Difficulty**: Beginner (Modules 1 to 3 done)
-**Runs against**: [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0) and [uFawkesObs v1.0.0](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.0.0) (Docker Compose)
+**Runs against**: [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0) and [uFawkesObs v1.2.0](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 
 You'll put your own app into production on your laptop, change it, break it, and bring it
 back. Then you'll read the DORA metrics your own releases made.
@@ -213,7 +213,9 @@ there. Nothing had to be rebuilt or remembered.
 In Module 2 you typed the deployment events yourself. This time `make deploy` sent one for
 every production deploy. Staging sends none, because its deploys don't reach users.
 
-You deployed to production four times. **Predict** the change failure rate, then look:
+You deployed to production four times: two new versions, the one that failed, and the older one
+to recover. uFawkesObs works out the rate over **changes**, and a change is a commit. Putting an
+older commit back isn't a new change. **Predict** the change failure rate, then look:
 
 ```bash
 sleep 20
@@ -223,14 +225,19 @@ curl -s http://localhost:8088/metrics | grep 'team_id="local/my-first-app"'
 **Expected**, among other lines:
 
 ```text
-dora_deployment_frequency_per_week{team_id="local/my-first-app",...} 0.7
-dora_cfr_pct{team_id="local/my-first-app",...} 0.25
+dora_deployment_frequency_per_week{team_id="local/my-first-app",...} 0.4666666666666667
+dora_cfr_pct{team_id="local/my-first-app",...} 0.3333333333333333
 ```
 
-- **Change failure rate**: one of four deploys failed, so 0.25, or 25%.
-- **Deployment frequency**: three good deploys in the last 30 days, written as a weekly rate.
-- **Lead time** and **recovery time** are there too. Yours are minutes, because you
-  committed, released and recovered within this lab. A real team's are not.
+- **Change failure rate**: you put three commits into production and one failed, so one in three,
+  or 33%.
+- **Deployment frequency**: two good deploys in the last 30 days, written as a weekly rate. You
+  made a third one, to recover, but uFawkesObs `v1.2.0` takes the older commit's second deploy
+  for a repeat of its first and leaves it out.
+- **Lead time** is there too. Yours is minutes, because you committed and released within this
+  lab. A real team's is not.
+- **Recovery time** isn't there yet, because of that same repeat. It appears after Step 8, when a
+  new commit works in production.
 
 These numbers describe one lab. They show where such numbers come from, and say nothing
 about how good you are.

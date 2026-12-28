@@ -16,7 +16,7 @@ live status is on the
 | Phase | Stack release today | Content | Run for real |
 |---|---|---|---|
 | 0.2.1 Accuracy + "Start here" | uFawkesAI `v2.0.0` (tagged 2026-10-07) | Guide, PR template, Module 0 and its lab merged | "Start here" on `v2.0.0`, verbatim in CI (`start-here-live.yml`); AC-DOJO-01 passes |
-| 0.2.2 uFawkesObs | `v1.0.1` (stable, 2026-10-18). Module 2 lab-01 pins `v1.0.0`, lab-02 `v1.0.0`, Brown Belt 13–16 `v1.0.1` | Module 2 lab-01 re-run (#79, #90); Brown Belt 13–16 written | Module 2 lab-01 and lab-02, M13 and M14 in the nightly; M15 and M16 as `--stack-only`. The lab headers say 13–16 ran on 2026-11-10 |
+| 0.2.2 uFawkesObs | `v1.2.0` (stable, 2026-12-28). Every lab that uses uFawkesObs pins it, and so does the White Belt practical | Module 2 lab-01 re-run (#79, #90); Brown Belt 13–16 written | All of them run on `v1.2.0` on 2026-12-28 (see "Move to uFawkesObs v1.2.0" below). Module 2 lab-01 and lab-02, M13 and M14 in the nightly; M15 and M16 as `--stack-only` |
 | 0.2.3 uFawkesPipe | `v2.0.0` (2026-11-19) | Yellow Belt 5–8 run against `v2.0.0` (PRs #136–#140) | run on 2026-11-20 and 21, with the workarounds the labs list; not in the nightly. Labs pin uFawkesDevX `v1.2.0` for the `python-flask-app` template (one comment differs from `v1.0.1`; scaffold and pipeline generation re-run on `v1.2.0`, pipeline runs not repeated). Labs pin uFawkesPipe `v2.0.1` (2026-11-19: smoke tests and release config only; labs not re-run on it) |
 | 0.2.4 uFawkesDevX | `v1.2.0` pinned (stable, 2026-10-17; newer tags exist) | White Belt 1/3/4 re-pinned to `v1.2.0` and run (#123) | run on 2026-11-21; in the nightly (`white-belt-devx-labs`). Not run: Module 1 Step 6 (needs the `coder` CLI) |
 | 0.2.5 Green Belt framing | none needed | Done (Modules 9–12) | n/a |
@@ -29,6 +29,22 @@ findings are the sub-issues of #127: the uFawkesDevX labs (#123), wrong ports,
 files and metric names (#124), pins and the AC-008 check (#125), and CI and
 stale state (#126). One decision is open and the owner's: whether a `fawkes`
 lab is in scope, since no lab targets `fawkes` today.
+
+## Move to uFawkesObs v1.2.0 (2026-12-28)
+
+Every lab moved from `v1.0.0` or `v1.0.1` to `v1.2.0`. Running them showed four things that
+changed in between, and each lab now teaches the new behaviour:
+
+| What changed in uFawkesObs | What it did to the labs |
+|---|---|
+| Logs arrive over Loki's own OTLP endpoint, with no `exporter` label and no envelope | Module 2 lab-02's query found nothing. New query, and uFawkesAI `v3.2.0`, whose check uses it |
+| The change failure rate counts commits, not deployments | Module 4 and the practical read 33%, not 25%: going back to an older commit is not a new change |
+| A second deploy of the same commit counts as a repeat if its run address is the same | Module 4's recovery is left out: the deployment frequency is 0.47, not 0.7, and recovery time appears only after Step 8. uFawkesDevX's `make deploy` sends the same address every time; once a release changes that, the lab goes back to 0.7 |
+| Recovery time is measured per service | Module 14 had no recovery time, because its hotfix went to another service. The hotfix now goes to the service that failed |
+
+Two mistakes were the labs' own. Module 13's `validate.sh` never found the `.env` in its default
+folder, so it skipped the Grafana check. And Module 2 lab-01 warned against `make down`, which
+works.
 
 ## Phase 0.2.0 — Verify and gate (now, before any announcement)
 
@@ -128,6 +144,7 @@ The nightly live acceptance (#55) runs 4 of 14 labs.
 | AC-006 | Script: every tag a lab names exists | Phase 0.2.0 step 5; nightly |
 | AC-007 | The nightly's checkout ref equals the lab's pin | Phase 0.2.6 |
 | AC-008 | A nightly job looks up each lab's `make` targets and `localhost` ports in the pinned tag (#125) | Nightly; every lab PR |
+| uFawkesObs `v1.2.0` pins | `scripts/check-lab-pins.sh` and `scripts/check-lab-commands.sh` pass; every lab above run in order against the tag; the nightly dispatched on the branch | The PR that moves the pins |
 | AC-DOJO-01 (suite) | `bash scripts/checks/ac-dojo-01.sh` in uFawkes.dev exits 0 | Before the 0.2 release |
 
 ### Make commands
