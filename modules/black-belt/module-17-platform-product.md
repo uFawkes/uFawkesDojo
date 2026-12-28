@@ -944,15 +944,15 @@ fawkes lab stop --module 17
 
 What's the key difference between "platform as infrastructure" vs "platform as a product"?
 
-- A) Products are externally sold, infrastructure is internal
-- B) Products focus on user satisfaction, infrastructure focuses on uptime
-- C) Products cost more to build
-- D) Infrastructure is more reliable
+- A) A product changes often, and infrastructure stays as it is
+- B) A product costs more to build and to run than infrastructure
+- C) A product aims at satisfied users, infrastructure at uptime
+- D) A product is sold outside the company, infrastructure is not
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 Platform as a product treats internal developers as customers and measures success by their satisfaction and outcomes, not just technical availability. You can have 99.99% uptime but zero adoption if developers don't find it valuable.
 
@@ -964,15 +964,15 @@ Platform as a product treats internal developers as customers and measures succe
 
 Which user research method provides the deepest insights into developer pain points?
 
-- A) Anonymous surveys
-- B) Usage analytics
-- C) In-person interviews with observation
-- D) Support ticket analysis
+- A) Interviews in person, while you watch them work
+- B) An anonymous survey that all developers can answer
+- C) An analysis of the tickets that support receives
+- D) Analytics that show which features they use
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 One-on-one interviews combined with observing actual workflows reveal not just what people say, but what they actually do. You discover workarounds, inefficiencies, and unspoken needs that surveys miss.
 
@@ -984,15 +984,15 @@ One-on-one interviews combined with observing actual workflows reveal not just w
 
 Why create user personas for your platform?
 
-- A) To segment users for marketing
-- B) Different roles have different needs requiring tailored solutions
-- C) It's a requirement for product management
-- D) To decide which users to prioritize
+- A) Marketing can then divide users into groups
+- B) Product management requires them for a roadmap
+- C) They tell you which users you can leave out
+- D) Different roles have different needs
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 Frontend developers, backend engineers, data scientists, and SREs have vastly different needs. A one-size-fits-all platform satisfies no one. Personas help you design appropriate experiences for each group.
 
@@ -1004,15 +1004,15 @@ Frontend developers, backend engineers, data scientists, and SREs have vastly di
 
 Your platform has an NPS of -15. What does this mean?
 
-- A) 15% of users are happy
-- B) More detractors than promoters - urgent action needed
-- C) Average satisfaction is 15%
-- D) Normal score for internal platforms
+- A) It's a normal score for a platform inside a company
+- B) 15% of the users are happy with the platform
+- C) You have more detractors than promoters, so act soon
+- D) The average satisfaction score is 15% below the target
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 NPS = % Promoters - % Detractors. A negative NPS means you have more unhappy users than happy ones. This indicates serious problems requiring immediate investigation and action.
 
@@ -1024,15 +1024,15 @@ NPS = % Promoters - % Detractors. A negative NPS means you have more unhappy use
 
 You have two features: "Real-time logs" (high impact, high effort) and "Improved docs" (medium impact, low effort). Which should you build first?
 
-- A) Real-time logs (higher impact)
-- B) Improved docs (faster to ship)
-- C) Build both simultaneously
-- D) Survey users to decide
+- A) Real-time logs, because their impact is higher
+- B) Both at the same time, with half the team on each
+- C) Neither, until a survey of all users has decided
+- D) Improved docs, because they ship sooner
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 Start with "quick wins" (medium impact, low effort) to build momentum and trust. Better docs can ship in weeks and immediately help users. Real-time logs takes months and users may not trust you to deliver if you haven't shipped smaller improvements first.
 
@@ -1044,15 +1044,15 @@ Start with "quick wins" (medium impact, low effort) to build momentum and trust.
 
 Your platform has 40% adoption after 6 months. What should you do?
 
-- A) Mandate usage via policy
-- B) Interview non-adopters to understand barriers
-- C) Add more features to attract users
-- D) Wait longer for organic adoption
+- A) Ask those who don't use it what stops them
+- B) Add more features, so that it attracts more users
+- C) Make a policy that every team has to use it
+- D) Wait longer, because adoption takes its own time
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 Low adoption indicates your platform doesn't meet user needs. Talk to the 60% who aren't using it - they'll tell you exactly what's blocking them. Mandating usage creates resentment, and adding features may worsen the problem if they're not addressing real needs.
 
@@ -1064,15 +1064,15 @@ Low adoption indicates your platform doesn't meet user needs. Talk to the 60% wh
 
 Which metric best indicates your platform is succeeding?
 
-- A) Number of features shipped
-- B) Infrastructure uptime percentage
-- C) Improvement in DORA metrics for users
-- D) Size of your platform team
+- A) A larger platform team than you had last year
+- B) Better DORA metrics for the teams that use it
+- C) A higher percentage of uptime for the infrastructure
+- D) A larger number of features shipped each quarter
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 The ultimate measure of platform success is whether it improves outcomes for your users. If teams using your platform deploy more frequently with fewer failures (better DORA metrics), you're succeeding regardless of feature count or uptime.
 
@@ -1084,15 +1084,15 @@ The ultimate measure of platform success is whether it improves outcomes for you
 
 A senior engineer requests a niche feature that would take 2 months but only helps their team. How do you respond?
 
-- A) "No, we're too busy"
-- B) "File a ticket and we'll get to it eventually"
-- C) Build it (they're senior so must be important)
-- D) Explain current priorities and understand the underlying need
+- A) Build it, because a senior engineer must know best
+- B) Explain your priorities, and find out what they need
+- C) Ask for a ticket, and say you'll get to it eventually
+- D) Say no, because the platform team is too busy for it
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: D**
+**Answer: B**
 
 Productively saying no means: (1) Acknowledge the request, (2) Explain current priorities and why, (3) Understand the underlying need (there may be a simpler solution), (4) Offer alternatives or a timeline for reconsideration. Never just say no.
 

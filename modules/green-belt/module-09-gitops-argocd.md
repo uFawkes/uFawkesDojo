@@ -980,27 +980,10 @@ sum(rate(argocd_app_sync_failed_total[7d])) / sum(rate(argocd_app_sync_total[7d]
 
 **What are the four GitOps principles?**
 
-- A) Push-based, Manual, Versioned, Automated
-- B) Declarative, Versioned, Pulled, Reconciled
-- C) Scripted, Immutable, Pushed, Monitored
-
-<details>
-<summary>Show answer</summary>
-
-**Answer: B**
-
-</details>
-
----
-
-#### Question 2
-
-**Which sync policy enforces Git as the single source of truth?**
-
-- A) Automated
-- B) Automated with Prune
-- C) Automated with Self-Heal
-- D) Manual
+- A) Push-based, manual, versioned, automated
+- B) Declarative, encrypted, pushed, approved
+- C) Declarative, versioned, pulled, reconciled
+- D) Scripted, immutable, pushed, monitored
 
 <details>
 <summary>Show answer</summary>
@@ -1011,19 +994,37 @@ sum(rate(argocd_app_sync_failed_total[7d])) / sum(rate(argocd_app_sync_total[7d]
 
 ---
 
-#### Question 3
+#### Question 2
 
-**What happens when you enable `prune: true`?**
+**Which sync policy enforces Git as the single source of truth?**
 
-- A) ArgoCD removes old versions from Git
-- B) ArgoCD deletes resources removed from Git
-- C) ArgoCD archives deleted resources
-- D) Nothing, it's a deprecated option
+- A) Automated with prune
+- B) Automated with self-heal
+- C) Automated, without options
+- D) Manual, by a person
 
 <details>
 <summary>Show answer</summary>
 
 **Answer: B**
+
+</details>
+
+---
+
+#### Question 3
+
+**What happens when you enable `prune: true`?**
+
+- A) Argo CD deletes resources that you removed from Git
+- B) Nothing happens, because the option is deprecated
+- C) Argo CD keeps a copy of each resource that it deletes
+- D) Argo CD deletes old versions of your files from Git
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
 
 </details>
 
@@ -1033,15 +1034,15 @@ sum(rate(argocd_app_sync_failed_total[7d])) / sum(rate(argocd_app_sync_total[7d]
 
 **How does GitOps improve Lead Time for Changes?**
 
-- A) By requiring manual approval
-- B) By automating deployment from Git commits
-- C) By adding more testing
-- D) By using faster servers
+- A) By running the pipeline on faster servers
+- B) By having a person approve each deployment
+- C) By adding more tests before each deployment
+- D) By automating deployment from Git commits
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 </details>
 
@@ -1051,15 +1052,15 @@ sum(rate(argocd_app_sync_failed_total[7d])) / sum(rate(argocd_app_sync_total[7d]
 
 **What is the purpose of ArgoCD Projects?**
 
-- A) Organize Git repositories
-- B) Implement multi-tenancy and access control
-- C) Store application secrets
-- D) Generate Kubernetes manifests
+- A) To sort the Git repositories that you deploy from
+- B) To store the passwords and keys that apps need
+- C) To separate teams and control what each may do
+- D) To generate the Kubernetes manifests for an app
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 </details>
 

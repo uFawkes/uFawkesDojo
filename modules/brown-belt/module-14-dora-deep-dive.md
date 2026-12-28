@@ -283,16 +283,16 @@ This lab walks you through:
 
 ### Quiz: DORA Metrics Deep Dive
 
-**Instructions**: Answer all 10 questions. You need 8/10 (80%) to pass. Unlimited attempts allowed.
+**Instructions**: Answer all 11 questions. You need 9 of 11 (at least 80%) to pass. Unlimited attempts allowed.
 
 #### Question 1
 
 **What does P95 lead time represent?**
 
-- A) Average lead time
-- B) Fastest lead time
+- A) The time that the slowest deployment took to complete
+- B) The average time that a deployment takes to complete
 - C) 95% of deployments complete within this time
-- D) Slowest lead time
+- D) The time of the fastest 5% of all deployments
 
 <details>
 <summary>Show answer</summary>
@@ -310,14 +310,14 @@ P95 means 95% of deployments complete within this time — the remaining 5% took
 **How do you calculate Change Failure Rate?**
 
 - A) Failed deployments × 100
-- B) (Failed deployments / Total deployments) × 100
-- C) Total deployments / Failed deployments
-- D) Failed deployments / Successful deployments
+- B) (Failed deployments / Successful deployments) × 100
+- C) (Total deployments / Failed deployments) × 100
+- D) (Failed deployments / Total deployments) × 100
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 CFR = (Failed deployments / Total deployments) × 100 — percentage of deployments that failed.
 
@@ -329,10 +329,10 @@ CFR = (Failed deployments / Total deployments) × 100 — percentage of deployme
 
 **What's the Elite benchmark for Deployment Frequency?**
 
-- A) Once per week
-- B) Once per day
+- A) Once per sprint or release
+- B) Once per day, at most
 - C) Multiple times per day
-- D) Continuous deployment
+- D) About once per week
 
 <details>
 <summary>Show answer</summary>
@@ -349,15 +349,15 @@ Elite performers deploy **multiple times per day** (DORA research).
 
 **What does MTTR measure?**
 
-- A) Time to write code
-- B) Time to test
-- C) Time to restore service after incident
-- D) Time to deploy
+- A) Time to run all the tests for a change
+- B) Time to restore service after an incident
+- C) Time to write the code for a new feature
+- D) Time to deploy a change to production
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 MTTR = Mean Time to Restore = time from incident detection to service restoration.
 
@@ -369,15 +369,15 @@ MTTR = Mean Time to Restore = time from incident detection to service restoratio
 
 **Why track team-level DORA metrics separately?**
 
-- A) To rank teams
-- B) To identify improvement opportunities specific to each team
-- C) To punish low performers
-- D) It's not necessary
+- A) To find what each team in particular could improve
+- B) To rank the teams, and to reward the best of them
+- C) To find the low performers, and to replace them
+- D) To avoid having to measure the whole organization
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 Team-level metrics reveal context (legacy vs greenfield, team size, domain) that organization-level metrics hide.
 
@@ -389,15 +389,15 @@ Team-level metrics reveal context (legacy vs greenfield, team size, domain) that
 
 **What does high DF + low CFR indicate?**
 
-- A) Luck
-- B) Mature CI/CD with good quality gates
-- C) Metrics are broken
-- D) Too much testing
+- A) Mature CI/CD with good quality gates
+- B) A lucky month, which won't come back
+- C) Too much time spent on testing
+- D) A mistake in how the metrics are computed
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 High deployment frequency with low change failure rate = mature CI/CD pipeline with effective quality gates.
 
@@ -405,19 +405,19 @@ High deployment frequency with low change failure rate = mature CI/CD pipeline w
 
 ---
 
-#### Question 6
+#### Question 7
 
 **Where are the DORA metrics computed in uFawkesObs?**
 
-- A) In a standalone compute container
-- B) In Prometheus recording rules only
-- C) In dora-api's in-process compute loop, exposed on `/metrics`
-- D) In Grafana
+- A) In Prometheus, with recording rules and nothing else
+- B) In dora-api itself, which shows them on `/metrics`
+- C) In a container of its own that does only the computing
+- D) In Grafana, each time that you open the dashboard
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 dora-api reads events from SQLite, computes the DORA metrics in-process on an interval, and exposes them on `/metrics` — Prometheus scrapes that endpoint (job `dora-api`).
 
@@ -425,19 +425,19 @@ dora-api reads events from SQLite, computes the DORA metrics in-process on an in
 
 ---
 
-#### Question 7
+#### Question 8
 
 **How do you enable the DORA profile in uFawkesObs?**
 
-- A) Set `DORA_ENABLED=true` in .env
-- B) Run `make up-dora`
-- C) Deploy separate DORA stack
-- D) Configure in Grafana UI
+- A) Deploy a separate DORA stack
+- B) Switch it on in Grafana's settings
+- C) Set `DORA_ENABLED=true` in `.env`
+- D) Run `make up-dora`
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 Run `make up-dora` to start the stack with the DORA profile — core observability plus **dora-api**, which computes the DORA metrics in-process (self-contained, SQLite).
 
@@ -445,14 +445,14 @@ Run `make up-dora` to start the stack with the DORA profile — core observabili
 
 ---
 
-#### Question 7
+#### Question 9
 
 **What does `stages.image_scan.fail_on: CRITICAL` do?**
 
-- A) Scans only CRITICAL vulnerabilities
-- B) Ignores CRITICAL vulnerabilities
-- C) Fails the build if CRITICAL vulnerabilities found
-- D) Reports only CRITICAL vulnerabilities
+- A) Ignores CRITICAL vulnerabilities, and fails on the others
+- B) Scans for CRITICAL vulnerabilities, and skips the others
+- C) Fails the build if CRITICAL vulnerabilities are found
+- D) Reports CRITICAL vulnerabilities, but never fails the build
 
 <details>
 <summary>Show answer</summary>
@@ -465,19 +465,19 @@ Run `make up-dora` to start the stack with the DORA profile — core observabili
 
 ---
 
-#### Question 8
+#### Question 10
 
 **How does uFawkesObs handle artifact retention?**
 
-- A) Manual cleanup via Harbor UI
-- B) `advanced.artifacts.retention` in `.fawkespipe.yml`
-- C) Manual Docker image pruning
-- D) Kubernetes TTL controller
+- A) `advanced.artifacts.retention` in `.fawkespipe.yml`
+- B) Someone removes old artifacts by hand, in Harbor's web page
+- C) A Kubernetes TTL controller removes them after some days
+- D) Someone removes old images by hand, with `docker image prune`
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 uFawkesPipe uses `advanced.artifacts.retention` in `.fawkespipe.yml` to configure artifact retention period (in days).
 
@@ -485,19 +485,19 @@ uFawkesPipe uses `advanced.artifacts.retention` in `.fawkespipe.yml` to configur
 
 ---
 
-#### Question 10
+#### Question 11
 
 **What happens when `stages.image_scan.fail_on: CRITICAL` is set and a CRITICAL vulnerability is found?**
 
-- A) Warning logged, pipeline continues
-- B) Pipeline fails immediately
-- C) Only logs warning, continues
-- D) Marks image as quarantined
+- A) The image is marked as quarantined, and still released
+- B) It logs a warning, and the pipeline goes on
+- C) The pipeline goes on, and opens an issue for you
+- D) The pipeline fails immediately
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 When `fail_on: CRITICAL` is set and a CRITICAL vulnerability is detected, the **pipeline fails immediately**, preventing the vulnerable image from being promoted.
 

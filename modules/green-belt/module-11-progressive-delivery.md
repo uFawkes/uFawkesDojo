@@ -943,15 +943,15 @@ spec:
 
 **What's the main difference between CD and Progressive Delivery?**
 
-- A) Speed of deployment
-- B) Automated analysis and gradual rollout
-- C) Number of environments
-- D) Cost
+- A) A gradual rollout that metrics decide on
+- B) A lower bill for the servers that run the app
+- C) A faster build, with the tests run in parallel
+- D) A larger number of environments before production
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 </details>
 
@@ -961,15 +961,15 @@ spec:
 
 **What does Argo Rollouts use to make promotion decisions?**
 
-- A) Random selection
-- B) Time-based only
-- C) Metrics analysis and success conditions
-- D) Manual approval only
+- A) Metrics, and the conditions for success that you set
+- B) A random choice between the old and the new version
+- C) A person, who approves each step of the rollout
+- D) The time since the rollout started, and nothing else
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 </details>
 
@@ -979,15 +979,15 @@ spec:
 
 **In an AnalysisTemplate, what is failureLimit?**
 
-- A) Maximum deployment failures allowed
-- B) Number of times metric can fail before rollback
-- C) Timeout duration
-- D) Percentage threshold
+- A) What percentage of the users may see the new version
+- B) How many deployments may fail before the pipeline stops
+- C) How many times a metric may fail before a rollback
+- D) How many seconds the analysis may run before it ends
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 </details>
 
@@ -997,15 +997,15 @@ spec:
 
 **What happens if analysis fails during a canary rollout?**
 
-- A) Deployment pauses indefinitely
-- B) Continues to next step anyway
-- C) Automatic rollback to stable version
-- D) Manual intervention required
+- A) It pauses until someone looks at it
+- B) It sends both versions half the traffic
+- C) It goes on to the next step anyway
+- D) It rolls back to the stable version
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 </details>
 
@@ -1017,8 +1017,8 @@ spec:
 
 - A) Kubernetes Service
 - B) Istio VirtualService
-- C) NodePort
-- D) LoadBalancer
+- C) NodePort Service
+- D) LoadBalancer Service
 
 <details>
 <summary>Show answer</summary>
@@ -1033,10 +1033,10 @@ spec:
 
 **What is the purpose of baseline vs canary comparison?**
 
-- A) Save costs
-- B) Detect regressions by comparing versions
-- C) Speed up deployment
-- D) Reduce complexity
+- A) To finish the deployment in less time
+- B) To see whether the new version does worse
+- C) To have fewer settings to look after
+- D) To use fewer servers during the deployment
 
 <details>
 <summary>Show answer</summary>
@@ -1051,15 +1051,15 @@ spec:
 
 **When should you use manual approval gates?**
 
-- A) Every deployment
-- B) Never, always automate
-- C) Before high-risk steps like 100% rollout
-- D) Only in development
+- A) Never, since a person is slower than a metric
+- B) Before every step of each deployment you make
+- C) Only in development, where there's time to look
+- D) Before high-risk steps, such as a 100% rollout
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 </details>
 
@@ -1069,15 +1069,15 @@ spec:
 
 **What metric provider can Argo Rollouts integrate with?**
 
-- A) Only Prometheus
-- B) Only Datadog
-- C) Only custom webhooks
-- D) Multiple providers (Prometheus, Datadog, New Relic, etc.)
+- A) Webhooks that you write yourself, for each metric
+- B) Datadog, and nothing else unless you pay for it
+- C) Several, such as Prometheus, Datadog and New Relic
+- D) Prometheus, and nothing else until you write a plugin
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: D**
+**Answer: C**
 
 </details>
 

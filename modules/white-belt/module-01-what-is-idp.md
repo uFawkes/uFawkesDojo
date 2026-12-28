@@ -342,15 +342,15 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **What is the primary purpose of an Internal Delivery Platform?**
 
-- A) Replace all existing tools with a single monolithic system
-- B) Provide self-service golden paths that reduce cognitive load for developers
-- C) Control everything developers do to enforce policies
-- D) Eliminate the need for DevOps or platform engineers
+- A) Give developers self-service golden paths, so they have less to keep in mind
+- B) Replace all the tools a company has with one system that does everything
+- C) Control what developers do, so that every team follows the same policies
+- D) Make DevOps and platform engineers unnecessary, by automating their work
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 IDPs are about **enabling developers** through self-service and curated tools, not controlling or replacing everything.
 
@@ -362,10 +362,10 @@ IDPs are about **enabling developers** through self-service and curated tools, n
 
 **According to Team Topologies, what type of team is a platform team?**
 
-- A) Stream-aligned team
-- B) Enabling team
-- C) Complicated subsystem team
-- D) Its own type: a platform team
+- A) A stream-aligned team, like the teams that build products
+- B) An enabling team, which coaches other teams for a while
+- C) A complicated-subsystem team, for work that needs specialists
+- D) A platform team, which is a type of its own
 
 <details>
 <summary>Show answer</summary>
@@ -382,10 +382,10 @@ IDPs are about **enabling developers** through self-service and curated tools, n
 
 **What does "Platform as a Product" mean?**
 
-- A) Selling your platform to external customers
-- B) Treating internal developers as customers and measuring their satisfaction
-- C) Using product management tools to track platform development
-- D) Making the platform a commercial product
+- A) Selling the platform to customers outside the company, for a profit
+- B) Treating developers as customers, and measuring how satisfied they are
+- C) Tracking the platform's development in a product management tool
+- D) Buying a finished platform from a vendor instead of building your own
 
 <details>
 <summary>Show answer</summary>
@@ -402,15 +402,15 @@ It means treating **developers as customers**, understanding their needs, and me
 
 **Which of these is NOT a characteristic of a well-designed IDP?**
 
-- A) Self-service capabilities
-- B) Opinionated but flexible
-- C) Forces all teams to use exactly the same tools with no exceptions
-- D) Built on industry standards
+- A) Developers can get what they need without opening a ticket
+- B) Every team must use the same tools, with no exceptions
+- C) It has opinions about tools, but leaves room to differ
+- D) It is built on open and widely used industry standards
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 Good platforms are **opinionated but provide escape hatches**. Forcing everyone into identical workflows leads to teams routing around the platform.
 
@@ -422,15 +422,15 @@ Good platforms are **opinionated but provide escape hatches**. Forcing everyone 
 
 **What is Backstage in the uFawkesDevX platform?**
 
-- A) The CI/CD pipeline tool
-- B) The developer portal that provides a single pane of glass
-- C) The Kubernetes orchestration system
-- D) The monitoring and observability tool
+- A) The developer portal: one place to find services and tools
+- B) The monitoring tool that collects metrics, logs and traces
+- C) The system that starts containers and keeps them running
+- D) The CI/CD tool that builds and tests each change that you push
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 **Backstage is the developer portal**—the single interface where developers access all platform services.
 
@@ -442,15 +442,15 @@ Good platforms are **opinionated but provide escape hatches**. Forcing everyone 
 
 **Why do organizations invest in Internal Delivery Platforms?**
 
-- A) Because it's a trendy thing to do
-- B) To give platform teams more control
-- C) To accelerate delivery, reduce costs, and improve developer experience
-- D) To replace cloud providers
+- A) To give the platform team more control over what is released
+- B) To deliver faster, spend less and make developers' work easier
+- C) To run their own data center in place of a cloud provider
+- D) To follow the example of the large technology companies
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 Those are the goals. Whether a platform reaches them has to be measured: DORA's 2024 data shows productivity gains alongside lower throughput.
 
@@ -462,15 +462,15 @@ Those are the goals. Whether a platform reaches them has to be measured: DORA's 
 
 **What does "golden path" mean in platform engineering?**
 
-- A) The recommended, easy-to-follow path for common use cases
-- B) The most expensive way to deploy applications
-- C) A strict requirement that all teams must follow
-- D) The path used only by senior engineers
+- A) The cheapest set of services that an app can run on
+- B) The way of working that is kept for senior engineers
+- C) The recommended, easy way to do a common task
+- D) The strict set of steps that every team has to follow
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: A**
+**Answer: C**
 
 A **golden path** is the easy, paved road for the 80% use case—making the right thing the easy thing.
 
@@ -482,10 +482,10 @@ A **golden path** is the easy, paved road for the 80% use case—making the righ
 
 **Which metric is NOT typically used to measure platform success?**
 
-- A) Developer Net Promoter Score (NPS)
-- B) Platform adoption rate
-- C) Time saved per deployment
-- D) Number of tickets closed by the platform team
+- A) Share of teams that use the platform
+- B) Developer Net Promoter Score (NPS)
+- C) Time saved on each deployment
+- D) Tickets closed by the platform team
 
 <details>
 <summary>Show answer</summary>
@@ -502,15 +502,15 @@ Platform success is about **developer outcomes** (NPS, adoption, time saved), no
 
 **In uFawkesDevX, which tool provisions cloud IDE workspaces?**
 
-- A) Backstage
-- B) Coder
-- C) Score Service
-- D) Plugin Manager
+- A) Coder
+- B) Score Service
+- C) Plugin Manager
+- D) Backstage
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 **Coder** provisions ephemeral devcontainer workspaces on the host Docker daemon.
 
@@ -522,15 +522,15 @@ Platform success is about **developer outcomes** (NPS, adoption, time saved), no
 
 **What is a common pitfall when building an IDP?**
 
-- A) Building in isolation without talking to developers
-- B) Using industry-standard open-source tools
-- C) Providing documentation and examples
-- D) Measuring platform adoption and satisfaction
+- A) Measuring how many teams use it, and how happily
+- B) Writing documentation and examples for it
+- C) Building it without talking to developers
+- D) Building it from standard open-source tools
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: A**
+**Answer: C**
 
 Building **without developer input** is the #1 pitfall—you end up solving the wrong problems.
 

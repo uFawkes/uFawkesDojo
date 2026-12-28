@@ -334,15 +334,15 @@ cd uFawkesPipe && make up
 
 **What is the primary goal of Continuous Integration?**
 
-- A) Deploy to production automatically
-- B) Integrate code changes frequently and catch issues early
-- C) Write better documentation
-- D) Reduce server costs
+- A) Spend less on the servers that run the tests
+- B) Write the documentation together with the code
+- C) Deploy each change to production without a person
+- D) Integrate changes often, and catch problems early
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 CI is about **integrating code changes frequently** and catching issues early through automated builds and tests.
 
@@ -354,15 +354,15 @@ CI is about **integrating code changes frequently** and catching issues early th
 
 **In uFawkesPipe, which component orchestrates pipelines?**
 
-- A) SonarQube
-- B) Portainer
-- C) Woodpecker Server
-- D) Trivy
+- A) Trivy, in server mode
+- B) Woodpecker Server
+- C) Portainer Server
+- D) SonarQube Server
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 **Woodpecker Server** orchestrates pipelines, serves the UI, manages GitHub OAuth, and schedules builds.
 
@@ -374,15 +374,15 @@ CI is about **integrating code changes frequently** and catching issues early th
 
 **What file defines the pipeline contract in uFawkesPipe?**
 
-- A) Makefile
-- B) .woodpecker.yml
-- C) .fawkespipe.yml
-- D) pipeline.yaml
+- A) `.fawkespipe.yml`
+- B) `Makefile`
+- C) `.woodpecker.yml`
+- D) `fawkes-pipeline.yaml`
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 The **`.fawkespipe.yml`** is the standard pipeline contract. It's translated to `.woodpecker.yml` by `scripts/generate_woodpecker_yml.py`.
 
@@ -394,15 +394,15 @@ The **`.fawkespipe.yml`** is the standard pipeline contract. It's translated to 
 
 **Which stage runs first in the uFawkesPipe pipeline?**
 
-- A) test
-- B) security
-- C) validate (lint-yaml, lint-shell)
-- D) build
+- A) `security`
+- B) `validate`
+- C) `build`
+- D) `test`
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 The **validate** stage runs first, executing `init`, `lint-yaml`, and `lint-shell` in parallel.
 
@@ -414,15 +414,15 @@ The **validate** stage runs first, executing `init`, `lint-yaml`, and `lint-shel
 
 **What security tool acts as a hard gate in the pipeline?**
 
-- A) SonarQube
-- B) Trivy
-- C) Gitleaks
-- D) Bandit
+- A) Gitleaks
+- B) Grafana
+- C) Portainer
+- D) DefectDojo
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 **Gitleaks** is the single secret-scanning tool that acts as a hard gate — if secrets are detected, the pipeline fails immediately.
 
@@ -434,15 +434,15 @@ The **validate** stage runs first, executing `init`, `lint-yaml`, and `lint-shel
 
 **How does uFawkesPipe build container images by default?**
 
-- A) Dockerfile with `docker build`
-- B) Cloud Native Buildpacks (CNB)
-- C) Kaniko
-- D) BuildKit
+- A) Kaniko, inside the cluster
+- B) A Dockerfile with `docker build`
+- C) Cloud Native Buildpacks (CNB)
+- D) BuildKit, with a remote cache
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 uFawkesPipe uses **Cloud Native Buildpacks (CNB)** to build OCI-compliant container images without Dockerfiles, reducing attack surface.
 
@@ -454,15 +454,15 @@ uFawkesPipe uses **Cloud Native Buildpacks (CNB)** to build OCI-compliant contai
 
 **What does the `dependency_scan` stage do in uFawkesPipe?**
 
-- A) Scans container images for vulnerabilities
-- B) Scans application dependencies for known vulnerabilities
-- C) Checks for hardcoded secrets
-- D) Runs SonarQube analysis
+- A) Looks for passwords and keys that someone left in the code
+- B) Looks for duplicated and complex code, with SonarQube
+- C) Looks for known vulnerabilities in the finished container image
+- D) Looks for known vulnerabilities in the app's dependencies
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 The **dependency_scan** stage scans application dependencies for known vulnerabilities using Trivy (default) or OSV-Scanner.
 
@@ -474,15 +474,15 @@ The **dependency_scan** stage scans application dependencies for known vulnerabi
 
 **What happens when Gitleaks detects a secret in the pipeline?**
 
-- A) Logs a warning and continues
-- B) Uploads to DefectDojo
-- C) Fails the pipeline immediately
-- D) Marks build as unstable
+- A) It uploads the finding to DefectDojo, and goes on
+- B) The pipeline fails immediately
+- C) The build is marked as unstable, but still released
+- D) It logs a warning, and the pipeline goes on
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 Gitleaks acts as a **hard gate** — any detected secret fails the pipeline immediately. This prevents secrets from ever reaching the registry or production.
 
@@ -494,10 +494,10 @@ Gitleaks acts as a **hard gate** — any detected secret fails the pipeline imme
 
 **Which tool provides code quality gates in uFawkesPipe?**
 
-- A) Trivy
+- A) Portainer
 - B) Gitleaks
 - C) SonarQube
-- D) Portainer
+- D) Woodpecker
 
 <details>
 <summary>Show answer</summary>
@@ -514,15 +514,15 @@ Gitleaks acts as a **hard gate** — any detected secret fails the pipeline imme
 
 **How does CI improve Lead Time for Changes?**
 
-- A) By slowing down the build process
-- B) By eliminating manual steps between commit and deploy-ready artifact
-- C) By requiring more approvals
-- D) By running tests only on main branch
+- A) By asking more people to approve a change before it can be merged
+- B) By running the tests only on main, so that branches don't have to wait
+- C) By removing manual steps between a commit and an artifact you can deploy
+- D) By running each build more slowly, so that it finds more problems
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 CI reduces lead time by **eliminating manual steps** — commit → auto build → auto test → auto package → deploy-ready in minutes instead of hours.
 

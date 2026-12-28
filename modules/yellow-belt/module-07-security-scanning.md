@@ -107,15 +107,15 @@ where to look. Then you can try that part of the lab again with a finding of you
 
 **What turns a scan into a gate?**
 
-- A) It runs every night
-- B) It writes a report
-- C) A finding makes the pipeline stop
-- D) The security team reads the results
+- A) The security team reads the results
+- B) A finding makes the pipeline stop
+- C) It runs every night, on all your code
+- D) It writes a report that everyone can read
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 In the lab, `--exit-code 1` does that. *Missed it? Look at the `dependency-scan` step in your `.woodpecker.yml`.*
 
@@ -127,15 +127,15 @@ In the lab, `--exit-code 1` does that. *Missed it? Look at the `dependency-scan`
 
 **`dependency-scan` failed, and its log doesn't say why. What do you do?**
 
-- A) Run the pipeline again
-- B) Read the report it wrote
+- A) Switch the scan off until someone has time
+- B) Run the pipeline again
 - C) Remove the newest library
-- D) Switch the scan off until someone has time
+- D) Read the report it wrote
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 The report names the library, the hole and the version that fixes it. *Missed it? Do Step 3 again.*
 
@@ -147,15 +147,15 @@ The report names the library, the hole and the version that fixes it. *Missed it
 
 **A report shows two holes in one library. One is fixed in 2.20.0 and the other in 2.31.0. What do you choose?**
 
-- A) 2.20.0
-- B) 2.31.0 or newer
-- C) Either one
-- D) An older version, from before the holes were found
+- A) Either one, since both fix a hole
+- B) An older version, from before the holes were found
+- C) 2.31.0 or newer
+- D) 2.20.0, the smaller step
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 2.20.0 still has the second hole. *Missed it? Do Step 3's "Your turn" again.*
 
@@ -167,10 +167,10 @@ The report names the library, the hole and the version that fixes it. *Missed it
 
 **You pushed a real key to a public repository, and removed it a minute later. What comes first?**
 
-- A) Rewrite the Git history
-- B) Nothing, since the file is gone
+- A) Make the repository private, and keep the key
+- B) Nothing, since the file was there for only a minute
 - C) Switch that key off and make a new one
-- D) Make the repository private
+- D) Rewrite the Git history, so the key is gone from it
 
 <details>
 <summary>Show answer</summary>
@@ -187,15 +187,15 @@ Someone may have copied it in that minute. Only switching it off makes the copy 
 
 **Bandit stops the pipeline on code that is safe where your app runs. What's a good answer?**
 
-- A) Remove Bandit
-- B) Add `# nosec` and move on
-- C) Add `# nosec B104` with the reason next to it
-- D) Lower the level for all findings
+- A) Add `# nosec B104` with the reason next to it
+- B) Add `# nosec` to the line, and move on
+- C) Lower the level, so that it reports fewer findings
+- D) Remove Bandit from the pipeline, since it was wrong
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 It accepts one finding, and tells the next reader why. *Missed it? Do Step 5 again.*
 
@@ -207,15 +207,15 @@ It accepts one finding, and tells the next reader why. *Missed it? Do Step 5 aga
 
 **A page passes what a visitor types to a shell command. Bandit reports it. Which answer fits?**
 
-- A) Accept it, because the page is only for colleagues
-- B) Upgrade Bandit
-- C) Change the code so that no shell reads what the visitor typed
-- D) Move the page to another file
+- A) Change the code so that no shell reads what they typed
+- B) Accept it, because the page is only for colleagues
+- C) Move the page to a file that Bandit doesn't scan
+- D) Upgrade Bandit, because newer versions report less
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: A**
 
 A visitor could add a command of their own. This one can hurt you, so you fix it. *Missed it? Do Step 6 again.*
 
@@ -227,10 +227,10 @@ A visitor could add a command of their own. This one can hurt you, so you fix it
 
 **An image scan reports 200 holes in the system your image is built on, and 12 of them have a fix. Which rule is the most useful gate?**
 
-- A) Stop on any finding
+- A) Never stop on an image scan, because you didn't write that system
 - B) Stop on serious findings that have a fix, and list the rest
-- C) Never stop on an image scan
-- D) Stop when there are more than last week
+- C) Stop on any finding, so that nothing with a hole gets released
+- D) Stop when there are more findings than there were last week
 
 <details>
 <summary>Show answer</summary>
@@ -247,15 +247,15 @@ People can act on it, so they'll keep it. The rest still needs someone to look, 
 
 **All scans pass. What do you know?**
 
-- A) The app is secure
-- B) The app has no bugs
-- C) The scans found none of the problems they look for, today
-- D) Nobody has to review the code
+- A) The app is secure, and stays secure until you change its code
+- B) The app has no bugs that a visitor could use to do harm
+- C) Nobody has to review the code, because the scans did that
+- D) The scans found none of the problems they look for, today
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 Scans know published holes and common patterns, and the list grows every day. *Missed it? Read the "Misses" column again.*
 

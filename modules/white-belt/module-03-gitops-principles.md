@@ -110,15 +110,15 @@ where to look. Then you can try that part of the lab again with a change of your
 
 **You edited `compose.yaml` and committed it, but the app didn't change. Why?**
 
-- A) The agent only looks once a day
-- B) You didn't push, and the agent reads the shared repository
-- C) You have to restart the agent after each change
-- D) The agent waits for someone to approve it
+- A) The agent is waiting for a colleague to approve your commit
+- B) The agent looks for changes only once a day, during the night
+- C) You didn't push, and the agent reads the shared repository
+- D) You have to restart the agent after each change that you commit
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 Your commit was only in your own copy. *Missed it? Do Step 3 again.*
 
@@ -131,14 +131,14 @@ Your commit was only in your own copy. *Missed it? Do Step 3 again.*
 **A colleague changes a setting on the running system by hand. The agent is set to correct drift. What happens?**
 
 - A) Their change stays until the next release
-- B) The agent copies their change into Git
-- C) The agent puts the setting from Git back
-- D) The agent stops and waits
+- B) The agent stops, and waits for a person to decide
+- C) The agent copies their change into Git
+- D) The agent puts the setting from Git back
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 The agent changes what runs, never what's in Git. To keep the fix, they'd have to put it in Git. *Missed it? Do Step 4 again.*
 
@@ -150,15 +150,15 @@ The agent changes what runs, never what's in Git. To keep the fix, they'd have t
 
 **You push a change with a mistake in it. What does the agent do?**
 
-- A) It refuses the change
-- B) It applies the change
+- A) It applies the change
+- B) It asks you to confirm
 - C) It goes back to the last good version
-- D) It asks you to confirm
+- D) It refuses the change
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 The agent makes things match Git. Finding the mistake is the job of a review and of tests, before that. *Missed it? Do Step 5 again.*
 
@@ -170,15 +170,15 @@ The agent makes things match Git. Finding the mistake is the job of a review and
 
 **What does `git revert` do to the mistake in your history?**
 
-- A) It removes the commit
-- B) It hides the commit from the agent
-- C) It adds a new commit that undoes it, and keeps the old one
-- D) It moves the commit to another branch
+- A) It moves the commit to another branch, where you can fix it
+- B) It hides the commit from the agent, but not from your team
+- C) It removes the commit, so the history looks as it did before
+- D) It adds a new commit that undoes it, and keeps the old one
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 You can still see what ran and when. *Missed it? Look at the last output of Step 5.*
 
@@ -190,15 +190,15 @@ You can still see what ran and when. *Missed it? Look at the last output of Step
 
 **Which of these is written declaratively?**
 
-- A) "Stop the app, download version two, then start it"
-- B) "Version two of the app should be running on port 8093"
-- C) "If version one runs, upgrade it"
-- D) "Run the install script again"
+- A) "Run the install script again, and choose version two"
+- B) "If version one is running, upgrade it to version two"
+- C) "Version two of the app should be running on port 8093"
+- D) "Stop the app, download version two, then start it on port 8093"
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: C**
 
 It says what should be true. The others are steps. *Missed it? Read `compose.yaml` again.*
 
@@ -210,15 +210,15 @@ It says what should be true. The others are steps. *Missed it? Read `compose.yam
 
 **What is the main security difference when an agent pulls, instead of a pipeline pushing?**
 
-- A) Git no longer needs a password
-- B) Nobody can change the system any more
-- C) No system outside needs the right to change production
-- D) The app is encrypted
+- A) Nobody can change the system any more, not even the agent
+- B) No system outside needs the right to change production
+- C) Everything that the app sends and stores is now encrypted
+- D) Git no longer needs a password, because the agent has one
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 The agent runs beside the app and only reads Git. It is powerful itself, so it still needs protecting. *Missed it? Read "Push or pull".*
 
@@ -230,15 +230,15 @@ The agent runs beside the app and only reads Git. It is powerful itself, so it s
 
 **The agent says all is well, but users say the app gives wrong answers. How can both be true?**
 
-- A) The agent is broken
-- B) What runs matches Git, and what's in Git has a bug
-- C) Git is out of date
-- D) That can't happen with GitOps
+- A) What runs matches Git, and what's in Git has a bug
+- B) Git is out of date, and the running app is newer than it
+- C) They can't both be true in a system that uses GitOps
+- D) The agent is broken, and reports a state that isn't there
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 Matching Git and working well are two different things. *Missed it? Read "What GitOps doesn't do".*
 
@@ -250,15 +250,15 @@ Matching Git and working well are two different things. *Missed it? Read "What G
 
 **A report finds that teams with more GitOps practices deliver better. What can you conclude?**
 
-- A) GitOps makes teams deliver better
-- B) Teams without GitOps deliver badly
-- C) The two go together in that survey, and the cause is open
-- D) Your team will speed up by the same amount
+- A) GitOps practices are what makes these teams deliver better
+- B) The two go together in that survey, and the cause is open
+- C) Your team will improve by the same amount if it starts now
+- D) Teams that don't use GitOps practices deliver badly
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 Strong teams may adopt more practices of every kind. A survey can't tell which came first. *Missed it? Read "What the research says, and doesn't".*
 

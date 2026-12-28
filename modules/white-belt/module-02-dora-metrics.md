@@ -451,15 +451,15 @@ uses, then find it in the DORA metrics and in the logs (20 minutes).
 
 **Which metric measures "how often" you deploy to production?**
 
-- A) Deployment Frequency
+- A) Change Failure Rate
 - B) Lead Time for Changes
 - C) Failed Deployment Recovery Time
-- D) Change Failure Rate
+- D) Deployment Frequency
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: A**
+**Answer: D**
 
 **Deployment Frequency** measures how often deployments occur.
 
@@ -491,15 +491,15 @@ The 2023 elite group took **less than one day** from commit to production. The 2
 
 **What does Failed Deployment Recovery Time measure?**
 
-- A) How long a deployment takes to run
-- B) How long any outage lasts, whatever caused it
-- C) How long it takes to recover from a deployment that failed
-- D) How long a rollback script takes
+- A) How long a deployment runs before it reports that it failed
+- B) How long the script runs that puts the older version back
+- C) How long an outage lasts, whatever the cause of it was
+- D) How long it takes to recover from a deployment that failed
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: D**
 
 It counts failures caused by a deployment. DORA used it to replace time to restore (MTTR), which mixed in other outages.
 
@@ -531,15 +531,15 @@ The groups were at **5%** (elite), 10% (high), 15% (medium) and 64% (low).
 
 **What does Deployment Rework Rate measure?**
 
-- A) Deployments that fail before reaching production
-- B) Unplanned deployments made in response to production incidents
-- C) Code changes requested during review
-- D) Time spent refactoring planned features
+- A) Deployments that fail in a test before they reach production
+- B) Changes to the code that a reviewer asks for before the merge
+- C) Planned time that a team spends on cleaning up older features
+- D) Unplanned deployments made in response to production incidents
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: D**
 
 Deployment Rework Rate is the percentage of deployments that
 are unplanned responses to production incidents.
@@ -572,10 +572,10 @@ Twice a week is in the **High** band (between once per day and once per week). I
 
 **Lead Time for Changes measures:**
 
-- A) Time spent writing code
+- A) Time that a change waits for review
 - B) Time from commit to production
-- C) Time in code review
-- D) Time spent in planning
+- C) Time from a ticket to its first release plan
+- D) Time from idea to first commit
 
 <details>
 <summary>Show answer</summary>
@@ -592,15 +592,15 @@ Lead time is **commit to production**—how long code waits in your process.
 
 **Why do DORA metrics matter to business leaders?**
 
-- A) They're required for compliance
-- B) Good delivery performance goes with meeting goals like profitability, market share and customer satisfaction
-- C) They make engineers look good
-- D) They're easy to game
+- A) Good delivery goes with reaching goals such as profit and customer satisfaction
+- B) They guarantee that a company grows, once every team reaches the elite group
+- C) They show which engineers do the most work, so that leaders can reward them
+- D) Regulators in most industries require companies to report them every year
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: B**
+**Answer: A**
 
 In DORA's 2019 report, elite performers were **twice as likely to meet or exceed their organizational performance goals**. It is a link found in survey answers, not a guarantee.
 
@@ -632,15 +632,15 @@ CFR = (5 failures / 20 deploys) × 100 = **25%**
 
 **How does a platform like Fawkes improve DORA metrics?**
 
-- A) By forcing teams to deploy more frequently
-- B) By hiding failure metrics
-- C) By automating pipelines, testing, and providing fast feedback
-- D) By reducing the number of engineers needed
+- A) By leaving failed deployments out of the numbers that it reports
+- B) By automating pipelines and tests, and giving fast feedback
+- C) By letting a company deliver with a smaller group of engineers
+- D) By making every team deploy a set number of times each week
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: C**
+**Answer: B**
 
 Platforms improve metrics through **automation, quality gates, and fast feedback loops**—making the right things easy.
 
