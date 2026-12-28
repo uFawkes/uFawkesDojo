@@ -1,0 +1,4 @@
+{
+  // release-please writes this file in its own style; the pre-commit hook skips it too.
+  "ignores": ["CHANGELOG.md"]
+}
