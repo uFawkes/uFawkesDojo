@@ -120,7 +120,7 @@ Complexity & Cost ────────────────────�
 - Abstraction layers introduce bugs and performance overhead
 - Testing must cover all cloud environments
 
-**Rule of thumb**: Multi-cloud adds 30-50% operational overhead compared to single cloud.
+**How much more?** That depends on what you run. We found no study with a figure that holds in general, so estimate your own from the lists above.
 
 ---
 
@@ -970,19 +970,19 @@ Data residency requirements (e.g., GDPR mandating EU data stay in EU) are legiti
 
 ### Question 2: Multi-Cloud Cost
 
-What is the typical operational overhead increase when moving from single-cloud to multi-cloud?
+Why does running in two clouds usually cost more than running in one?
 
-- A) 5-10%
-- B) 15-20%
-- C) 30-50%
-- D) 100% or more
+- A) Providers raise their prices once you use a second cloud
+- B) Kubernetes needs a paid license for each cloud it runs in
+- C) Your team needs the skills and tools for both of them
+- D) Each app has to be written again in another language
 
 <details>
 <summary>Show answer</summary>
 
 **Answer: C**
 
-Industry studies show multi-cloud typically adds 30-50% operational overhead due to: multiple IAM systems, divergent tooling, team training, lost volume discounts, and increased complexity.
+[AWS's guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-education-hybrid-multicloud/multicloud.html) names people, skills, training and tools for each provider, and volume discounts that are harder to get. AWS has an interest in this, because it sells one of the clouds. We give no percentage, because we found no study that supports one.
 
 </details>
 
@@ -1381,7 +1381,7 @@ By completing this module, you've learned:
 1. ✅ **When multi-cloud makes sense** - DR, compliance, best-of-breed; not "just in case"
 2. ✅ **The multi-cloud spectrum** - From single-cloud to active-active, understand tradeoffs
 3. ✅ **Abstraction strategies** - Kubernetes, Crossplane, Terraform for portability
-4. ✅ **Cost implications** - 30-50% overhead, lost volume discounts, egress fees
+4. ✅ **Cost implications** - skills and tools for each cloud, lost volume discounts, egress fees
 5. ✅ **Implementation patterns** - Multi-cloud by app, DR, data residency
 6. ✅ **Practical tools** - Terraform, Crossplane, Istio, unified observability
 
