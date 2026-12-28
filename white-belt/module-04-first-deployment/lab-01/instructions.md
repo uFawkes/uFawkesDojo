@@ -225,15 +225,19 @@ curl -s http://localhost:8088/metrics | grep 'team_id="local/my-first-app"'
 **Expected**, among other lines:
 
 ```text
-dora_deployment_frequency_per_week{team_id="local/my-first-app",...} 0.7
+dora_deployment_frequency_per_week{team_id="local/my-first-app",...} 0.4666666666666667
 dora_cfr_pct{team_id="local/my-first-app",...} 0.3333333333333333
 ```
 
 - **Change failure rate**: you put three commits into production and one failed, so one in three,
   or 33%.
-- **Deployment frequency**: three good deploys in the last 30 days, written as a weekly rate.
-- **Lead time** and **recovery time** are there too. Yours are minutes, because you
-  committed, released and recovered within this lab. A real team's are not.
+- **Deployment frequency**: two good deploys in the last 30 days, written as a weekly rate. You
+  made a third one, to recover, but uFawkesObs `v1.2.0` takes the older commit's second deploy
+  for a repeat of its first and leaves it out.
+- **Lead time** is there too. Yours is minutes, because you committed and released within this
+  lab. A real team's is not.
+- **Recovery time** isn't there yet, because of that same repeat. It appears after Step 8, when a
+  new commit works in production.
 
 These numbers describe one lab. They show where such numbers come from, and say nothing
 about how good you are.

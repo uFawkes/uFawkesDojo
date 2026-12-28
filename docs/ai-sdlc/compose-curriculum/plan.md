@@ -32,13 +32,14 @@ lab is in scope, since no lab targets `fawkes` today.
 
 ## Move to uFawkesObs v1.2.0 (2026-12-28)
 
-Every lab moved from `v1.0.0` or `v1.0.1` to `v1.2.0`. Running them showed three things that
+Every lab moved from `v1.0.0` or `v1.0.1` to `v1.2.0`. Running them showed four things that
 changed in between, and each lab now teaches the new behaviour:
 
 | What changed in uFawkesObs | What it did to the labs |
 |---|---|
 | Logs arrive over Loki's own OTLP endpoint, with no `exporter` label and no envelope | Module 2 lab-02's query found nothing. New query, and uFawkesAI `v3.2.0`, whose check uses it |
 | The change failure rate counts commits, not deployments | Module 4 and the practical read 33%, not 25%: going back to an older commit is not a new change |
+| A second deploy of the same commit counts as a repeat if its run address is the same | Module 4's recovery is left out: the deployment frequency is 0.47, not 0.7, and recovery time appears only after Step 8. uFawkesDevX's `make deploy` sends the same address every time; once a release changes that, the lab goes back to 0.7 |
 | Recovery time is measured per service | Module 14 had no recovery time, because its hotfix went to another service. The hotfix now goes to the service that failed |
 
 Two mistakes were the labs' own. Module 13's `validate.sh` never found the `.env` in its default
