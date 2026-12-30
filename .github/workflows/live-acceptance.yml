@@ -281,56 +281,6 @@ jobs:
           make build && make up
           make status
 
-      - name: TEMPORARY - read the sign-in pages in a browser
-        continue-on-error: true
-        run: |
-          pip install -q playwright && playwright install --with-deps chromium > /dev/null
-          cat > "$RUNNER_TEMP/ui.py" <<'PY'
-          from playwright.sync_api import sync_playwright
-          def show(name, page):
-              page.wait_for_timeout(4000)
-              print(f"== {name} | {page.url} | {page.title()}")
-              print(page.locator("body").inner_text()[:1800])
-              print("buttons:", [b.inner_text() or b.get_attribute("aria-label") for b in page.locator("button").all()][:20])
-          with sync_playwright() as p:
-              ctx = p.chromium.launch().new_context()
-              page = ctx.new_page()
-              page.goto("http://localhost:7007")
-              show("first page", page)
-              with ctx.expect_page() as pop:
-                  page.locator("main button, article button, button").filter(has_text="ign").last.click()
-              dex = pop.value
-              show("dex window", dex)
-              dex.fill("input[name=login]", "learner@example.com")
-              dex.fill("input[name=password]", "fawkes-local")
-              dex.locator("button[type=submit]").click()
-              show("signed in", page)
-              def kind(k):
-                  page.get_by_label("Kind").first.click()
-                  page.get_by_role("option", name=k, exact=True).click()
-                  show(f"kind {k}", page)
-              try:
-                  kind("System")
-                  kind("Component")
-                  page.get_by_role("link", name="Score Workload Service").first.click()
-                  show("score page", page)
-                  print("tabs:", [t.inner_text() for t in page.get_by_role("tab").all()])
-              except Exception as e:
-                  print("CLICK FAILED", str(e)[:600])
-              page.reload()
-              show("after a reload", page)
-              try:
-                  with ctx.expect_page(timeout=5000) as pop:
-                      page.locator("button").filter(has_text="ign").last.click()
-                  page.wait_for_timeout(4000)
-                  print("popup still open:", not pop.value.is_closed(), "" if pop.value.is_closed() else pop.value.locator("body").inner_text()[:200])
-              except Exception as e:
-                  print("RELOAD CLICK", str(e)[:300])
-              show("signed in again", page)
-          PY
-          python3 "$RUNNER_TEMP/ui.py"
-          docker compose -f ~/dojo-labs/uFawkesDevX/compose.yaml ps -a
-
       - name: Install cookiecutter and run the labs
         run: |
           pipx install cookiecutter

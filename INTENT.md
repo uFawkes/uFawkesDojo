@@ -65,9 +65,9 @@ been run, for real").
 - `white-belt/module-03-gitops-principles/lab-01/` — on Docker and Git alone, with a small
   agent the lab ships. Every command is run from start to finish on GitHub's Linux machines,
   first on 2026-12-26, then nightly.
-- `white-belt/module-01-what-is-idp/lab-01/` — on uFawkesDevX `v1.2.0`, run on 2026-11-21 (no
-  database to set up). Not run: Step 6 (needs the `coder` CLI). Its other commands were
-  re-run by script on 2026-12-26, with Module 4's.
+- `white-belt/module-01-what-is-idp/lab-01/` — on uFawkesDevX `v1.6.0`, run on 2026-12-30 on
+  GitHub's Linux machines, with Step 3 in a real browser. Not run: Step 6 (needs the `coder`
+  CLI). Its commands run nightly, with Module 4's.
 - `white-belt/module-04-first-deployment/lab-01/` — on uFawkesDevX `v1.6.0` and uFawkesObs
   `v1.2.0`. Every command is run from start to finish on GitHub's Linux machines, nightly.
 - `yellow-belt/module-07-security-scanning/lab-01/` — on uFawkesPipe `v3.1.1`, whose

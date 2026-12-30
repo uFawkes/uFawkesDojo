@@ -5,7 +5,7 @@
 **Difficulty**: Beginner (basic Docker and command line knowledge required)
 **Runs against**: [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0) (Docker Compose)
 
-> **Run for real on 2026-11-21** against uFawkesDevX v1.2.0, Steps 1–5 and 7, on macOS with Colima and Docker. Step 6 (Coder template push) was not run: it needs the `coder` CLI, which this run did not have. The Coder server itself came up healthy. **On 2026-12-26** Steps 1, 2, 4 and 5 were run by script on Linux, against uFawkesDevX's `main` just before v1.5.0.
+> **Run for real on 2026-12-30** against uFawkesDevX v1.6.0, on GitHub's Linux machines: Steps 1, 2, 4, 5 and 7 by script, and Step 3's sign-in, both lists and the Score Workload Service page in a real browser. Step 6 (Coder template push) was not run: it needs the `coder` CLI. Not run on macOS with v1.6.0; Steps 1–5 and 7 ran there on 2026-11-21 with v1.2.0.
 
 ---
 
@@ -165,26 +165,27 @@ Open Backstage in your browser: **http://localhost:7007**.
    **Login**
 
 This test login works only on your machine. If the window doesn't open, allow pop-ups for
-`localhost`.
+`localhost`. If you reload the page, you sign in again.
 
 ### 3.1 Tour the Catalog (Worked Example)
 
 1. Click **Catalog** in the left sidebar
 2. Set the **Kind** filter to **System**. You should see **4 systems** pre-populated:
-   - **developer-control-plane** (uFawkesDevX itself)
-   - **ufawkes-pipe** (CI/CD plane)
-   - **ufawkes-sec** (Security plane — merged into Pipe)
-   - **ufawkes-obs** (Observability plane)
+   - **Developer Control Plane** (uFawkesDevX itself)
+   - **uFawkesObs** (Observability plane)
+   - **uFawkesPipe** (CI/CD plane)
+   - **uFawkesSec** (Security plane — merged into Pipe)
 
-3. Set **Kind** to **Component**. You should see **3 components**: `plugin-manager`, `score-service`, `ufawkes-devx`
-4. Click **score-service**
-   - Notice the **APIs** tab showing `score-api`
+3. Set **Kind** to **Component**. You should see **3 components**: **Plugin Manager**, **Score Workload Service** and **uFawkesDevX**
+4. Click **Score Workload Service**
+   - Under **Provided APIs** you see **Score REST API**
    - This is the service that validates Score workload specs
+   - A notice says that `score-webhooks` can't be found. That is a gap in the example catalog, not something you did
 
-5. Click on **plugin-manager**
+5. Go back to **Catalog** and click **Plugin Manager**
    - This manages platform extensions and plugins
 
-6. Click on **ufawkes-devx** (the component)
+6. Go back to **Catalog** and click **uFawkesDevX** (the component)
    - This represents the DevX plane as a whole
 
 > ✅ **Checkpoint**: You should be able to navigate to each system and component
