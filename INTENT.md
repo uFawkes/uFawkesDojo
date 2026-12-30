@@ -30,7 +30,8 @@ uFawkesAI tagged `v2.0.0` on 2026-10-07 (with `fawkes-space:2.0.0`).
 **As of 2026-11-21** the stable tags the labs pin are uFawkesObs `v1.0.1`,
 uFawkesPipe `v2.0.1` and uFawkesDevX `v1.2.0`. **As of 2026-12-26** White Belt 1 and 4
 and Yellow Belt 5 to 8 pin uFawkesDevX `v1.5.0`, and Yellow Belt 7 pins uFawkesPipe `v3.1.1`.
-**As of 2026-12-28** every lab that uses uFawkesObs pins `v1.2.0`. Labs written ahead of a release
+**As of 2026-12-28** every lab that uses uFawkesObs pins `v1.2.0`. **As of 2026-12-30** every lab
+that uses uFawkesDevX pins `v1.6.0`. Labs written ahead of a release
 are marked "not yet run for real" until they are verified against a tag that
 exists (see the audit below).
 
@@ -64,10 +65,10 @@ been run, for real").
 - `white-belt/module-03-gitops-principles/lab-01/` — on Docker and Git alone, with a small
   agent the lab ships. Every command is run from start to finish on GitHub's Linux machines,
   first on 2026-12-26, then nightly.
-- `white-belt/module-01-what-is-idp/lab-01/` — on uFawkesDevX `v1.2.0`, run on 2026-11-21 (no
-  database to set up). Not run: Step 6 (needs the `coder` CLI). Its other commands were
-  re-run by script on 2026-12-26, with Module 4's.
-- `white-belt/module-04-first-deployment/lab-01/` — on uFawkesDevX `v1.5.0` and uFawkesObs
+- `white-belt/module-01-what-is-idp/lab-01/` — on uFawkesDevX `v1.6.0`, run on 2026-12-30 on
+  GitHub's Linux machines, with Step 3 in a real browser. Not run: Step 6 (needs the `coder`
+  CLI). Its commands run nightly, with Module 4's.
+- `white-belt/module-04-first-deployment/lab-01/` — on uFawkesDevX `v1.6.0` and uFawkesObs
   `v1.2.0`. Every command is run from start to finish on GitHub's Linux machines, nightly.
 - `yellow-belt/module-07-security-scanning/lab-01/` — on uFawkesPipe `v3.1.1`, whose
   `make ci-exec` runs a pipeline with no server. Every command is run from start to finish on
@@ -75,7 +76,7 @@ been run, for real").
 - `yellow-belt/module-08-artifact-management/lab-01/` — on Docker and a local registry, with
   uFawkesDevX's app template. Every command is run from start to finish on GitHub's Linux
   machines, first on 2026-12-26, then nightly.
-- `assessments/white-belt/` — a practical on uFawkesDevX `v1.5.0` and uFawkesObs `v1.2.0`, and two
+- `assessments/white-belt/` — a practical on uFawkesDevX `v1.6.0` and uFawkesObs `v1.2.0`, and two
   sets of 20 questions. Every command of the practical is run from start to finish on GitHub's
   Linux machines, first on 2026-12-26, then nightly. No learner has taken it yet.
 - `yellow-belt/module-05-ci-fundamentals/` and `module-06-golden-path/`

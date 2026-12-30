@@ -18,7 +18,7 @@ live status is on the
 | 0.2.1 Accuracy + "Start here" | uFawkesAI `v2.0.0` (tagged 2026-10-07) | Guide, PR template, Module 0 and its lab merged | "Start here" on `v2.0.0`, verbatim in CI (`start-here-live.yml`); AC-DOJO-01 passes |
 | 0.2.2 uFawkesObs | `v1.2.0` (stable, 2026-12-28). Every lab that uses uFawkesObs pins it, and so does the White Belt practical | Module 2 lab-01 re-run (#79, #90); Brown Belt 13–16 written | All of them run on `v1.2.0` on 2026-12-28 (see "Move to uFawkesObs v1.2.0" below). Module 2 lab-01 and lab-02, M13 and M14 in the nightly; M15 and M16 as `--stack-only` |
 | 0.2.3 uFawkesPipe | `v2.0.0` (2026-11-19) | Yellow Belt 5–8 run against `v2.0.0` (PRs #136–#140) | run on 2026-11-20 and 21, with the workarounds the labs list; not in the nightly. Labs pin uFawkesDevX `v1.2.0` for the `python-flask-app` template (one comment differs from `v1.0.1`; scaffold and pipeline generation re-run on `v1.2.0`, pipeline runs not repeated). Labs pin uFawkesPipe `v2.0.1` (2026-11-19: smoke tests and release config only; labs not re-run on it) |
-| 0.2.4 uFawkesDevX | `v1.2.0` pinned (stable, 2026-10-17; newer tags exist) | White Belt 1/3/4 re-pinned to `v1.2.0` and run (#123) | run on 2026-11-21; in the nightly (`white-belt-devx-labs`). Not run: Module 1 Step 6 (needs the `coder` CLI) |
+| 0.2.4 uFawkesDevX | `v1.6.0` (stable, 2026-12-30). Every lab that uses uFawkesDevX pins it | White Belt 1/3/4 re-pinned to `v1.2.0` and run (#123) | `v1.6.0` run on 2026-12-30; in the nightly (`white-belt-devx-labs`). Not run: Module 1 Step 6 (needs the `coder` CLI) |
 | 0.2.5 Green Belt framing | none needed | Done (Modules 9–12) | n/a |
 
 "Written" means the lab files exist. It does not mean a learner can follow
@@ -45,6 +45,18 @@ changed in between, and each lab now teaches the new behaviour:
 Two mistakes were the labs' own. Module 13's `validate.sh` never found the `.env` in its default
 folder, so it skipped the Grafana check. And Module 2 lab-01 warned against `make down`, which
 works.
+
+## Move to uFawkesDevX v1.6.0 (2026-12-30)
+
+Every lab moved from `v1.5.0` to `v1.6.0`:
+
+| What changed in uFawkesDevX | What it did to the labs |
+|---|---|
+| Backstage comes as a finished image | Module 1 no longer needs Node, and its Step 2 has no Backstage build |
+| Backstage signs people in through a local Dex, with one test login | Module 1's Step 3 signs in with it. The stack has 6 services, and `white-belt/devx-lib.sh` runs uFawkesDevX's own `scripts/live-sign-in.sh` |
+| `make deploy` gives each deploy its own address | uFawkesObs no longer takes a recovery for a repeat. Module 4 reads 0.7 deployments a week, and recovery time appears at Step 7 |
+
+The app template is the same in both versions, so the Yellow Belt labs change only the tag.
 
 ## Phase 0.2.0 — Verify and gate (now, before any announcement)
 
@@ -144,6 +156,7 @@ The nightly live acceptance (#55) runs 4 of 14 labs.
 | AC-006 | Script: every tag a lab names exists | Phase 0.2.0 step 5; nightly |
 | AC-007 | The nightly's checkout ref equals the lab's pin | Phase 0.2.6 |
 | AC-008 | A nightly job looks up each lab's `make` targets and `localhost` ports in the pinned tag (#125) | Nightly; every lab PR |
+| uFawkesDevX `v1.6.0` pins | `scripts/check-lab-pins.sh` and `scripts/check-lab-commands.sh` pass; the nightly dispatched on the branch runs Modules 1 and 4, the practical and Yellow Belt 7 and 8 on the tag; Module 1's sign-in and catalog tour clicked through in a browser once | The PR that moves the pins |
 | uFawkesObs `v1.2.0` pins | `scripts/check-lab-pins.sh` and `scripts/check-lab-commands.sh` pass; every lab above run in order against the tag; the nightly dispatched on the branch | The PR that moves the pins |
 | AC-DOJO-01 (suite) | `bash scripts/checks/ac-dojo-01.sh` in uFawkes.dev exits 0 | Before the 0.2 release |
 

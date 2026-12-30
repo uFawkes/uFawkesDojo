@@ -14,7 +14,7 @@ when it's old. On the way, someone swaps it for another one.
 | Lab | 50 min, a guess until learners have timed it | [Lab 01: One Image, From Build to Clean-up](lab-01/instructions.md) |
 | Check | 10 min | [The module page](../../modules/yellow-belt/module-08-artifact-management.md#4-check-yourself-10-minutes), section 4 |
 
-**Runs against**: [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0), for its app template. The registry runs on your machine
+**Runs against**: [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0), for its app template. The registry runs on your machine
 
 **Validation**: `bash yellow-belt/module-08-artifact-management/lab-01/validate.sh`
 

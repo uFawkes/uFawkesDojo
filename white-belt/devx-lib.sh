@@ -1,7 +1,7 @@
 #!/bin/bash
 # Shared checks for the uFawkesDevX labs (White Belt 1 and 4) and the White Belt practical.
 # White Belt 3 uses only the reporting functions. Sourced; not run on its own.
-# Pinned stack: uFawkesDevX v1.5.0.
+# Pinned stack: uFawkesDevX v1.6.0.
 #
 # Env overrides: GATEWAY_URL, BACKSTAGE_URL, CODER_URL, UFDEVX_DIR, DORA_API_URL.
 
@@ -62,7 +62,7 @@ check_network() {
 check_stack() {
   log_info "Checking uFawkesDevX service health..."
   local all_healthy=true container health
-  for container in developerd-coder developerd-backstage developerd-score developerd-plugin-manager developerd-gateway; do
+  for container in developerd-coder developerd-dex developerd-backstage developerd-score developerd-plugin-manager developerd-gateway; do
     health=$(docker inspect --format '{{.State.Health.Status}}' "$container" 2> /dev/null || echo "missing")
     if [ "$health" = "healthy" ]; then
       log_success "  $container: healthy"
@@ -72,26 +72,25 @@ check_stack() {
     fi
   done
   if [ "$all_healthy" = "true" ]; then
-    record_test "uFawkesDevX Stack" "PASS" "all 5 services healthy (coder, backstage, score-service, plugin-manager, gateway)"
+    record_test "uFawkesDevX Stack" "PASS" "all 6 services healthy (coder, dex, backstage, score-service, plugin-manager, gateway)"
   else
     record_test "uFawkesDevX Stack" "FAIL" "a service is not healthy: run 'make status' in uFawkesDevX"
   fi
 }
 
-# Backstage answers 401 without a token; the lab runs in guest mode, so take a guest token.
+# Backstage answers 401 until you sign in. uFawkesDevX ships a script that signs in with the
+# lab's test login, the way a browser does, and counts the systems in the catalog.
 check_catalog() {
-  log_info "Checking Backstage catalog API..."
-  local token systems
-  token=$(curl -s --max-time 10 "${BACKSTAGE_URL}/api/auth/guest/refresh" | jq -r '.backstageIdentity.token // empty' 2> /dev/null)
-  if [ -z "$token" ]; then
-    record_test "Backstage Catalog" "FAIL" "no guest token from ${BACKSTAGE_URL}/api/auth/guest/refresh: is Backstage up?"
+  log_info "Signing in to Backstage and reading its catalog..."
+  local out
+  if [ ! -f "$UFDEVX_DIR/scripts/live-sign-in.sh" ]; then
+    record_test "Backstage Catalog" "FAIL" "no scripts/live-sign-in.sh in $UFDEVX_DIR: this lab needs uFawkesDevX v1.6.0 there (Step 1)"
     return
   fi
-  systems=$(curl -s --max-time 10 -H "Authorization: Bearer $token" "${BACKSTAGE_URL}/api/catalog/entities?filter=kind=System" | jq -r '.[].metadata.name' 2> /dev/null | tr '\n' ' ')
-  if [[ "$systems" == *developer-control-plane* ]]; then
-    record_test "Backstage Catalog" "PASS" "systems: ${systems}"
+  if out=$(cd "$UFDEVX_DIR" && BACKEND_BASE_URL="$BACKSTAGE_URL" bash scripts/live-sign-in.sh 2>&1); then
+    record_test "Backstage Catalog" "PASS" "${out#PASS }"
   else
-    record_test "Backstage Catalog" "FAIL" "developer-control-plane not in the catalog (got: ${systems:-none})"
+    record_test "Backstage Catalog" "FAIL" "$(tail -n 2 <<< "$out" | tr '\n' ' '): run 'docker compose restart dex backstage' in uFawkesDevX, wait until both are healthy"
   fi
 }
 

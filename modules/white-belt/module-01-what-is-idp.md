@@ -318,7 +318,7 @@ You'll start the uFawkesDevX platform, explore the Backstage catalog, scaffold a
 
 When you start this lab, you'll provision:
 
-- ✅ uFawkesDevX v1.5.0 stack running locally in Docker Compose
+- ✅ uFawkesDevX v1.6.0 stack running locally in Docker Compose
 - ✅ Backstage catalog pre-populated with uFawkes plane components
 - ✅ Golden-path Cookiecutter templates ready to use
 

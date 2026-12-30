@@ -14,7 +14,7 @@ Then you read the DORA metrics your own releases made.
 | Lab | 45 min, a guess until learners have timed it | [Lab 01: Release, Break and Recover Your Own App](lab-01/instructions.md) |
 | Check | 10 min | [The module page](../../modules/white-belt/module-04-first-deployment.md#4-check-yourself-10-minutes), section 4 |
 
-**Runs against**: [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0) and [uFawkesObs v1.2.0](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
+**Runs against**: [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0) and [uFawkesObs v1.2.0](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 
 **Validation**: `bash white-belt/module-04-first-deployment/lab-01/validate.sh`
 
