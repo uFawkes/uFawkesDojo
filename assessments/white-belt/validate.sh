@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check the White Belt practical (uFawkesDevX v1.5.0, uFawkesObs v1.2.0), with the agent running.
+# Check the White Belt practical (uFawkesDevX v1.6.0, uFawkesObs v1.2.0), with the agent running.
 # It removes the app on port 8093 once, to see the agent put it back.
 # Usage: bash assessments/white-belt/validate.sh   (from the uFawkesDojo root)
 # Env: APP (default belt-app), BELT_DIR (default ~/dojo-labs/belt)

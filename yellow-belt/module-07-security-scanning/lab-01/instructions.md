@@ -3,7 +3,7 @@
 **Module**: Yellow Belt, Module 7: Security Scanning and Quality Gates
 **Estimated Time**: 50 minutes (a guess until learners have timed it), plus image downloads the first time
 **Difficulty**: Intermediate (Modules 5 and 6 done)
-**Runs against**: [uFawkesPipe v3.1.1](https://github.com/uFawkes/uFawkesPipe/releases/tag/v3.1.1) and [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0)
+**Runs against**: [uFawkesPipe v3.1.1](https://github.com/uFawkes/uFawkesPipe/releases/tag/v3.1.1) and [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0)
 
 You'll give an app three security problems, one at a time: a library with known holes, a
 password in the code, and risky code. Each time the pipeline stops, you find out why, and you
@@ -39,7 +39,7 @@ python3 -c "import yaml" && echo "PyYAML is there"
 ```
 
 If `~/dojo-labs/uFawkesDevX` is gone, get it back:
-`git clone --branch v1.5.0 --depth 1 https://github.com/uFawkes/uFawkesDevX.git ~/dojo-labs/uFawkesDevX`
+`git clone --branch v1.6.0 --depth 1 https://github.com/uFawkes/uFawkesDevX.git ~/dojo-labs/uFawkesDevX`
 
 ---
 

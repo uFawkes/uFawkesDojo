@@ -14,7 +14,7 @@ code. Each time the pipeline stops, you find out why, and you decide what to do 
 | Lab | 50 min, a guess until learners have timed it | [Lab 01: Make Security Findings Stop the Pipeline](lab-01/instructions.md) |
 | Check | 10 min | [The module page](../../modules/yellow-belt/module-07-security-scanning.md#4-check-yourself-10-minutes), section 4 |
 
-**Runs against**: [uFawkesPipe v3.1.1](https://github.com/uFawkes/uFawkesPipe/releases/tag/v3.1.1) and [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0). No server and no GitHub account needed
+**Runs against**: [uFawkesPipe v3.1.1](https://github.com/uFawkes/uFawkesPipe/releases/tag/v3.1.1) and [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0). No server and no GitHub account needed
 
 **Validation**: `bash yellow-belt/module-07-security-scanning/lab-01/validate.sh`
 

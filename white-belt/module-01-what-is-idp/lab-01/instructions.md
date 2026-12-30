@@ -1,9 +1,9 @@
 # Lab 01: Scaffold a Service Using the uFawkesDevX Golden Path Template
 
 **Module**: White Belt — Module 1: What is an Internal Delivery Platform?
-**Estimated Time**: about 25 minutes of your time (an estimate, not timed), plus the first image build in Step 2, which depends on your machine and connection
+**Estimated Time**: about 25 minutes of your time (an estimate, not timed), plus the downloads and image builds in Step 2, which depend on your machine and connection
 **Difficulty**: Beginner (basic Docker and command line knowledge required)
-**Runs against**: [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0) (Docker Compose)
+**Runs against**: [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0) (Docker Compose)
 
 > **Run for real on 2026-11-21** against uFawkesDevX v1.2.0, Steps 1–5 and 7, on macOS with Colima and Docker. Step 6 (Coder template push) was not run: it needs the `coder` CLI, which this run did not have. The Coder server itself came up healthy. **On 2026-12-26** Steps 1, 2, 4 and 5 were run by script on Linux, against uFawkesDevX's `main` just before v1.5.0.
 
@@ -43,7 +43,6 @@ that runs on your laptop.
 
 - `docker` and `docker compose` (v2+) — [Docker Desktop](https://www.docker.com/products/docker-desktop/) includes both
 - `jq` — JSON processor
-- Node.js 22 or 24 — `make build` bundles the Backstage backend on your machine first (Node 26 is not supported). If you don't have it, see the container alternative in Step 2
 - `git` — version control
 - `curl` — HTTP client
 - `python3` — for Cookiecutter
@@ -57,7 +56,6 @@ docker compose version
 git --version
 curl --version
 jq --version
-node --version
 python3 --version
 cookiecutter --version
 ```
@@ -74,7 +72,7 @@ three characteristics of an IDP and identify the uFawkesDevX components before s
 
 ## Step 1 — Clone uFawkesDevX and Prepare Environment (5 minutes)
 
-Clone the pinned v1.5.0 release (never `main`). It needs no database of
+Clone the pinned v1.6.0 release (never `main`). It needs no database of
 your own: the Score service and Backstage keep SQLite files on Docker volumes,
 and Coder runs its built-in Postgres.
 
@@ -83,7 +81,7 @@ and Coder runs its built-in Postgres.
 mkdir -p ~/dojo-labs && cd ~/dojo-labs
 
 # Clone uFawkesDevX at the pinned version this lab runs against
-git clone --branch v1.5.0 https://github.com/uFawkes/uFawkesDevX.git
+git clone --branch v1.6.0 https://github.com/uFawkes/uFawkesDevX.git
 cd uFawkesDevX
 
 # Create the shared Docker network
@@ -128,16 +126,8 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock alpine stat -c %g /
 make build && make up
 ```
 
-`make build` first bundles the Backstage backend with Node 22 or 24. If your
-Node is another version, build the bundle in a container instead, then run
-`make build && make up` (it skips the bundle when one exists):
-
-```bash
-docker run --rm -v "$PWD/backstage:/w" -w /w node:24 sh -c \
-  'node .yarn/releases/yarn-4.13.0.cjs install --immutable && node .yarn/releases/yarn-4.13.0.cjs tsc && node .yarn/releases/yarn-4.13.0.cjs build:backend'
-```
-
-The first build takes several minutes.
+The first run downloads Backstage and Coder as finished images and builds two small ones, so
+it can take several minutes.
 
 Wait for all services to report healthy:
 
@@ -145,7 +135,7 @@ Wait for all services to report healthy:
 make status
 ```
 
-**Expected output** — all 5 services running and `(healthy)`:
+**Expected output** — all 6 services running and `(healthy)`:
 
 ```
 NAME                        SERVICE          STATUS                    PORTS
@@ -288,7 +278,7 @@ curl -s http://localhost:8000/api/score/specs/hello-devx | jq '{name, version, s
 
 > ✅ **Checkpoint**: The Score service holds your `hello-devx` spec.
 >
-> The service does **not** appear in the Backstage catalog at v1.5.0. Backstage
+> The service does **not** appear in the Backstage catalog at v1.6.0. Backstage
 > reads `catalog-info.yaml` files from registered locations, and the Score
 > service doesn't write to it. The catalog you toured in Step 3 is the worked example.
 
@@ -296,7 +286,7 @@ curl -s http://localhost:8000/api/score/specs/hello-devx | jq '{name, version, s
 
 ## Step 6 — Push the Coder Template (Optional, not run for real)
 
-> This step was not run for the v1.5.0 check: it needs the `coder` CLI installed
+> This step was not run for the v1.6.0 check: it needs the `coder` CLI installed
 > and logged in (`coder login $CODER_ACCESS_URL`), and the template's
 > `main.tf` has `# VERIFY` comments a person must review first (see
 > `docs/coder-guide.md` in uFawkesDevX). Treat it as a pointer, not a verified step.
@@ -350,7 +340,7 @@ bash white-belt/module-01-what-is-idp/lab-01/validate.sh
 
 [✓] Prerequisites: docker, docker compose, git, curl, jq, cookiecutter installed
 [✓] Network: fawkes-net exists
-[✓] uFawkesDevX Stack: all 5 services healthy (coder, backstage, score-service, plugin-manager, gateway)
+[✓] uFawkesDevX Stack: all 6 services healthy (coder, dex, backstage, score-service, plugin-manager, gateway)
 [✓] Backstage Catalog: systems: developer-control-plane ufawkes-obs ufawkes-pipe ufawkes-sec
 [✓] Gateway: reachable at http://localhost:8000
 [✓] Coder: reachable at http://<your-lan-ip>:7080
@@ -399,10 +389,10 @@ docker network rm fawkes-net
 | Problem | Cause | Fix |
 |---------|-------|-----|
 | `docker: command not found` | Docker not installed | Install Docker Desktop |
-| `make build` fails in the Backstage bundle | Node isn't 22 or 24 | Use the `docker run ... node:24` command in Step 2 |
+| Backstage's sign-in window shows an error | Backstage reads the sign-in settings once, when it starts | `docker compose restart dex backstage`, then wait until both are healthy |
 | `make up` fails: port is already allocated | Another service holds 7007, 7080 or 8000 | Stop it, or set `GATEWAY_PORT` in `.env` |
 | Coder stuck on "Connecting..." | `CODER_ACCESS_URL` is `localhost` | Set to LAN IP in `.env`, run `make up` again |
-| Backstage catalog calls return 401 | The API needs a token | `curl localhost:7007/api/auth/guest/refresh` returns a guest token; send it as `Authorization: Bearer` |
+| Backstage catalog calls return 401 | The API needs you to sign in | `scripts/live-sign-in.sh`, in your uFawkesDevX folder, signs in with the test login and counts the systems |
 | `cookiecutter: command not found` | Cookiecutter not installed | `pipx install cookiecutter`, then open a new shell |
 | `error: externally-managed-environment` | Your system's Python doesn't allow `pip install` | Use `pipx install cookiecutter` |
 | Score service returns 400 `Invalid Score specification` | The body fails the `score.dev/v1b1` schema, or isn't JSON | Post JSON as in Step 5.1; check `details` in the response |

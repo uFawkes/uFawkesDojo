@@ -1,7 +1,7 @@
 # White Belt Practical
 
 **Time**: about 75 minutes (a guess until learners have timed it)
-**Runs against**: [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0) and [uFawkesObs v1.2.0](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
+**Runs against**: [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0) and [uFawkesObs v1.2.0](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 **You pass when**: the check at the end shows `Failed : 0`
 
 You take a new app into production, deal with a colleague's faulty change, work out your numbers,

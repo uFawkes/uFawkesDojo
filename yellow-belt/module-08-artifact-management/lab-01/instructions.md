@@ -3,7 +3,7 @@
 **Module**: Yellow Belt, Module 8: Artifact Management
 **Estimated Time**: 50 minutes (a guess until learners have timed it), plus image downloads the first time
 **Difficulty**: Intermediate (Modules 5 to 7 done)
-**Runs against**: [uFawkesDevX v1.5.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.5.0), for its app template
+**Runs against**: [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0), for its app template
 
 You'll build an image once and follow it: into a registry, through staging, into production,
 and out again when it's old. On the way, somebody swaps your image for another one, and you
