@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Dojo `0.2` ships with uFawkesAI `v2.0.0`; `0.3`–`0.6` each add
 the labs for the stack released alongside them.
 
+## [0.3.1](https://github.com/uFawkes/uFawkesDojo/compare/v0.3.0...v0.3.1) (2026-12-30)
+
+
+### Added
+
+* **labs:** move the uFawkesDevX labs to v1.6.0 ([#187](https://github.com/uFawkes/uFawkesDojo/issues/187)) ([ee639b8](https://github.com/uFawkes/uFawkesDojo/commit/ee639b8761abba6834d96295432e71375ad600b3))
+
 ## [0.3.0](https://github.com/uFawkes/uFawkesDojo/compare/0.2.0...v0.3.0) (2026-12-28)
 
 
