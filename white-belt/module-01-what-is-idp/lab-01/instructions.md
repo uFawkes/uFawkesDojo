@@ -139,12 +139,16 @@ make status
 
 ```
 NAME                        SERVICE          STATUS                    PORTS
-developerd-backstage        backstage        Up 32 seconds (healthy)   127.0.0.1:7007->7007/tcp
-developerd-coder            coder            Up 33 seconds (healthy)   0.0.0.0:7080->7080/tcp
-developerd-gateway          gateway          Up 30 seconds (healthy)   127.0.0.1:8000->8000/tcp
-developerd-plugin-manager   plugin-manager   Up 32 seconds (healthy)   127.0.0.1:8083->8083/tcp
-developerd-score            score-service    Up 31 seconds (healthy)   127.0.0.1:8081-8082->8081-8082/tcp
+developerd-backstage        backstage        Up 15 seconds (healthy)
+developerd-coder            coder            Up 21 seconds (healthy)   0.0.0.0:7080->7080/tcp
+developerd-dex              dex              Up 21 seconds (healthy)   127.0.0.1:5556->5556/tcp, 127.0.0.1:7007->7007/tcp
+developerd-gateway          gateway          Up 15 seconds (healthy)   127.0.0.1:8000->8000/tcp
+developerd-plugin-manager   plugin-manager   Up 21 seconds (healthy)   127.0.0.1:8083->8083/tcp
+developerd-score            score-service    Up 21 seconds (healthy)   127.0.0.1:8081-8082->8081-8082/tcp
 ```
+
+`dex` signs you in to Backstage. The two share a network, so Backstage's port, 7007, is listed
+under `dex`.
 
 If any service is not healthy, wait 30 seconds and re-run `make status`.
 Check logs with `docker logs <container-name>` if stuck.
@@ -153,7 +157,15 @@ Check logs with `docker logs <container-name>` if stuck.
 
 ## Step 3 — Explore the Backstage Catalog (5 minutes)
 
-Open Backstage in your browser: **http://localhost:7007** and click **Enter** to sign in as a guest.
+Open Backstage in your browser: **http://localhost:7007**.
+
+1. Click **Sign in**. The page says "Sign in with your GitHub account", but this stack doesn't use
+   GitHub, and you need no account there
+2. A small window opens. Enter `learner@example.com` and the password `fawkes-local`, then click
+   **Login**
+
+This test login works only on your machine. If the window doesn't open, allow pop-ups for
+`localhost`.
 
 ### 3.1 Tour the Catalog (Worked Example)
 

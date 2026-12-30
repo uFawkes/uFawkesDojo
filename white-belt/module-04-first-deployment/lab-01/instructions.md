@@ -225,7 +225,7 @@ curl -s http://localhost:8088/metrics | grep 'team_id="local/my-first-app"'
 **Expected**, among other lines:
 
 ```text
-dora_deployment_frequency_per_week{team_id="local/my-first-app",...} 0.7
+dora_deployment_frequency_per_week{team_id="local/my-first-app",...} 0.7000000000000001
 dora_cfr_pct{team_id="local/my-first-app",...} 0.3333333333333333
 ```
 

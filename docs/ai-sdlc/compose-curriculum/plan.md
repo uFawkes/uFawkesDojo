@@ -46,6 +46,18 @@ Two mistakes were the labs' own. Module 13's `validate.sh` never found the `.env
 folder, so it skipped the Grafana check. And Module 2 lab-01 warned against `make down`, which
 works.
 
+## Move to uFawkesDevX v1.6.0 (2026-12-30)
+
+Every lab moved from `v1.5.0` to `v1.6.0`:
+
+| What changed in uFawkesDevX | What it did to the labs |
+|---|---|
+| Backstage comes as a finished image | Module 1 no longer needs Node, and its Step 2 has no Backstage build |
+| Backstage signs people in through a local Dex, with one test login | Module 1's Step 3 signs in with it. The stack has 6 services, and `white-belt/devx-lib.sh` runs uFawkesDevX's own `scripts/live-sign-in.sh` |
+| `make deploy` gives each deploy its own address | uFawkesObs no longer takes a recovery for a repeat. Module 4 reads 0.7 deployments a week, and recovery time appears at Step 7 |
+
+The app template is the same in both versions, so the Yellow Belt labs change only the tag.
+
 ## Phase 0.2.0 — Verify and gate (now, before any announcement)
 
 1. Merge #79 (Module 2 lab-01 on `v1.0.6-rc.1`).
