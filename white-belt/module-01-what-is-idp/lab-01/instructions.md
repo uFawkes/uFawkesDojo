@@ -1,11 +1,11 @@
 # Lab 01: Scaffold a Service Using the uFawkesDevX Golden Path Template
 
 **Module**: White Belt — Module 1: What is an Internal Delivery Platform?
-**Estimated Time**: 20 minutes
+**Estimated Time**: about 25 minutes of your time (an estimate, not timed), plus the downloads and image builds in Step 2, which depend on your machine and connection
 **Difficulty**: Beginner (basic Docker and command line knowledge required)
-**Runs against**: [uFawkesDevX v1.2.0](https://github.com/paruff/uFawkesDevX/releases/tag/v1.2.0) (Docker Compose)
+**Runs against**: [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0) (Docker Compose)
 
-> **Run for real on 2026-11-21** against uFawkesDevX v1.2.0, Steps 1–5 and 7, on macOS with Colima and Docker. Step 6 (Coder template push) was not run: it needs the `coder` CLI, which this run did not have. The Coder server itself came up healthy.
+> **Run for real on 2026-12-30** against uFawkesDevX v1.6.0, on GitHub's Linux machines: Steps 1, 2, 4, 5 and 7 by script, and Step 3's sign-in, both lists and the Score Workload Service page in a real browser. Step 6 (Coder template push) was not run: it needs the `coder` CLI. Not run on macOS with v1.6.0; Steps 1–5 and 7 ran there on 2026-11-21 with v1.2.0.
 
 ---
 
@@ -43,11 +43,10 @@ that runs on your laptop.
 
 - `docker` and `docker compose` (v2+) — [Docker Desktop](https://www.docker.com/products/docker-desktop/) includes both
 - `jq` — JSON processor
-- Node.js 22 or 24 — `make build` bundles the Backstage backend on your machine first (Node 26 is not supported). If you don't have it, see the container alternative in Step 2
 - `git` — version control
 - `curl` — HTTP client
-- `python3` and `pip` — for Cookiecutter
-- `cookiecutter` — `pip install cookiecutter`
+- `python3` — for Cookiecutter
+- `cookiecutter` — `pipx install cookiecutter` ([install pipx](https://pipx.pypa.io/) first if you don't have it). On recent Ubuntu and Debian, `pip install cookiecutter` stops with `externally-managed-environment`
 
 **Verify prerequisites**:
 
@@ -57,7 +56,6 @@ docker compose version
 git --version
 curl --version
 jq --version
-node --version
 python3 --version
 cookiecutter --version
 ```
@@ -74,7 +72,7 @@ three characteristics of an IDP and identify the uFawkesDevX components before s
 
 ## Step 1 — Clone uFawkesDevX and Prepare Environment (5 minutes)
 
-Clone the pinned v1.2.0 release (never `main`). v1.2.0 needs no database of
+Clone the pinned v1.6.0 release (never `main`). It needs no database of
 your own: the Score service and Backstage keep SQLite files on Docker volumes,
 and Coder runs its built-in Postgres.
 
@@ -83,7 +81,7 @@ and Coder runs its built-in Postgres.
 mkdir -p ~/dojo-labs && cd ~/dojo-labs
 
 # Clone uFawkesDevX at the pinned version this lab runs against
-git clone --branch v1.2.0 https://github.com/paruff/uFawkesDevX.git
+git clone --branch v1.6.0 https://github.com/uFawkes/uFawkesDevX.git
 cd uFawkesDevX
 
 # Create the shared Docker network
@@ -128,16 +126,8 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock alpine stat -c %g /
 make build && make up
 ```
 
-`make build` first bundles the Backstage backend with Node 22 or 24. If your
-Node is another version, build the bundle in a container instead, then run
-`make build && make up` (it skips the bundle when one exists):
-
-```bash
-docker run --rm -v "$PWD/backstage:/w" -w /w node:24 sh -c \
-  'node .yarn/releases/yarn-4.13.0.cjs install --immutable && node .yarn/releases/yarn-4.13.0.cjs tsc && node .yarn/releases/yarn-4.13.0.cjs build:backend'
-```
-
-The first build takes several minutes.
+The first run downloads Backstage and Coder as finished images and builds two small ones, so
+it can take several minutes.
 
 Wait for all services to report healthy:
 
@@ -145,16 +135,20 @@ Wait for all services to report healthy:
 make status
 ```
 
-**Expected output** — all 5 services running and `(healthy)`:
+**Expected output** — all 6 services running and `(healthy)`:
 
 ```
 NAME                        SERVICE          STATUS                    PORTS
-developerd-backstage        backstage        Up 32 seconds (healthy)   0.0.0.0:7007->7007/tcp
-developerd-coder            coder            Up 33 seconds (healthy)   0.0.0.0:7080->7080/tcp
-developerd-gateway          gateway          Up 30 seconds (healthy)   0.0.0.0:8000->8000/tcp
-developerd-plugin-manager   plugin-manager   Up 32 seconds (healthy)   0.0.0.0:8083->8083/tcp
-developerd-score            score-service    Up 31 seconds (healthy)   0.0.0.0:8081-8082->8081-8082/tcp
+developerd-backstage        backstage        Up 15 seconds (healthy)
+developerd-coder            coder            Up 21 seconds (healthy)   0.0.0.0:7080->7080/tcp
+developerd-dex              dex              Up 21 seconds (healthy)   127.0.0.1:5556->5556/tcp, 127.0.0.1:7007->7007/tcp
+developerd-gateway          gateway          Up 15 seconds (healthy)   127.0.0.1:8000->8000/tcp
+developerd-plugin-manager   plugin-manager   Up 21 seconds (healthy)   127.0.0.1:8083->8083/tcp
+developerd-score            score-service    Up 21 seconds (healthy)   127.0.0.1:8081-8082->8081-8082/tcp
 ```
+
+`dex` signs you in to Backstage. The two share a network, so Backstage's port, 7007, is listed
+under `dex`.
 
 If any service is not healthy, wait 30 seconds and re-run `make status`.
 Check logs with `docker logs <container-name>` if stuck.
@@ -163,26 +157,35 @@ Check logs with `docker logs <container-name>` if stuck.
 
 ## Step 3 — Explore the Backstage Catalog (5 minutes)
 
-Open Backstage in your browser: **http://localhost:7007** and click **Enter** to sign in as a guest.
+Open Backstage in your browser: **http://localhost:7007**.
+
+1. Click **Sign in**. The page says "Sign in with your GitHub account", but this stack doesn't use
+   GitHub, and you need no account there
+2. A small window opens. Enter `learner@example.com` and the password `fawkes-local`, then click
+   **Login**
+
+This test login works only on your machine. If the window doesn't open, allow pop-ups for
+`localhost`. If you reload the page, you sign in again.
 
 ### 3.1 Tour the Catalog (Worked Example)
 
 1. Click **Catalog** in the left sidebar
 2. Set the **Kind** filter to **System**. You should see **4 systems** pre-populated:
-   - **developer-control-plane** (uFawkesDevX itself)
-   - **ufawkes-pipe** (CI/CD plane)
-   - **ufawkes-sec** (Security plane — merged into Pipe)
-   - **ufawkes-obs** (Observability plane)
+   - **Developer Control Plane** (uFawkesDevX itself)
+   - **uFawkesObs** (Observability plane)
+   - **uFawkesPipe** (CI/CD plane)
+   - **uFawkesSec** (Security plane — merged into Pipe)
 
-3. Set **Kind** to **Component**. You should see **3 components**: `plugin-manager`, `score-service`, `ufawkes-devx`
-4. Click **score-service**
-   - Notice the **APIs** tab showing `score-api`
+3. Set **Kind** to **Component**. You should see **3 components**: **Plugin Manager**, **Score Workload Service** and **uFawkesDevX**
+4. Click **Score Workload Service**
+   - Under **Provided APIs** you see **Score REST API**
    - This is the service that validates Score workload specs
+   - A notice says that `score-webhooks` can't be found. That is a gap in the example catalog, not something you did
 
-5. Click on **plugin-manager**
+5. Go back to **Catalog** and click **Plugin Manager**
    - This manages platform extensions and plugins
 
-6. Click on **ufawkes-devx** (the component)
+6. Go back to **Catalog** and click **uFawkesDevX** (the component)
    - This represents the DevX plane as a whole
 
 > ✅ **Checkpoint**: You should be able to navigate to each system and component
@@ -221,6 +224,7 @@ hello-devx/
 ├── tests/
 │   └── test_app.py          # Basic pytest
 ├── .fawkespipe.yml          # uFawkesPipe CI/CD contract
+├── deploy/                  # Settings for staging and production (Module 4)
 ├── score.yaml               # Score workload spec (score.dev/v1b1)
 ├── Dockerfile               # Container build
 ├── requirements.txt         # Python deps
@@ -246,60 +250,22 @@ cat hello-devx/.devcontainer/devcontainer.json
 
 ---
 
-## Step 5 — Register the Service in Backstage (5 minutes)
+## Step 5 — Register the Service with the Score Service (5 minutes)
 
-You have two options to register the service. We'll use the Score service API
-since that's the platform's intended workflow.
+You post the spec to the Score service's API. It needs only the JSON you send, not a
+Git repository.
 
-### 5.1 Push to a Git Repository (Required for Score Service)
-
-The Score service expects a Git repository. For this lab, we'll initialize a
-local Git repo and push to a temporary GitHub repo (or use a local file:// URL
-if you prefer).
-
-**Option A: Quick local Git repo (simplest for lab)**
-
-```bash
-cd ~/dojo-labs/uFawkesDevX/hello-devx
-
-# Initialize Git repo (-b main: your git's default branch may be master)
-git init -b main
-git add .
-git commit -m "Initial commit: hello-devx golden path scaffold"
-
-# Create a bare repo to act as "remote"
-cd ..
-git clone --bare hello-devx hello-devx.git
-cd hello-devx
-git remote add origin ../hello-devx.git
-git push -u origin main
-```
-
-**Option B: Push to GitHub (if you have a GitHub account)**
-
-```bash
-# Create a new repo on GitHub named "hello-devx", then:
-cd ~/dojo-labs/uFawkesDevX/hello-devx
-git init
-git add .
-git commit -m "Initial commit: hello-devx golden path scaffold"
-git branch -M main
-git remote add origin https://github.com/<your-username>/hello-devx.git
-git push -u origin main
-```
-
-### 5.2 Register via Score Service API
+### 5.1 Post the spec
 
 The Score service validates the spec and registers the workload. Its API takes
-**JSON**, not YAML, and a plugin on the service rejects any spec without
-`metadata.annotations`. So convert `score.yaml` to JSON and add one annotation
-on the way (`yq` runs in a container, nothing to install):
+**JSON**, not YAML, so convert `score.yaml` on the way (`yq` runs in a container,
+nothing to install):
 
 ```bash
 # From the hello-devx directory
 cd ~/dojo-labs/uFawkesDevX/hello-devx
 
-docker run --rm -i mikefarah/yq:4 -o=json '.metadata.annotations."dojo/lab" = "white-belt-01"' < score.yaml \
+docker run --rm -i mikefarah/yq:4 -o=json . < score.yaml \
   | curl -s -X POST http://localhost:8000/api/score/specs \
       -H "Content-Type: application/json" -d @- | jq .
 ```
@@ -315,7 +281,7 @@ with `Invalid Score specification`.
 > returned the record. It also tries to notify uFawkesPipe; with
 > `PIPELINE_WEBHOOK_URL` unset in `.env` it skips that call.
 
-### 5.3 Verify the registration
+### 5.2 Verify the registration
 
 ```bash
 curl -s http://localhost:8000/api/score/specs/hello-devx | jq '{name, version, status}'
@@ -325,7 +291,7 @@ curl -s http://localhost:8000/api/score/specs/hello-devx | jq '{name, version, s
 
 > ✅ **Checkpoint**: The Score service holds your `hello-devx` spec.
 >
-> The service does **not** appear in the Backstage catalog at v1.2.0. Backstage
+> The service does **not** appear in the Backstage catalog at v1.6.0. Backstage
 > reads `catalog-info.yaml` files from registered locations, and the Score
 > service doesn't write to it. The catalog you toured in Step 3 is the worked example.
 
@@ -333,7 +299,7 @@ curl -s http://localhost:8000/api/score/specs/hello-devx | jq '{name, version, s
 
 ## Step 6 — Push the Coder Template (Optional, not run for real)
 
-> This step was not run for the v1.2.0 check: it needs the `coder` CLI installed
+> This step was not run for the v1.6.0 check: it needs the `coder` CLI installed
 > and logged in (`coder login $CODER_ACCESS_URL`), and the template's
 > `main.tf` has `# VERIFY` comments a person must review first (see
 > `docs/coder-guide.md` in uFawkesDevX). Treat it as a pointer, not a verified step.
@@ -352,9 +318,21 @@ make coder-push-template
 Then in Coder UI (`CODER_ACCESS_URL`):
 1. Click **New workspace**
 2. Select **devcontainer-docker** template
-3. Enter your `hello-devx` Git repo URL
+3. Enter your `hello-devx` Git repo URL (this is the only step that needs the service in Git; see below)
 4. Launch — you'll be in a devcontainer with Python 3.12, pre-installed deps,
    and the Flask app ready to run
+
+Coder clones from a Git address that its containers can reach, so push `hello-devx` to
+a repo of your own first. Create an empty one on GitHub, then:
+
+```bash
+cd ~/dojo-labs/uFawkesDevX/hello-devx
+git init -b main
+git add .
+git commit -m "Initial commit: hello-devx golden path scaffold"
+git remote add origin https://github.com/<your-username>/hello-devx.git
+git push -u origin main
+```
 
 ---
 
@@ -375,7 +353,7 @@ bash white-belt/module-01-what-is-idp/lab-01/validate.sh
 
 [✓] Prerequisites: docker, docker compose, git, curl, jq, cookiecutter installed
 [✓] Network: fawkes-net exists
-[✓] uFawkesDevX Stack: all 5 services healthy (coder, backstage, score-service, plugin-manager, gateway)
+[✓] uFawkesDevX Stack: all 6 services healthy (coder, dex, backstage, score-service, plugin-manager, gateway)
 [✓] Backstage Catalog: systems: developer-control-plane ufawkes-obs ufawkes-pipe ufawkes-sec
 [✓] Gateway: reachable at http://localhost:8000
 [✓] Coder: reachable at http://<your-lan-ip>:7080
@@ -390,7 +368,7 @@ Failed      : 0
 [✓] All tests passed! ✅
 
 🎉 Congratulations! You have completed White Belt Module 1 Lab 01.
-   Your service is scaffolded, validated, and cataloged.
+   Your service is scaffolded, validated, and registered.
    Move on to Module 02: DORA Metrics.
 ```
 
@@ -398,18 +376,23 @@ Failed      : 0
 
 ## Clean Up
 
-When you are done with the lab, remove the resources:
+**Keep your uFawkesDevX checkout: the Module 4 lab uses this stack again.** Modules 2 and 3
+don't need it, so you can stop it until then. Your registered spec is kept:
 
 ```bash
-# Stop uFawkesDevX
 cd ~/dojo-labs/uFawkesDevX
-make down
+make stop
 
-# Remove the Docker network
+# When you start Module 4
+make up
+```
+
+When you have finished Module 4, remove it all. This deletes the stack's data:
+
+```bash
+cd ~/dojo-labs/uFawkesDevX
+docker compose down -v
 docker network rm fawkes-net
-
-# Optional: remove the lab directory
-rm -rf ~/dojo-labs
 ```
 
 ---
@@ -419,15 +402,13 @@ rm -rf ~/dojo-labs
 | Problem | Cause | Fix |
 |---------|-------|-----|
 | `docker: command not found` | Docker not installed | Install Docker Desktop |
-| `make network` fails: network exists | Previous lab didn't clean up | `docker network rm fawkes-net && make network` |
-| `make build` fails in the Backstage bundle | Node isn't 22 or 24 | Use the `docker run ... node:24` command in Step 2 |
+| Backstage's sign-in window shows an error | Backstage reads the sign-in settings once, when it starts | `docker compose restart dex backstage`, then wait until both are healthy |
 | `make up` fails: port is already allocated | Another service holds 7007, 7080 or 8000 | Stop it, or set `GATEWAY_PORT` in `.env` |
 | Coder stuck on "Connecting..." | `CODER_ACCESS_URL` is `localhost` | Set to LAN IP in `.env`, run `make up` again |
-| Backstage catalog calls return 401 | The API needs a token | `curl localhost:7007/api/auth/guest/refresh` returns a guest token; send it as `Authorization: Bearer` |
-| `cookiecutter: command not found` | Cookiecutter not installed | `pip install cookiecutter` |
-| Score service returns 400 `Invalid Score specification` | The body fails the `score.dev/v1b1` schema, or isn't JSON | Post JSON as in Step 5.2; check `details` in the response |
-| Score service returns 400 `Plugin example-validator validation failed` | The spec has no `metadata.annotations` | Add an annotation, as in Step 5.2 |
-| `make check-gid` fails with `No such file or directory` | Docker Desktop for Mac and Colima have no host `docker.sock` to read | Use the `docker run ... stat` command in Step 1 |
+| Backstage catalog calls return 401 | The API needs you to sign in | `scripts/live-sign-in.sh`, in your uFawkesDevX folder, signs in with the test login and counts the systems |
+| `cookiecutter: command not found` | Cookiecutter not installed | `pipx install cookiecutter`, then open a new shell |
+| `error: externally-managed-environment` | Your system's Python doesn't allow `pip install` | Use `pipx install cookiecutter` |
+| Score service returns 400 `Invalid Score specification` | The body fails the `score.dev/v1b1` schema, or isn't JSON | Post JSON as in Step 5.1; check `details` in the response |
 
 ---
 

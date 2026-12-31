@@ -1,8 +1,9 @@
 #!/bin/bash
-# Shared checks for the three uFawkesDevX labs (White Belt 1, 3, 4). Sourced by
-# each lab's validate.sh; not run on its own. Pinned stack: uFawkesDevX v1.2.0.
+# Shared checks for the uFawkesDevX labs (White Belt 1 and 4) and the White Belt practical.
+# White Belt 3 uses only the reporting functions. Sourced; not run on its own.
+# Pinned stack: uFawkesDevX v1.6.0.
 #
-# Env overrides: GATEWAY_URL, BACKSTAGE_URL, CODER_URL, UFDEVX_DIR.
+# Env overrides: GATEWAY_URL, BACKSTAGE_URL, CODER_URL, UFDEVX_DIR, DORA_API_URL.
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -14,6 +15,7 @@ GATEWAY_URL="${GATEWAY_URL:-http://localhost:8000}"
 SCORE_API_URL="${SCORE_API_URL:-${GATEWAY_URL}/api/score}"
 CODER_URL="${CODER_URL:-}"
 UFDEVX_DIR="${UFDEVX_DIR:-$HOME/dojo-labs/uFawkesDevX}"
+DORA_API_URL="${DORA_API_URL:-http://localhost:8088}"
 
 TOTAL_TESTS=0
 PASSED_TESTS=0
@@ -45,7 +47,7 @@ check_prerequisites() {
   if [ ${#missing[@]} -eq 0 ]; then
     record_test "Prerequisites" "PASS" "docker, docker compose, git, curl, jq, cookiecutter installed"
   else
-    record_test "Prerequisites" "FAIL" "Missing: ${missing[*]} (cookiecutter: pip install cookiecutter)"
+    record_test "Prerequisites" "FAIL" "Missing: ${missing[*]} (cookiecutter: pipx install cookiecutter)"
   fi
 }
 
@@ -60,7 +62,7 @@ check_network() {
 check_stack() {
   log_info "Checking uFawkesDevX service health..."
   local all_healthy=true container health
-  for container in developerd-coder developerd-backstage developerd-score developerd-plugin-manager developerd-gateway; do
+  for container in developerd-coder developerd-dex developerd-backstage developerd-score developerd-plugin-manager developerd-gateway; do
     health=$(docker inspect --format '{{.State.Health.Status}}' "$container" 2> /dev/null || echo "missing")
     if [ "$health" = "healthy" ]; then
       log_success "  $container: healthy"
@@ -70,26 +72,25 @@ check_stack() {
     fi
   done
   if [ "$all_healthy" = "true" ]; then
-    record_test "uFawkesDevX Stack" "PASS" "all 5 services healthy (coder, backstage, score-service, plugin-manager, gateway)"
+    record_test "uFawkesDevX Stack" "PASS" "all 6 services healthy (coder, dex, backstage, score-service, plugin-manager, gateway)"
   else
     record_test "uFawkesDevX Stack" "FAIL" "a service is not healthy: run 'make status' in uFawkesDevX"
   fi
 }
 
-# Backstage answers 401 without a token; the lab runs in guest mode, so take a guest token.
+# Backstage answers 401 until you sign in. uFawkesDevX ships a script that signs in with the
+# lab's test login, the way a browser does, and counts the systems in the catalog.
 check_catalog() {
-  log_info "Checking Backstage catalog API..."
-  local token systems
-  token=$(curl -s --max-time 10 "${BACKSTAGE_URL}/api/auth/guest/refresh" | jq -r '.backstageIdentity.token // empty' 2> /dev/null)
-  if [ -z "$token" ]; then
-    record_test "Backstage Catalog" "FAIL" "no guest token from ${BACKSTAGE_URL}/api/auth/guest/refresh: is Backstage up?"
+  log_info "Signing in to Backstage and reading its catalog..."
+  local out
+  if [ ! -f "$UFDEVX_DIR/scripts/live-sign-in.sh" ]; then
+    record_test "Backstage Catalog" "FAIL" "no scripts/live-sign-in.sh in $UFDEVX_DIR: this lab needs uFawkesDevX v1.6.0 there (Step 1)"
     return
   fi
-  systems=$(curl -s --max-time 10 -H "Authorization: Bearer $token" "${BACKSTAGE_URL}/api/catalog/entities?filter=kind=System" | jq -r '.[].metadata.name' 2> /dev/null | tr '\n' ' ')
-  if [[ "$systems" == *developer-control-plane* ]]; then
-    record_test "Backstage Catalog" "PASS" "systems: ${systems}"
+  if out=$(cd "$UFDEVX_DIR" && BACKEND_BASE_URL="$BACKSTAGE_URL" bash scripts/live-sign-in.sh 2>&1); then
+    record_test "Backstage Catalog" "PASS" "${out#PASS }"
   else
-    record_test "Backstage Catalog" "FAIL" "developer-control-plane not in the catalog (got: ${systems:-none})"
+    record_test "Backstage Catalog" "FAIL" "$(tail -n 2 <<< "$out" | tr '\n' ' '): run 'docker compose restart dex backstage' in uFawkesDevX, wait until both are healthy"
   fi
 }
 
@@ -137,6 +138,54 @@ check_scaffold() {
     record_test "Scaffolded Service" "PASS" "$1 has score.yaml and .fawkespipe.yml"
   else
     record_test "Scaffolded Service" "FAIL" "${UFDEVX_DIR}/$1 not found: re-run the cookiecutter step"
+  fi
+}
+
+# The next checks are for an app released with `make deploy`. Set APP to its name and APP_DIR
+# to its folder first.
+
+# The app has a Git repository of its own, not only the one around it.
+has_own_history() {
+  [ "$(git -C "$APP_DIR" rev-parse --show-toplevel 2> /dev/null)" = "$(cd "$APP_DIR" 2> /dev/null && pwd -P)" ] \
+    && git -C "$APP_DIR" rev-parse --verify --quiet HEAD > /dev/null
+}
+
+# running_commit <compose project>: the commit in the running container's image tag, or nothing.
+running_commit() {
+  local id image
+  id=$(docker compose -p "$1" ps -q --status running 2> /dev/null | head -1)
+  [ -n "$id" ] || return 0
+  image=$(docker inspect --format '{{.Config.Image}}' "$id")
+  git -C "$APP_DIR" rev-parse --verify --quiet "${image#"${APP}":}^{commit}" || true
+}
+
+check_environment() { # <environment> <port> <step>
+  local sha
+  sha=$(running_commit "${APP}-$1")
+  if [ -z "$sha" ]; then
+    record_test "$1" "FAIL" "no commit of ${APP} is running there: see $3"
+  elif [ "$(curl -s --max-time 5 "http://localhost:$2/health" 2> /dev/null | jq -r .status 2> /dev/null)" = "ok" ]; then
+    record_test "$1" "PASS" "commit ${sha:0:12} is running and healthy"
+  else
+    record_test "$1" "FAIL" "commit ${sha:0:12} is running, but http://localhost:$2/health is not ok: see $3"
+  fi
+}
+
+dora() { # <metric>: its value for this app, or nothing
+  curl -s --max-time 5 "${DORA_API_URL}/metrics" 2> /dev/null \
+    | awk -v m="$1" -v t="team_id=\"local/${APP}\"" 'index($0, m "{") == 1 && index($0, t) {print $NF; exit}' || true
+}
+
+check_metrics() { # <steps>
+  local cfr recovery
+  cfr=$(dora dora_cfr_pct)
+  recovery=$(dora dora_fdrt_p50_hours)
+  if [ -z "$cfr" ]; then
+    record_test "Metrics" "FAIL" "dora-api has no deployments for local/${APP}: see Troubleshooting, about DORA_INGESTION_URL"
+  elif awk -v c="$cfr" 'BEGIN {exit !(c > 0 && c < 1)}' && [ -n "$recovery" ]; then
+    record_test "Metrics" "PASS" "dora-api counted a failed release (rate ${cfr}) and your recovery"
+  else
+    record_test "Metrics" "FAIL" "dora-api needs a failed release and a recovery (rate ${cfr}): do $1, then wait 20 seconds"
   fi
 }
 

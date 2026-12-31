@@ -3,7 +3,7 @@
 **Module**: White Belt — Module 2: DORA Metrics
 **Estimated Time**: 25 minutes (the dashboard needs up to two minutes to catch up after each event)
 **Difficulty**: Beginner (no Grafana or DORA experience required)
-**Runs against**: [uFawkesObs `v1.0.0`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.0) (Docker Compose), not `fawkes`/Kubernetes. This is the stable release.
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose), not `fawkes`/Kubernetes. This is the stable release.
 
 ---
 
@@ -41,16 +41,32 @@ DORA metrics before starting.
 
 ```bash
 # In a separate directory from your uFawkesDojo checkout:
-export OBS_TAG=v1.0.0
+export OBS_TAG=v1.2.0
 git clone -c advice.detachedHead=false --depth 1 --branch "$OBS_TAG" \
-  https://github.com/paruff/uFawkesObs.git
+  https://github.com/uFawkes/uFawkesObs.git
 cd uFawkesObs
 
 # Copy the env template and set a real Grafana password
 cp .env.example .env
 # Edit .env and replace GRAFANA_ADMIN_PASSWORD's REPLACE_ME with a real value
 
-# Start the core stack plus the self-contained DORA pipeline (SQLite-backed)
+# Create the data directories the containers write to
+make init
+```
+
+**On Linux only**, give those directories to the users the containers run as.
+Without this, Prometheus, Loki and Tempo can't write their data and the stack
+stops with `dependency failed to start`. Skip it on a Mac:
+
+```bash
+sudo chown -R 472 data/grafana
+sudo chown -R 65534 data/prometheus data/alertmanager
+sudo chown -R 10001 data/loki data/tempo
+```
+
+Start the core stack plus the self-contained DORA pipeline (SQLite-backed):
+
+```bash
 make up-dora
 ```
 
@@ -60,8 +76,8 @@ Wait for services to report healthy:
 make status
 ```
 
-**Tools required**: `docker`, `docker compose` (v2+), `curl`. All included
-in a standard Docker Desktop install.
+**Tools required**: `git`, `make`, `curl`, `docker` and `docker compose` (v2+).
+Docker Desktop includes the last two.
 
 ---
 
@@ -88,8 +104,7 @@ Now open **Dashboards → uFawkesObs — DORA Metrics**. Its first panel says
 **"DORA 2026 — Five Key Metrics"** — not four. Find the panel for the fifth
 metric, **Rework Rate** (% of merged work later reverted or hotfixed). The
 DORA research program added this in late 2025; the theory doc covers it as
-"Deployment Rework Rate", and here you see it live. Ignore the two "uFawkesRes PostgreSQL" panels
-near the bottom: uFawkesRes is deprecated and this lab does not use them.
+"Deployment Rework Rate", and here you see it live.
 
 ✅ **Checkpoint**: You should be able to point at a specific panel for each
 of the five metrics before moving on.
@@ -189,7 +204,7 @@ Deployment Frequency figure stays at 0.23, because it counts successful
 deployments.
 
 Recall from the theory doc: **elite performers have a nonzero CFR too**
-(0–15%). A dashboard showing 0% forever is a sign that failures aren't
+(5% in DORA's 2023 report). A dashboard showing 0% forever is a sign that failures aren't
 being reported, not that everything is perfect.
 
 ---
@@ -212,7 +227,7 @@ is the point.
    to show real numbers instead of "No data."
 
 (Suggested answers, don't peek until you've tried: 1 = Change Failure Rate
-or Time to Restore; 2 = 50%, which is well outside even the "Low" tier —
+or Time to Restore; 2 = 50%, which the lab labels `tier="low"` —
 one bad sample size isn't a real signal, which is itself worth noticing;
 3 = Deployment Frequency, because batch size shrank; 4 = Rework Rate,
 because AI-assisted code can ship fast and still need heavy correction;
@@ -253,14 +268,10 @@ Failed      : 0
 
 ```bash
 # From your uFawkesObs checkout:
-docker compose --profile core --profile dora down
+make down
 ```
 
-`make down` does not stop this stack at this version: it runs
-`docker compose down` without the profiles `make up-dora` started
-([uFawkesObs#617](https://github.com/paruff/uFawkesObs/issues/617)). This lab
-used the `dora` profile's self-contained SQLite backend — nothing to clean up
-beyond stopping containers.
+This stops the containers and keeps your events in `data/`. Lab 02 uses them.
 
 ---
 
@@ -272,9 +283,10 @@ beyond stopping containers.
 | `422` response from `/event`               | Payload doesn't match the schema             | Check every required field is present; `commit_sha` must be exactly 40 hex characters |
 | Dashboard still shows old numbers          | Prometheus refreshes the DORA rules every 60 s | Wait up to two minutes. Check the API first: `curl -s http://localhost:8088/metrics \| grep '^dora_'` |
 | Grafana asks for login you don't know      | `.env` still has the placeholder password    | Check `.env`; `make check-env` will refuse to start with a weak default |
+| `dependency failed to start` on Linux      | The containers can't write to `data/`        | Run `make init` and the three `sudo chown` commands from Prerequisites, then `make up-dora` again |
 | `make up-dora` fails immediately           | Docker not running, or ports already in use  | Start Docker Desktop; check nothing else uses 3000/8088/9090        |
 
 ---
 
-➡️ **Next**: Return to [Module 2 README](../README.md), then continue to
-Module 3: GitOps Principles.
+➡️ **Next**: [Lab 02: Emit a Delivery Event and See It in Grafana](../lab-02/instructions.md)
+uses this same stack and the events you just sent.

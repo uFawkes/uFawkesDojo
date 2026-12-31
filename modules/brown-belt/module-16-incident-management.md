@@ -3,7 +3,7 @@
 **Belt Level**: 🟤 Brown Belt
 **Duration**: 60 minutes
 **Difficulty**: Advanced
-**Prerequisites**: Modules 13, 14, 15 complete, uFawkesObs v1.0.1 running with DORA profile
+**Prerequisites**: Modules 13, 14, 15 complete, uFawkesObs v1.2.0 running with DORA profile
 **DORA Capabilities**: Mean Time to Restore (MTTR) - Elite level, Incident Management Process, Postmortem Culture, Learning Organization
 
 ---
@@ -398,7 +398,7 @@ You'll conduct a complete incident response simulation from detection through po
 - ✅ Module 13 (Observability) complete
 - ✅ Module 14 (DORA Metrics) complete
 - ✅ Module 15 (SLI/SLO/Error Budgets) complete
-- ✅ uFawkesObs v1.0.1 running with DORA profile (`make up-dora`)
+- ✅ uFawkesObs v1.2.0 running with DORA profile (`make up-dora`)
 
 **Tools**: `curl`, `jq`, `git`, `make`, `docker`, `kubectl` (for simulation)
 
@@ -406,7 +406,7 @@ You'll conduct a complete incident response simulation from detection through po
 
 ### Lab Steps
 
-➡️ **[Lab 01: Full Incident Response Simulation](brown-belt/module-16-incident-management/lab-01/instructions.md)**
+➡️ **[Lab 01: Full Incident Response Simulation](../../brown-belt/module-16-incident-management/lab-01/instructions.md)**
 
 This lab walks you through:
 1. **Detection**: Alert fires, alertmanager pages oncall
@@ -424,18 +424,25 @@ This lab walks you through:
 
 ### Quiz: Advanced Incident Management
 
-**Instructions**: Answer all 10 questions. You need 8/10 (80%) to pass. Unlimited attempts allowed.
+**Instructions**: Answer all 8 questions. You need 7 of 8 (at least 80%) to pass. Unlimited attempts allowed.
 
 #### Question 1
 
 **What is the primary goal of incident response?**
 
-- [ ] A) Find who caused the problem
-- [x] B) Restore service as quickly as possible
-- [ ] C) Write detailed reports
-- [ ] D) Prevent all future incidents
+- A) Restore service as quickly as possible
+- B) Make sure that no incident happens again
+- C) Find out who caused the problem, and why
+- D) Write a detailed report while it happens
 
-**Explanation**: Incident response primary goal is **service restoration**. Blame comes later (if at all) in blameless postmortems.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+Incident response primary goal is **service restoration**. Blame comes later (if at all) in blameless postmortems.
+
+</details>
 
 ---
 
@@ -443,25 +450,39 @@ This lab walks you through:
 
 **What makes a postmortem "blameless"?**
 
-- [ ] A) Not mentioning anyone's name
-- [ ] B) Focusing only on technology
-- [x] C) Assuming good intentions and learning from systems
-- [ ] D) Avoiding technical details
+- A) It leaves out the name of everyone who was involved
+- B) It looks only at the technology, and not at the process
+- C) It leaves out technical details that could embarrass a team
+- D) It assumes good intentions, and learns from the system
 
-**Explanation**: Blameless = assuming good intentions, focusing on systems/processes, learning from the incident.
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+Blameless = assuming good intentions, focusing on systems/processes, learning from the incident.
+
+</details>
 
 ---
 
 #### Question 3
 
-**What is the target MTTR for SEV1 incidents?**
+**Your mean time to recover (MTTR) is half an hour shorter than last year. What can you conclude?**
 
-- [ ] A) < 5 minutes
-- [ ] B) < 15 minutes
-- [x] C) < 30 minutes
-- [ ] D) < 2 hours
+- A) Your team handles incidents better than it did last year
+- B) Your team has reached the recovery time that Google recommends
+- C) Little from that alone, because chance can move it that much
+- D) Your incidents were less serious than those of last year
 
-**Explanation**: Elite MTTR for SEV1 is **< 30 minutes** (Google SRE standard).
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+A [report by Štěpán Davidovič of Google](https://static.googleusercontent.com/media/sre.google/en//static/pdf/IncidentMeticsInSre.pdf) simulated this with the incident data of three companies. Nothing was changed, and MTTR still came out at least half an hour better in 10% to 23% of the cases. The report recommends no target time. Look at what happened in each incident as well.
+
+</details>
 
 ---
 
@@ -469,12 +490,19 @@ This lab walks you through:
 
 **What is the role of an Incident Commander?**
 
-- [ ] A) Fix the technical problem
-- [x] B) Coordinate response and make decisions
-- [ ] C) Write the postmortem
-- [ ] D) Page the oncall engineer
+- A) To wake up the engineer who is on call
+- B) To coordinate the response and make decisions
+- C) To write the postmortem after the incident
+- D) To find the technical problem, and to fix it
 
-**Explanation**: IC coordinates the response, makes decisions, communicates — doesn't necessarily fix the code.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+IC coordinates the response, makes decisions, communicates — doesn't necessarily fix the code.
+
+</details>
 
 ---
 
@@ -482,12 +510,19 @@ This lab walks you through:
 
 **What is Chaos Engineering?**
 
-- [ ] A) Creating random problems in production
-- [ ] B) Testing in chaotic environments
-- [x] C) Experimenting to build confidence in system resilience
-- [ ] D) Stress testing before launch
+- A) Experiments that build confidence in a system's resilience
+- B) Tests in an environment that nobody has cleaned up for long
+- C) Changes made at random in production, to see what breaks
+- D) Tests with many users at once, before a product's launch
 
-**Explanation**: Chaos Engineering = disciplined experimentation on a system to build confidence in its ability to withstand turbulent conditions.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+Chaos Engineering = disciplined experimentation on a system to build confidence in its ability to withstand turbulent conditions.
+
+</details>
 
 ---
 
@@ -495,12 +530,19 @@ This lab walks you through:
 
 **How often should postmortem action items be reviewed?**
 
-- [ ] A) Never, they're just documentation
-- [ ] B) Only when incidents recur
-- [x] C) Regularly (weekly/bi-weekly) until complete
-- [ ] D) Once at the postmortem meeting
+- A) Never, because they're there as documentation
+- B) Once, at the meeting about the postmortem
+- C) When the same incident happens again
+- D) Every week or two, until they're complete
 
-**Explanation**: Action items must be tracked to completion. Weekly/bi-weekly review ensures follow-through.
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+Action items must be tracked to completion. Weekly/bi-weekly review ensures follow-through.
+
+</details>
 
 ---
 
@@ -508,12 +550,19 @@ This lab walks you through:
 
 **What is MTTD?**
 
-- [ ] A) Mean Time To Deploy
-- [x] B) Mean Time To Detect
-- [ ] C) Mean Time To Document
-- [ ] D) Mean Time To Decide
+- A) Mean Time To Deploy
+- B) Mean Time To Detect
+- C) Mean Time To Decide
+- D) Mean Time To Document
 
-**Explanation**: MTTD = Mean Time To Detect = time from incident start to detection.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+MTTD = Mean Time To Detect = time from incident start to detection.
+
+</details>
 
 ---
 
@@ -521,12 +570,19 @@ This lab walks you through:
 
 **When should you conduct chaos experiments?**
 
-- [ ] A) Only in development
-- [ ] B) Only during incidents
-- [x] C) Regularly in production with safety measures
-- [ ] D) Never, too risky
+- A) During an incident, while everyone is watching
+- B) Never, because the risk is always too high
+- C) Regularly in production, with safety measures
+- D) In development only, where no user can notice
 
-**Explanation**: Chaos Engineering requires production experiments (with safety measures) to build real confidence.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Chaos Engineering requires production experiments (with safety measures) to build real confidence.
+
+</details>
 
 ---
 

@@ -16,7 +16,7 @@ By the end of this module, you will be able to:
 - ✅ Explain the "Platform as a Product" mindset and its benefits
 - ✅ Navigate the uFawkesDevX platform (Backstage portal, Coder, Score service)
 - ✅ Scaffold a new service using a golden-path Cookiecutter template
-- ✅ Register a service in the Backstage catalog and verify it
+- ✅ Register a service with the Score service and verify it
 
 ---
 
@@ -26,7 +26,7 @@ By the end of this module, you will be able to:
 | --------- | ------ | -------------------------------------------------------- |
 | Theory    | 15 min | What is an IDP, DORA metrics, Platform as a Product      |
 | Demo      | 10 min | uFawkesDevX platform tour (video not produced)            |
-| Lab 01    | 20 min | Start uFawkesDevX, explore catalog, scaffold service     |
+| Lab 01    | 25 min | Start uFawkesDevX, explore catalog, scaffold service     |
 | Quiz      | 5 min  | 10-question knowledge check                              |
 | Reflection| 5 min  | Connect learnings to your work                           |
 
@@ -52,14 +52,11 @@ developers do not have to navigate infrastructure complexity.
 
 ### Why DORA Metrics Matter
 
-According to the 2024 State of DevOps Report, elite performers compared to low performers:
-
-- Deploy **973 times more frequently**
-- Have a **6,570 times faster** lead time for changes
-- Have a **3 times lower** change failure rate
-
-An IDP is the mechanism that moves teams from low to elite performance by removing
-toil, enforcing quality gates, and providing golden paths.
+An IDP should make delivery faster and safer by removing toil, adding quality gates and
+providing golden paths. DORA metrics tell you whether yours does. It isn't automatic: in
+[DORA's 2024 research](https://dora.dev/research/2024/2024-DORA-Report-Infographic.pdf),
+organizations with a dedicated platform team saw 6% higher team productivity, while people
+using a platform saw 8% lower delivery throughput than those without one.
 
 ### The uFawkesDevX Platform Components
 
@@ -82,7 +79,7 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 catalog, and scaffolding a new service (`hello-devx`) using the Fawkes golden path
 template. You will register the service with the Score service API and verify it there.
 
-**Runs against**: [uFawkesDevX v1.2.0](https://github.com/paruff/uFawkesDevX/releases/tag/v1.2.0) (Docker Compose), not `fawkes`/Kubernetes
+**Runs against**: [uFawkesDevX v1.6.0](https://github.com/uFawkes/uFawkesDevX/releases/tag/v1.6.0) (Docker Compose), not `fawkes`/Kubernetes
 
 > **Run for real on 2026-11-21** against uFawkesDevX v1.2.0; see the lab for what is and is not covered.
 

@@ -1,7 +1,7 @@
 # Lab 01: Start Here — Your First Intent → Spec → Plan Cycle
 
 **Module**: White Belt — Module 0: From Vibe Coding to Agentic Engineering
-**Estimated Time**: about 45 minutes in two sessions (an estimate: the first image download is about 3 GB and depends on your connection)
+**Estimated Time**: about 50 minutes in two sessions (an estimate: the first image download is about 3 GB and depends on your connection)
 **Difficulty**: Beginner (you need `git` and Docker, not Kubernetes)
 **Prerequisites**: Read the [Module 0 primer](../../../modules/white-belt/module-00-vibe-coding-to-agentic.md)
 **Runs against**: [uFawkesAI `v2.0.0`](https://github.com/paruff/uFawkesAI/releases/tag/v2.0.0) and its sandbox image `ghcr.io/paruff/fawkes-space:2.0.0`.
@@ -13,7 +13,7 @@
 **Recall** — answer in your own words, without looking back at the primer:
 
 1. What separates vibe coding from agentic engineering?
-2. Name three of the six maturity stages.
+2. Name three of the six lifecycle stages in the playbook.
 
 **Predict** — write down how many minutes you think this lab will take you. You'll compare at the end.
 
@@ -28,7 +28,7 @@ intent.md  →  spec.md  →  plan.md  →  code
 
 The diagram shows the three documents you write, left to right. Each answers the question under it and points back at the one before.
 
-**Plan your sessions**: Session A is Steps 1–3 (about 20 minutes). Stop there if you need to and come back tomorrow. Session B is Steps 4–6 (about 25 minutes). Progress: 0 of 6 steps done.
+**Plan your sessions**: Session A is Steps 1–3 (about 25 minutes). Stop there if you need to and come back tomorrow. Session B is Steps 4–6 (about 25 minutes). Progress: 0 of 6 steps done.
 
 **Tools required**: `git`, `docker`, and the [devcontainer CLI](https://github.com/devcontainers/cli) (`npm install -g @devcontainers/cli`).
 
@@ -71,7 +71,7 @@ You make the first commit in Step 2, from inside the sandbox, so that the repo's
 
 ---
 
-## Step 2 — Check the sandbox pin, then open it (7 minutes)
+## Step 2 — Check the sandbox pin, then open it (11 minutes)
 
 The devcontainer's `image` line decides which sandbox you get. Look at it:
 
@@ -105,6 +105,22 @@ uFawkesAI devcontainer ready — all tools pre-installed
 
 and, from `setup.sh`, ending with `✅  Setup complete!`.
 
+Your copy came with the template's AI policy, `AI_STANCE.md`: what an agent may do in this repo, what it may do with care, and what it may never do. One of the hooks refuses every commit once the policy's review date has passed, and the pinned template's date was 27 December 2026. It's your repo now, so the review is yours.
+
+Open `AI_STANCE.md` in your editor and read section 4. Then record your review, and set the next one for three months from today:
+
+```bash
+devcontainer exec --workspace-folder . bash -c '
+today=$(date -u +%F)
+next=$(date -u -d "+3 months" +%F)
+sed -i -E \
+  -e "s/^(last_reviewed:|\*\*Last reviewed:\*\*) [0-9-]+/\1 $today/" \
+  -e "s/^(next_review_due:|\*\*Next review due:\*\*) [0-9-]+/\1 $next/" AI_STANCE.md
+bash scripts/check-ai-stance.sh | tail -n 1'
+```
+
+**Expected output**: `AI stance audit PASSED — AI_STANCE.md is complete and current.`
+
 Now make the first commit, from inside the sandbox:
 
 ```bash
@@ -123,7 +139,7 @@ devcontainer exec --workspace-folder . git log --oneline
 
 ## Step 3 — Find the six harness components (8 minutes)
 
-The [AI-Native SDLC Playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) names six parts of an agent harness. The template provides one file for each. Check that each exists, from inside the sandbox:
+This course splits an agent harness (everything around the model that guides and checks it) into six parts. The template provides one file or folder for each. Check that each exists, from inside the sandbox:
 
 ```bash
 devcontainer exec --workspace-folder . bash -lc '

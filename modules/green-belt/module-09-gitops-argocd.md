@@ -976,40 +976,93 @@ sum(rate(argocd_app_sync_failed_total[7d])) / sum(rate(argocd_app_sync_total[7d]
 
 ### Quiz Questions
 
-1. **What are the four GitOps principles?**
+#### Question 1
 
-   - [ ] Push-based, Manual, Versioned, Automated
-   - [x] Declarative, Versioned, Pulled, Reconciled
-   - [ ] Scripted, Immutable, Pushed, Monitored
+**What are the four GitOps principles?**
 
-2. **Which sync policy enforces Git as the single source of truth?**
+- A) Push-based, manual, versioned, automated
+- B) Declarative, encrypted, pushed, approved
+- C) Declarative, versioned, pulled, reconciled
+- D) Scripted, immutable, pushed, monitored
 
-   - [ ] Automated
-   - [ ] Automated with Prune
-   - [x] Automated with Self-Heal
-   - [ ] Manual
+<details>
+<summary>Show answer</summary>
 
-3. **What happens when you enable `prune: true`?**
+**Answer: C**
 
-   - [ ] ArgoCD removes old versions from Git
-   - [x] ArgoCD deletes resources removed from Git
-   - [ ] ArgoCD archives deleted resources
-   - [ ] Nothing, it's a deprecated option
+</details>
 
-4. **How does GitOps improve Lead Time for Changes?**
+---
 
-   - [ ] By requiring manual approval
-   - [x] By automating deployment from Git commits
-   - [ ] By adding more testing
-   - [ ] By using faster servers
+#### Question 2
 
-5. **What is the purpose of ArgoCD Projects?**
-   - [ ] Organize Git repositories
-   - [x] Implement multi-tenancy and access control
-   - [ ] Store application secrets
-   - [ ] Generate Kubernetes manifests
+**Which sync policy enforces Git as the single source of truth?**
 
-**Answers**: 1-B, 2-C, 3-B, 4-B, 5-B
+- A) Automated with prune
+- B) Automated with self-heal
+- C) Automated, without options
+- D) Manual, by a person
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 3
+
+**What happens when you enable `prune: true`?**
+
+- A) Argo CD deletes resources that you removed from Git
+- B) Nothing happens, because the option is deprecated
+- C) Argo CD keeps a copy of each resource that it deletes
+- D) Argo CD deletes old versions of your files from Git
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+</details>
+
+---
+
+#### Question 4
+
+**How does GitOps improve Lead Time for Changes?**
+
+- A) By running the pipeline on faster servers
+- B) By having a person approve each deployment
+- C) By adding more tests before each deployment
+- D) By automating deployment from Git commits
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+</details>
+
+---
+
+#### Question 5
+
+**What is the purpose of ArgoCD Projects?**
+
+- A) To sort the Git repositories that you deploy from
+- B) To store the passwords and keys that apps need
+- C) To separate teams and control what each may do
+- D) To generate the Kubernetes manifests for an app
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
 
 ---
 

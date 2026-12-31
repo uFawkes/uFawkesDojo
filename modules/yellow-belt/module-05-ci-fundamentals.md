@@ -28,12 +28,7 @@ Continuous Integration is the foundation of modern software delivery:
 - **Integration Hell Prevention**: Integrate early, integrate often
 - **Fast Feedback**: Know within minutes if your change breaks something
 - **Quality Gates**: Automated checks before code reaches production
-- **DORA Impact**: Teams with CI are 2x more likely to be high performers
-
-According to DORA research, elite performers compared to low performers:
-- Deploy **973 times more frequently**
-- Have **6,570 times faster** lead time for changes
-- Have **3 times lower** change failure rate
+- **DORA Impact**: DORA's research links CI with better delivery performance (see [How CI Improves DORA Metrics](#how-ci-improves-dora-metrics))
 
 ### Success Criteria
 
@@ -100,14 +95,21 @@ Developer B: commits 5x/day → automated build+test → immediate feedback
 
 ### How CI Improves DORA Metrics
 
-| DORA Metric | CI Impact | Elite Performance |
-|-------------|-----------|-------------------|
-| **Deployment Frequency** | Enables multiple deploys/day with confidence | Multiple per day |
-| **Lead Time for Changes** | Reduces commit-to-deploy from hours to minutes | <1 hour |
-| **Change Failure Rate** | Catches bugs before production | 0-15% |
-| **Mean Time to Restore** | Small changes = easier rollback | <1 hour |
+| DORA Metric | How CI can help | Elite group in DORA's 2023 report |
+|-------------|-----------------|-----------------------------------|
+| **Deployment Frequency** | Keeps the mainline ready to deploy | On demand |
+| **Lead Time for Changes** | Shortens the wait for build and test results | Less than one day |
+| **Change Failure Rate** | Catches some bugs before production | 5% |
+| **Failed Deployment Recovery Time** | Small changes are easier to roll back | Less than one hour |
 
-**Research shows**: Teams with CI are 2x more likely to be high performers on DORA metrics.
+**What the research shows**:
+
+- **2015**: teams performed better when developers merged their work into trunk at least daily ([DORA on continuous integration](https://dora.dev/capabilities/continuous-integration/)).
+- **2021**: elite performers who met their reliability targets were 5.8 times more likely to use CI ([2021 report, page 26](https://dora.dev/research/2021/dora-report/2021-dora-accelerate-state-of-devops-report.pdf)).
+- **2022**: high performers who met their reliability targets were 1.4 times more likely to use CI than others ([2022 report, page 30](https://dora.dev/research/2022/dora-report/2022-dora-accelerate-state-of-devops-report.pdf)).
+- **2023**: CI on its own had a minor positive effect, and all of it came through continuous delivery ([2023 report, pages 21 and 24](https://dora.dev/research/2023/dora-report/2023-dora-accelerate-state-of-devops-report.pdf)).
+
+The size of the link changes from year to year, and it comes from survey answers. CI helps most as one part of continuous delivery.
 
 ---
 
@@ -316,7 +318,7 @@ cd uFawkesPipe && make up
 - ✅ SonarQube at http://localhost:9001 (the compose file maps it there, not 9000; 9000 is Woodpecker's agent port)
 - ✅ Portainer CE at https://localhost:9443
 
-➡️ **[Lab 01: Your First Pipeline with uFawkesPipe](yellow-belt/module-05-ci-fundamentals/lab-01/instructions.md)**
+➡️ **[Lab 01: Your First Pipeline with uFawkesPipe](../../yellow-belt/module-05-ci-fundamentals/lab-01/instructions.md)**
 
 **Validation**: `bash yellow-belt/module-05-ci-fundamentals/lab-01/validate.sh`
 
@@ -332,12 +334,19 @@ cd uFawkesPipe && make up
 
 **What is the primary goal of Continuous Integration?**
 
-- [ ] A) Deploy to production automatically
-- [x] B) Integrate code changes frequently and catch issues early
-- [ ] C) Write better documentation
-- [ ] D) Reduce server costs
+- A) Spend less on the servers that run the tests
+- B) Write the documentation together with the code
+- C) Deploy each change to production without a person
+- D) Integrate changes often, and catch problems early
 
-**Explanation**: CI is about **integrating code changes frequently** and catching issues early through automated builds and tests.
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+CI is about **integrating code changes frequently** and catching issues early through automated builds and tests.
+
+</details>
 
 ---
 
@@ -345,12 +354,19 @@ cd uFawkesPipe && make up
 
 **In uFawkesPipe, which component orchestrates pipelines?**
 
-- [ ] A) SonarQube
-- [ ] B) Portainer
-- [x] C) Woodpecker Server
-- [ ] D) Trivy
+- A) Trivy, in server mode
+- B) Woodpecker Server
+- C) Portainer Server
+- D) SonarQube Server
 
-**Explanation**: **Woodpecker Server** orchestrates pipelines, serves the UI, manages GitHub OAuth, and schedules builds.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+**Woodpecker Server** orchestrates pipelines, serves the UI, manages GitHub OAuth, and schedules builds.
+
+</details>
 
 ---
 
@@ -358,12 +374,19 @@ cd uFawkesPipe && make up
 
 **What file defines the pipeline contract in uFawkesPipe?**
 
-- [ ] A) Makefile
-- [ ] B) .woodpecker.yml
-- [x] C) .fawkespipe.yml
-- [ ] D) pipeline.yaml
+- A) `.fawkespipe.yml`
+- B) `Makefile`
+- C) `.woodpecker.yml`
+- D) `fawkes-pipeline.yaml`
 
-**Explanation**: The **`.fawkespipe.yml`** is the standard pipeline contract. It's translated to `.woodpecker.yml` by `scripts/generate_woodpecker_yml.py`.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+The **`.fawkespipe.yml`** is the standard pipeline contract. It's translated to `.woodpecker.yml` by `scripts/generate_woodpecker_yml.py`.
+
+</details>
 
 ---
 
@@ -371,12 +394,19 @@ cd uFawkesPipe && make up
 
 **Which stage runs first in the uFawkesPipe pipeline?**
 
-- [ ] A) test
-- [ ] B) security
-- [x] C) validate (lint-yaml, lint-shell)
-- [ ] D) build
+- A) `security`
+- B) `validate`
+- C) `build`
+- D) `test`
 
-**Explanation**: The **validate** stage runs first, executing `init`, `lint-yaml`, and `lint-shell` in parallel.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+The **validate** stage runs first, executing `init`, `lint-yaml`, and `lint-shell` in parallel.
+
+</details>
 
 ---
 
@@ -384,12 +414,19 @@ cd uFawkesPipe && make up
 
 **What security tool acts as a hard gate in the pipeline?**
 
-- [ ] A) SonarQube
-- [ ] B) Trivy
-- [x] C) Gitleaks
-- [ ] D) Bandit
+- A) Gitleaks
+- B) Grafana
+- C) Portainer
+- D) DefectDojo
 
-**Explanation**: **Gitleaks** is the single secret-scanning tool that acts as a hard gate — if secrets are detected, the pipeline fails immediately.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+**Gitleaks** is the single secret-scanning tool that acts as a hard gate — if secrets are detected, the pipeline fails immediately.
+
+</details>
 
 ---
 
@@ -397,12 +434,19 @@ cd uFawkesPipe && make up
 
 **How does uFawkesPipe build container images by default?**
 
-- [ ] A) Dockerfile with `docker build`
-- [x] B) Cloud Native Buildpacks (CNB)
-- [ ] C) Kaniko
-- [ ] D) BuildKit
+- A) Kaniko, inside the cluster
+- B) A Dockerfile with `docker build`
+- C) Cloud Native Buildpacks (CNB)
+- D) BuildKit, with a remote cache
 
-**Explanation**: uFawkesPipe uses **Cloud Native Buildpacks (CNB)** to build OCI-compliant container images without Dockerfiles, reducing attack surface.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+uFawkesPipe uses **Cloud Native Buildpacks (CNB)** to build OCI-compliant container images without Dockerfiles, reducing attack surface.
+
+</details>
 
 ---
 
@@ -410,12 +454,19 @@ cd uFawkesPipe && make up
 
 **What does the `dependency_scan` stage do in uFawkesPipe?**
 
-- [ ] A) Scans container images for vulnerabilities
-- [x] B) Scans application dependencies for known vulnerabilities
-- [ ] C) Checks for hardcoded secrets
-- [ ] D) Runs SonarQube analysis
+- A) Looks for passwords and keys that someone left in the code
+- B) Looks for duplicated and complex code, with SonarQube
+- C) Looks for known vulnerabilities in the finished container image
+- D) Looks for known vulnerabilities in the app's dependencies
 
-**Explanation**: The **dependency_scan** stage scans application dependencies for known vulnerabilities using Trivy (default) or OSV-Scanner.
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+The **dependency_scan** stage scans application dependencies for known vulnerabilities using Trivy (default) or OSV-Scanner.
+
+</details>
 
 ---
 
@@ -423,12 +474,19 @@ cd uFawkesPipe && make up
 
 **What happens when Gitleaks detects a secret in the pipeline?**
 
-- [ ] A) Logs a warning and continues
-- [ ] B) Uploads to DefectDojo
-- [x] C) Fails the pipeline immediately
-- [ ] D) Marks build as unstable
+- A) It uploads the finding to DefectDojo, and goes on
+- B) The pipeline fails immediately
+- C) The build is marked as unstable, but still released
+- D) It logs a warning, and the pipeline goes on
 
-**Explanation**: Gitleaks acts as a **hard gate** — any detected secret fails the pipeline immediately. This prevents secrets from ever reaching the registry or production.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Gitleaks acts as a **hard gate** — any detected secret fails the pipeline immediately. This prevents secrets from ever reaching the registry or production.
+
+</details>
 
 ---
 
@@ -436,12 +494,19 @@ cd uFawkesPipe && make up
 
 **Which tool provides code quality gates in uFawkesPipe?**
 
-- [ ] A) Trivy
-- [ ] B) Gitleaks
-- [x] C) SonarQube
-- [ ] D) Portainer
+- A) Portainer
+- B) Gitleaks
+- C) SonarQube
+- D) Woodpecker
 
-**Explanation**: **SonarQube** provides code quality analysis and quality gates. The pipeline waits for the quality gate result before proceeding.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+**SonarQube** provides code quality analysis and quality gates. The pipeline waits for the quality gate result before proceeding.
+
+</details>
 
 ---
 
@@ -449,12 +514,19 @@ cd uFawkesPipe && make up
 
 **How does CI improve Lead Time for Changes?**
 
-- [ ] A) By slowing down the build process
-- [x] B) By eliminating manual steps between commit and deploy-ready artifact
-- [ ] C) By requiring more approvals
-- [ ] D) By running tests only on main branch
+- A) By asking more people to approve a change before it can be merged
+- B) By running the tests only on main, so that branches don't have to wait
+- C) By removing manual steps between a commit and an artifact you can deploy
+- D) By running each build more slowly, so that it finds more problems
 
-**Explanation**: CI reduces lead time by **eliminating manual steps** — commit → auto build → auto test → auto package → deploy-ready in minutes instead of hours.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+CI reduces lead time by **eliminating manual steps** — commit → auto build → auto test → auto package → deploy-ready in minutes instead of hours.
+
+</details>
 
 ---
 

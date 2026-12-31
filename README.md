@@ -28,15 +28,15 @@ Each module's hands-on lab is a per-lab `instructions.md`:
 
 - **White Belt Module 0 — Start here**: uFawkesAI template + devcontainer (`v2.0.0`) — one intent → spec → plan cycle
   [`white-belt/module-00-vibe-coding-to-agentic/lab-01/instructions.md`](white-belt/module-00-vibe-coding-to-agentic/lab-01/instructions.md)
-- **White Belt Module 1**: uFawkesDevX `v1.2.0` (Docker Compose) — scaffold a service via golden path Cookiecutter template
+- **White Belt Module 1**: uFawkesDevX `v1.6.0` (Docker Compose) — scaffold a service via golden path Cookiecutter template
   [`white-belt/module-01-what-is-idp/lab-01/instructions.md`](white-belt/module-01-what-is-idp/lab-01/instructions.md)
 - **White Belt Module 2**: uFawkesObs (Docker Compose) — send events to live DORA dashboard
   [`white-belt/module-02-dora-metrics/lab-01/instructions.md`](white-belt/module-02-dora-metrics/lab-01/instructions.md)
-- **White Belt Module 3**: uFawkesDevX (Docker Compose) — GitOps workflow with the Score service
+- **White Belt Module 3**: Docker and Git only — push to Git, and a small agent runs your app
   [`white-belt/module-03-gitops-principles/lab-01/instructions.md`](white-belt/module-03-gitops-principles/lab-01/instructions.md)
-- **White Belt Module 4**: uFawkesDevX (Docker Compose) — your first deployment
+- **White Belt Module 4**: uFawkesDevX and uFawkesObs (Docker Compose) — release, break and recover your own app
   [`white-belt/module-04-first-deployment/lab-01/instructions.md`](white-belt/module-04-first-deployment/lab-01/instructions.md)
-- **Yellow Belt Modules 5-8**: uFawkesPipe (Docker Compose) — pipelines, golden paths, security scanning, artifacts
+- **Yellow Belt Modules 5-7**: uFawkesPipe — pipelines, golden paths, security scanning. **Module 8**: Docker and a local registry — one image from build to clean-up
   [`yellow-belt/`](yellow-belt/)
 - **Brown Belt Modules 13-16**: uFawkesObs (Docker Compose) — observability, DORA, SLOs, incidents
   [`brown-belt/`](brown-belt/)
@@ -45,7 +45,12 @@ There is no wrapping CLI — a prior `labs/fawkes-cli.py` prototype was removed 
 
 ## Assessments
 
-Belt certification exams live in [`assessments/`](assessments/).
+- **[White Belt](assessments/white-belt/README.md)**: 20 questions, and a practical on the same stacks
+  as the labs. You mark it yourself, and a script checks the practical.
+- **[Green, Brown and Black Belt](assessments/green%20brown%20black%20exams.md)**: written before the
+  labs changed, and not run for real. There is no Yellow Belt assessment yet.
+
+None of them gives a certificate or a badge.
 
 ## Related repos
 

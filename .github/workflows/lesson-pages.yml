@@ -1,0 +1,33 @@
+name: Lesson Pages
+
+# Opens every lesson of the site in Chrome: links lead somewhere, quizzes hide their answers.
+on:
+  push:
+    branches: [main]
+    paths: ['**.md', '*.html', 'scripts/check-lesson-pages.py', '.github/workflows/lesson-pages.yml']
+  pull_request:
+    paths: ['**.md', '*.html', 'scripts/check-lesson-pages.py', '.github/workflows/lesson-pages.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lesson-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lesson-pages:
+    name: Every lesson opens, links work, answers are hidden
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: job-start
+        run: echo "job-start workflow=lesson-pages job=lesson-pages sha=${{ github.sha }} time=$(date -u +%FT%TZ)"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - run: scripts/check-lesson-pages.py
+
+      - name: job-finish
+        if: always()
+        run: echo "job-finish workflow=lesson-pages job=lesson-pages sha=${{ github.sha }} time=$(date -u +%FT%TZ)"

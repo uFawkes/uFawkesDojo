@@ -120,7 +120,7 @@ Complexity & Cost ────────────────────�
 - Abstraction layers introduce bugs and performance overhead
 - Testing must cover all cloud environments
 
-**Rule of thumb**: Multi-cloud adds 30-50% operational overhead compared to single cloud.
+**How much more?** That depends on what you run. We found no study with a figure that holds in general, so estimate your own from the lists above.
 
 ---
 
@@ -952,15 +952,15 @@ fawkes lab stop --module 20
 
 Which is a VALID reason to adopt multi-cloud architecture?
 
-A) To learn new technologies
-B) Regulatory requirement for data residency in specific regions
-C) To have leverage in vendor negotiations
-D) To avoid making architectural decisions
+- A) Your engineers want to learn more technologies
+- B) A law says in which region some data has to stay
+- C) You don't want to decide on one architecture yet
+- D) You want to negotiate a better price with a vendor
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: B**
 
 Data residency requirements (e.g., GDPR mandating EU data stay in EU) are legitimate drivers for multi-cloud. Learning, negotiation leverage, and avoiding decisions are poor reasons that don't justify the added complexity.
 
@@ -970,19 +970,19 @@ Data residency requirements (e.g., GDPR mandating EU data stay in EU) are legiti
 
 ### Question 2: Multi-Cloud Cost
 
-What is the typical operational overhead increase when moving from single-cloud to multi-cloud?
+Why does running in two clouds usually cost more than running in one?
 
-A) 5-10%
-B) 15-20%
-C) 30-50%
-D) 100%+
+- A) Providers raise their prices once you use a second cloud
+- B) Kubernetes needs a paid license for each cloud it runs in
+- C) Your team needs the skills and tools for both of them
+- D) Each app has to be written again in another language
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** C
+**Answer: C**
 
-Industry studies show multi-cloud typically adds 30-50% operational overhead due to: multiple IAM systems, divergent tooling, team training, lost volume discounts, and increased complexity.
+[AWS's guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-education-hybrid-multicloud/multicloud.html) names people, skills, training and tools for each provider, and volume discounts that are harder to get. AWS has an interest in this, because it sells one of the clouds. We give no percentage, because we found no study that supports one.
 
 </details>
 
@@ -992,15 +992,15 @@ Industry studies show multi-cloud typically adds 30-50% operational overhead due
 
 For a system requiring RTO (Recovery Time Objective) of 30 minutes, which DR strategy is most appropriate?
 
-A) Cold standby (infrastructure provisioned on-demand)
-B) Warm standby (infrastructure pre-provisioned, app in standby)
-C) Hot standby (active-active across clouds)
-D) No DR needed
+- A) Warm standby: the infrastructure is there, and the app waits
+- B) Cold standby: you create the infrastructure when you need it
+- C) Hot standby: the app runs in both clouds, and both get traffic
+- D) No standby: you wait until the cloud provider is back again
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: A**
 
 Warm standby balances cost and recovery time. Cold standby takes too long (>30 min to provision infrastructure). Hot standby (active-active) is overkill for 30-minute RTO and significantly more expensive.
 
@@ -1012,15 +1012,15 @@ Warm standby balances cost and recovery time. Cold standby takes too long (>30 m
 
 Which component is NOT helpful for multi-cloud Kubernetes portability?
 
-A) CSI (Container Storage Interface) drivers
-B) Crossplane for cloud resource provisioning
-C) AWS Lambda functions
-D) External Secrets Operator
+- A) External Secrets Operator
+- B) AWS Lambda functions
+- C) Crossplane, to create cloud resources
+- D) CSI (Container Storage Interface) drivers
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** C
+**Answer: B**
 
 AWS Lambda is cloud-specific and tightly coupled to AWS. CSI drivers, Crossplane, and External Secrets Operator all provide abstraction layers that work across clouds.
 
@@ -1032,15 +1032,15 @@ AWS Lambda is cloud-specific and tightly coupled to AWS. CSI drivers, Crossplane
 
 Why is data transfer between clouds expensive?
 
-A) Bandwidth limitations
-B) Cloud providers charge high egress fees
-C) Encryption overhead
-D) Latency penalties
+- A) You pay a penalty when the data arrives too late
+- B) There is too little bandwidth between two clouds
+- C) Providers charge high fees for data that leaves
+- D) Encrypting the data takes a lot of computing time
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: C**
 
 Cloud providers charge significant egress fees (often $0.08-0.12/GB) when data leaves their network. This makes active-active multi-cloud with frequent data sync very expensive.
 
@@ -1052,15 +1052,15 @@ Cloud providers charge significant egress fees (often $0.08-0.12/GB) when data l
 
 What does an Istio multi-cluster east-west gateway provide?
 
-A) Load balancing within a single cluster
-B) Secure connectivity between clusters in different clouds
-C) DNS resolution for external services
-D) Container image registry
+- A) A secure connection between clusters in different clouds
+- B) A place to store container images that all clusters can use
+- C) A way to look up the names of services outside the mesh
+- D) A way to spread requests over the pods in one cluster
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: A**
 
 East-west gateways enable secure, mTLS-encrypted communication between services in different Kubernetes clusters, even across cloud providers.
 
@@ -1072,15 +1072,15 @@ East-west gateways enable secure, mTLS-encrypted communication between services 
 
 What is the key difference between Terraform and Crossplane for multi-cloud?
 
-A) Terraform is faster
-B) Crossplane uses Kubernetes APIs, Terraform uses CLI
-C) Terraform only supports AWS
-D) Crossplane is cheaper
+- A) Crossplane works with every cloud, Terraform works only with AWS
+- B) Crossplane needs no credentials, Terraform needs a key for each cloud
+- C) Crossplane creates resources in seconds, Terraform takes minutes
+- D) Crossplane works through Kubernetes APIs, Terraform through a CLI
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: D**
 
 Crossplane provisions cloud resources using Kubernetes Custom Resources (declarative, reconciliation loops). Terraform uses its own CLI and state files (imperative with state management).
 
@@ -1092,15 +1092,15 @@ Crossplane provisions cloud resources using Kubernetes Custom Resources (declara
 
 When should you prefer cloud-native services over cloud-agnostic tools?
 
-A) Never, always use cloud-agnostic
-B) When speed-to-market and features outweigh portability concerns
-C) Only for non-production environments
-D) When you have unlimited budget
+- A) For a test environment, but not for production
+- B) Never, because every app may have to move one day
+- C) When there's no limit on what you may spend
+- D) When speed and features matter more than portability
 
 <details>
-<summary>Show Answer</summary>
+<summary>Show answer</summary>
 
-**Answer:** B
+**Answer: D**
 
 Cloud-native services (Lambda, DynamoDB, BigQuery) offer better performance, features, and developer experience. Use them when portability is not a primary concern (which is most startups and many enterprises).
 
@@ -1381,7 +1381,7 @@ By completing this module, you've learned:
 1. ✅ **When multi-cloud makes sense** - DR, compliance, best-of-breed; not "just in case"
 2. ✅ **The multi-cloud spectrum** - From single-cloud to active-active, understand tradeoffs
 3. ✅ **Abstraction strategies** - Kubernetes, Crossplane, Terraform for portability
-4. ✅ **Cost implications** - 30-50% overhead, lost volume discounts, egress fees
+4. ✅ **Cost implications** - skills and tools for each cloud, lost volume discounts, egress fees
 5. ✅ **Implementation patterns** - Multi-cloud by app, DR, data residency
 6. ✅ **Practical tools** - Terraform, Crossplane, Istio, unified observability
 

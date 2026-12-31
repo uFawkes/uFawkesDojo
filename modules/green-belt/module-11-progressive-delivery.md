@@ -939,62 +939,147 @@ spec:
 
 ### Quiz Questions
 
-1. **What's the main difference between CD and Progressive Delivery?**
+#### Question 1
 
-   - [ ] Speed of deployment
-   - [x] Automated analysis and gradual rollout
-   - [ ] Number of environments
-   - [ ] Cost
+**What's the main difference between CD and Progressive Delivery?**
 
-2. **What does Argo Rollouts use to make promotion decisions?**
+- A) A gradual rollout that metrics decide on
+- B) A lower bill for the servers that run the app
+- C) A faster build, with the tests run in parallel
+- D) A larger number of environments before production
 
-   - [ ] Random selection
-   - [ ] Time-based only
-   - [x] Metrics analysis and success conditions
-   - [ ] Manual approval only
+<details>
+<summary>Show answer</summary>
 
-3. **In an AnalysisTemplate, what is failureLimit?**
+**Answer: A**
 
-   - [ ] Maximum deployment failures allowed
-   - [x] Number of times metric can fail before rollback
-   - [ ] Timeout duration
-   - [ ] Percentage threshold
+</details>
 
-4. **What happens if analysis fails during a canary rollout?**
+---
 
-   - [ ] Deployment pauses indefinitely
-   - [ ] Continues to next step anyway
-   - [x] Automatic rollback to stable version
-   - [ ] Manual intervention required
+#### Question 2
 
-5. **Which traffic management option provides most precise control?**
+**What does Argo Rollouts use to make promotion decisions?**
 
-   - [ ] Kubernetes Service
-   - [x] Istio VirtualService
-   - [ ] NodePort
-   - [ ] LoadBalancer
+- A) Metrics, and the conditions for success that you set
+- B) A random choice between the old and the new version
+- C) A person, who approves each step of the rollout
+- D) The time since the rollout started, and nothing else
 
-6. **What is the purpose of baseline vs canary comparison?**
+<details>
+<summary>Show answer</summary>
 
-   - [ ] Save costs
-   - [x] Detect regressions by comparing versions
-   - [ ] Speed up deployment
-   - [ ] Reduce complexity
+**Answer: A**
 
-7. **When should you use manual approval gates?**
+</details>
 
-   - [ ] Every deployment
-   - [ ] Never, always automate
-   - [x] Before high-risk steps like 100% rollout
-   - [ ] Only in development
+---
 
-8. **What metric provider can Argo Rollouts integrate with?**
-   - [ ] Only Prometheus
-   - [ ] Only Datadog
-   - [ ] Only custom webhooks
-   - [x] Multiple providers (Prometheus, Datadog, New Relic, etc.)
+#### Question 3
 
-**Answers**: 1-B, 2-C, 3-B, 4-C, 5-B, 6-B, 7-C, 8-D
+**In an AnalysisTemplate, what is failureLimit?**
+
+- A) What percentage of the users may see the new version
+- B) How many deployments may fail before the pipeline stops
+- C) How many times a metric may fail before a rollback
+- D) How many seconds the analysis may run before it ends
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
+
+---
+
+#### Question 4
+
+**What happens if analysis fails during a canary rollout?**
+
+- A) It pauses until someone looks at it
+- B) It sends both versions half the traffic
+- C) It goes on to the next step anyway
+- D) It rolls back to the stable version
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+</details>
+
+---
+
+#### Question 5
+
+**Which traffic management option provides most precise control?**
+
+- A) Kubernetes Service
+- B) Istio VirtualService
+- C) NodePort Service
+- D) LoadBalancer Service
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 6
+
+**What is the purpose of baseline vs canary comparison?**
+
+- A) To finish the deployment in less time
+- B) To see whether the new version does worse
+- C) To have fewer settings to look after
+- D) To use fewer servers during the deployment
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+</details>
+
+---
+
+#### Question 7
+
+**When should you use manual approval gates?**
+
+- A) Never, since a person is slower than a metric
+- B) Before every step of each deployment you make
+- C) Only in development, where there's time to look
+- D) Before high-risk steps, such as a 100% rollout
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+</details>
+
+---
+
+#### Question 8
+
+**What metric provider can Argo Rollouts integrate with?**
+
+- A) Webhooks that you write yourself, for each metric
+- B) Datadog, and nothing else unless you pay for it
+- C) Several, such as Prometheus, Datadog and New Relic
+- D) Prometheus, and nothing else until you write a plugin
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+</details>
 
 ---
 

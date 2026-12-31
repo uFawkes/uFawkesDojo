@@ -22,16 +22,15 @@ By the end of this module, you will be able to:
 
 ### Why It Matters
 
-**The Research**: The DORA (DevOps Research and Assessment) team spent 9 years studying 32,000+ organizations to answer one question:
+**The Research**: The DORA (DevOps Research and Assessment) program surveys people who build and run software. By its [2023 report](https://dora.dev/research/2023/dora-report/2023-dora-accelerate-state-of-devops-report.pdf) it had heard from more than 36,000 professionals. It asks one question:
 
 > _"What separates high-performing software teams from everyone else?"_
 
-**The Discovery**: A small set of delivery metrics predicts organizational performance better than activity measures. Organizations that excel at these metrics are:
+**The Discovery**: Delivery performance goes with organizational performance. In [DORA's 2019 report](https://dora.dev/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf), elite performers were **twice as likely to meet or exceed their organizational performance goals**. That measure covers profitability, productivity, market share and customer satisfaction, among others.
 
-- **2x more likely** to exceed profitability goals
-- **2x more likely** to exceed productivity goals
-- **2x more likely** to exceed customer satisfaction goals
-- **50% more likely** to have higher market share
+> **How strong is this evidence?** It comes from surveys: people rate their own teams and
+> organizations. It shows what goes together across many teams. It doesn't prove that
+> raising one metric will raise your profit.
 
 > **Current model**: DORA uses five software delivery performance metrics.
 > **Deployment Rework Rate** joined the model to measure unplanned deployments
@@ -41,7 +40,7 @@ By the end of this module, you will be able to:
 > See [DORA's metrics guide](https://dora.dev/guides/dora-metrics/) for the
 > current definitions.
 
-**Your Opportunity**: These aren't vanity metrics—they're **predictive indicators** of success. Understanding and improving them is literally your competitive advantage.
+**Your Opportunity**: Use these metrics to see whether your own changes help, by comparing the same application with itself over time.
 
 ### Success Criteria
 
@@ -76,19 +75,19 @@ DORA identifies five metrics that matter most for software delivery performance:
 - Faster time to market (features reach customers quickly)
 - Better team morale (see your work in production)
 
-**Performance Levels**:
+**Performance Levels** (2023 report):
 
 - **Elite**: Multiple deployments per day (on-demand)
 - **High**: Between once per day and once per week
 - **Medium**: Between once per week and once per month
-- **Low**: Between once per month and once every six months
+- **Low**: Between once per week and once per month (the same band as Medium that year)
 
 **Example**:
 
 - **Low Performer**: "We deploy every 2 months during maintenance windows"
 - **Elite Performer**: "We deploy 50+ times per day automatically"
 
-**How Fawkes Tracks It**: Every ArgoCD sync to production is recorded as a deployment event.
+**How It Is Tracked**: In this module's lab, uFawkesObs counts the deployment events you send it. On the Fawkes platform, the dashboard counts every successful Argo CD sync, in every environment, so it reads higher than production deployments alone.
 
 ---
 
@@ -103,48 +102,50 @@ DORA identifies five metrics that matter most for software delivery performance:
 - Reduced work-in-progress inventory
 - Higher developer satisfaction
 
-**Performance Levels**:
+**Performance Levels** (2023 report):
 
-- **Elite**: Less than one hour
+- **Elite**: Less than one day
 - **High**: Between one day and one week
-- **Medium**: Between one month and six months
-- **Low**: More than six months
+- **Medium**: Between one week and one month
+- **Low**: Between one week and one month (the same band as Medium that year)
 
 **Example**:
 
 - **Low Performer**: "I wrote this code 3 months ago. Still waiting for QA approval."
 - **Elite Performer**: "I committed code 20 minutes ago. It's already in production."
 
-**How Fawkes Tracks It**: Measures time from Git commit to successful ArgoCD sync in production.
+**How It Is Tracked**: uFawkesObs uses the first commit time and the deploy time in each event; if the commit time is missing it falls back to the merge time and reports that separately. The Fawkes platform does not measure this yet: its panel shows how long the Tekton pipeline ran, which leaves out review and waiting.
 
 **Important**: This is NOT "time to write code." It's "time code sits waiting" in your process.
 
 ---
 
-#### 3. 🔧 Time to Restore Service (MTTR)
+#### 3. 🔧 Failed Deployment Recovery Time (FDRT)
 
-**Definition**: How long does it take to restore service when an incident occurs?
+**Definition**: How long does it take to recover when a deployment fails and needs immediate attention?
 
-**Why It Matters**: MTTR measures **resilience**. Fast recovery means:
+**Older name**: You will still see "time to restore service" or MTTR. DORA replaced it in 2023, because MTTR also counted outages that no change had caused.
+
+**Why It Matters**: FDRT measures **resilience**. Fast recovery means:
 
 - Less customer impact from incidents
 - Lower stress for on-call engineers
 - Better SLAs and reliability
 - Confidence to move fast (you can recover quickly)
 
-**Performance Levels**:
+**Performance Levels** (2023 report):
 
 - **Elite**: Less than one hour
 - **High**: Less than one day
 - **Medium**: Between one day and one week
-- **Low**: More than one week
+- **Low**: Between one month and six months
 
 **Example**:
 
 - **Low Performer**: "Production is down. We need a 5-hour emergency change board meeting."
 - **Elite Performer**: "Production issue detected. Automatic rollback completed in 4 minutes."
 
-**How Fawkes Tracks It**: Measures time from incident creation (Alertmanager) to resolution (successful deployment or rollback).
+**How It Is Tracked**: uFawkesObs measures the gap from a failed deployment to the next successful one of the same service. The Fawkes platform does not measure recovery time yet: its panel shows how long outages open right now have lasted.
 
 ---
 
@@ -159,23 +160,23 @@ DORA identifies five metrics that matter most for software delivery performance:
 - Better customer experience
 - More time for feature development (less firefighting)
 
-**Performance Levels**:
+**Performance Levels** (2023 report):
 
-- **Elite**: 0-15%
-- **High**: 16-30%
-- **Medium**: 16-30%
-- **Low**: 16-30%
+- **Elite**: 5%
+- **High**: 10%
+- **Medium**: 15%
+- **Low**: 64%
 
-**Note**: 2023 research collapsed High/Medium/Low into same range. Elite performers stand out with <15%.
+**Note**: You will still see "elite: 0-15%, everyone else: 16-30%". Those bands are from DORA's 2021 report.
 
 **Example**:
 
 - **Low Performer**: "Every Friday deployment requires weekend hotfixes."
 - **Elite Performer**: "We deploy 100 times per week with 5% failure rate."
 
-**How Fawkes Tracks It**: Compares successful deployments to failed deployments (rollbacks, incidents within 24 hours of deploy).
+**How It Is Tracked**: uFawkesObs counts the changes whose deployment failed or was rolled back, over all changes deployed. The Fawkes platform does the same with Argo CD syncs, and shows a second rate from incidents that began soon after a sync.
 
-**Important**: Some failure is expected and healthy! 0% might mean you're too risk-averse.
+**Important**: Even the elite group in 2023 had failures. If your rate reads 0% for months, check that failures are being reported.
 
 ---
 
@@ -194,24 +195,29 @@ problems. A lower rate means:
 **Example**: A team makes 50 deployments in a month. Five are unplanned fixes
 for production incidents, so its Deployment Rework Rate is 10%.
 
-**How Fawkes Tracks It**: Marks incident-driven deployments and divides them by
-all deployments in the same period.
+**How It Is Tracked**: uFawkesObs matches the rework events it receives to
+deployments, over all deployments. The Fawkes platform shows a stand-in, extra syncs per app, which is not the same thing.
 
 ---
 
 ### The Performance Spectrum
 
-The legacy performance bands below cover the established benchmarked measures.
+The bands below are from [DORA's 2023 report](https://dora.dev/research/2023/dora-report/2023-dora-accelerate-state-of-devops-report.pdf)
+(page 12), which grouped teams as elite, high, medium and low. They are here so you
+recognize them, not as targets. The bands are recalculated from each year's answers, so
+they move. [DORA's 2025 report](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)
+replaced them with seven team archetypes and says the goal is continuous learning and
+improvement. The lab's dashboard has its own cut-offs, so its tier labels can differ.
 Track Deployment Rework Rate alongside them and aim for a downward trend.
 
-| Performance | Deployment Freq          | Lead Time          | MTTR           | Change Fail Rate |
-| ----------- | ------------------------ | ------------------ | -------------- | ---------------- |
-| **Elite**   | On-demand (multiple/day) | < 1 hour           | < 1 hour       | 0-15%            |
-| **High**    | 1/day - 1/week           | 1 day - 1 week     | < 1 day        | 16-30%           |
-| **Medium**  | 1/week - 1/month         | 1 week - 1 month   | 1 day - 1 week | 16-30%           |
-| **Low**     | 1/month - 6/months       | 1 month - 6 months | > 1 week       | 16-30%           |
+| Performance (2023) | Deployment frequency | Lead time | Recovery time | Change failure rate | Share of respondents |
+| ------------------ | -------------------- | --------- | ------------- | ------------------- | -------------------- |
+| **Elite** | On demand | < 1 day | < 1 hour | 5% | 18% |
+| **High** | 1/day - 1/week | 1 day - 1 week | < 1 day | 10% | 31% |
+| **Medium** | 1/week - 1/month | 1 week - 1 month | 1 day - 1 week | 15% | 33% |
+| **Low** | 1/week - 1/month | 1 week - 1 month | 1 month - 6 months | 64% | 17% |
 
-**Key Insight**: Elite performers are **417x faster** at deploying and **6,570x faster** at going from commit to production than low performers!
+**Key Insight**: The gap between the groups is large, and its size depends on the year. In [DORA's 2021 report](https://dora.dev/research/2021/dora-report/2021-dora-accelerate-state-of-devops-report.pdf) (page 12), elite teams deployed 973 times more often than low performers, with a 6,570 times faster lead time and a change failure rate three times better. When you quote a figure like these, name the report year.
 
 ---
 
@@ -232,14 +238,12 @@ Track Deployment Rework Rate alongside them and aim for a downward trend.
 
 You can't optimize for speed alone (you'll break everything) or stability alone (you'll move too slowly). High-performing teams improve throughput and stability together.
 
-#### They're Predictive, Not Descriptive
+#### They Go With Business Results
 
-These metrics don't just describe performance—they **predict business outcomes**:
+DORA finds that delivery performance goes with organizational results:
 
-- **Profitability**: Teams with high DORA metrics are 2x more likely to exceed profitability targets
-- **Market Share**: 50% more likely to have higher market share
-- **Productivity**: 2x more likely to exceed productivity goals
-- **Customer Satisfaction**: 2x more likely to have happy customers
+- **2014**: high performers were twice as likely to exceed their profitability, market share and productivity goals ([2014 report](https://dora.dev/research/2014/))
+- **2019**: elite performers were twice as likely to meet or exceed their organizational performance goals ([2019 report, page 54](https://dora.dev/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf))
 
 #### They Focus on Outcomes, Not Activities
 
@@ -252,11 +256,13 @@ Good metrics (DORA): How fast you deliver value and how reliably
 
 #### Scenario: Legacy Bank vs. Digital Startup
 
+This is an invented example. The companies and every number in it are made up, to show how the metrics read side by side.
+
 **Legacy Bank** (Low Performer):
 
 - Deploys every 3 months
 - Lead time: 4 months from idea to production
-- MTTR: 3 days (requires emergency change approval)
+- Recovery time: 3 days (requires emergency change approval)
 - CFR: 25% (1 in 4 releases has issues)
 
 **Impact**:
@@ -269,7 +275,7 @@ Good metrics (DORA): How fast you deliver value and how reliably
 
 - Deploys 20x per day
 - Lead time: 2 hours from commit to production
-- MTTR: 15 minutes (automated rollback)
+- Recovery time: 15 minutes (automated rollback)
 - CFR: 8% (rigorous testing catches issues)
 
 **Impact**:
@@ -278,7 +284,7 @@ Good metrics (DORA): How fast you deliver value and how reliably
 - Production incidents resolved in minutes, not days
 - Developer retention: 95% (engineers love working there)
 
-**Result**: Startup captures 30% market share in 2 years despite having 1/100th the resources.
+**Question to ask**: Which of these differences could you check with your own delivery data, and which would need other evidence?
 
 ---
 
@@ -298,7 +304,7 @@ A well-designed platform (like Fawkes) directly improves all five metrics:
 - **Fast Pipelines**: Optimized builds complete in minutes
 - **Simplified Process**: Golden paths remove decision paralysis
 
-#### MTTR ↓
+#### Failed Deployment Recovery Time ↓
 
 - **Observability**: Know immediately when things break
 - **Quick Rollback**: Automated rollback via GitOps
@@ -328,35 +334,36 @@ A well-designed platform (like Fawkes) directly improves all five metrics:
 
 #### ❌ "Our industry is different; this doesn't apply"
 
-**Reality**: DORA research spans every industry from finance to gaming to healthcare. The metrics apply universally.
+**Reality**: DORA's respondents come from organizations of every size and many different industries. Your context still matters, so compare an application with its own past, not with a different kind of application.
 
 #### ❌ "We need to slow down to improve quality"
 
-**Reality**: Elite performers deploy MORE frequently AND have LOWER change failure rates. Speed and stability go together.
+**Reality**: In the 2023 table above, the teams that deployed most often also had the lowest change failure rate. Speed and stability can improve together.
 
 #### ❌ "Our legacy systems prevent us from improving"
 
-**Reality**: Legacy systems are a constraint, not an excuse. Many elite performers maintain legacy systems.
+**Reality**: Legacy systems are a constraint, but you can still measure them and improve on last quarter.
 
 #### ❌ "Leadership only cares about features, not metrics"
 
-**Reality**: These metrics predict revenue, market share, and profitability. Leadership should care.
+**Reality**: DORA links delivery performance with goals leaders do care about, like profitability, market share and customer satisfaction.
 
 #### ❌ "100% success rate is the goal"
 
-**Reality**: Some failure is healthy. Elite performers have 8-15% CFR because they're taking appropriate risks.
+**Reality**: The elite group in DORA's 2023 report still had a 5% change failure rate. Aim to catch failures early and recover fast.
 
 ---
 
-### How Fawkes Automates DORA Metrics
+### How Fawkes Is Meant to Automate DORA Metrics
 
-Fawkes collects DORA metrics automatically from your CI/CD pipeline:
+This is the design. Today the Fawkes platform measures parts of it and shows stand-ins for the rest, as each metric's "How It Is Tracked" says:
 
 ```
 Developer commits code
     ↓
+    (Lead Time measurement starts at the commit)
 Git webhook triggers CI pipeline
-    ↓ (Lead Time measurement starts)
+    ↓
 CI builds, tests, packages
     ↓
 Artifact pushed to Harbor registry
@@ -370,7 +377,7 @@ Prometheus records metrics
 Grafana dashboard updates in real-time
     ↓
 Alertmanager detects any incidents
-    ↓ (MTTR measurement if incident occurs)
+    ↓ (Recovery time measurement if incident occurs)
 ```
 
 **Data Sources**:
@@ -378,9 +385,9 @@ Alertmanager detects any incidents
 - **Git**: Commit timestamps (lead time start)
 - **CI** (Tekton on Fawkes, Woodpecker on uFawkesPipe): Build results (quality signals)
 - **ArgoCD**: Deployment events (DF, lead time end, CFR)
-- **Prometheus/Alertmanager**: Incident detection and resolution (MTTR)
+- **Prometheus/Alertmanager**: Incident detection and resolution (recovery time)
 
-**No Manual Work Required**: Metrics update automatically with every deployment.
+**Check before you trust a number**: ask what event starts the clock, what stops it, and which environments count.
 
 ---
 
@@ -423,9 +430,14 @@ In this lab you will:
 - Send a failed deployment and watch Change Failure Rate respond
 - Answer retrieval-practice questions to check your own understanding
 
-**Time Estimate**: 20 minutes
+**Time Estimate**: 25 minutes
 **Difficulty**: Beginner
 **Validation**: `bash lab-01/validate.sh` (script-checked, not manually graded)
+
+➡️ **[Lab 02: Emit a Delivery Event and See It in Grafana](../../white-belt/module-02-dora-metrics/lab-02/instructions.md)**
+
+Do this one next, on the same stack: send an event with the script a pipeline
+uses, then find it in the DORA metrics and in the logs (20 minutes).
 
 ---
 
@@ -439,51 +451,79 @@ In this lab you will:
 
 **Which metric measures "how often" you deploy to production?**
 
-- [x] A) Deployment Frequency
-- [ ] B) Lead Time for Changes
-- [ ] C) Mean Time to Restore
-- [ ] D) Change Failure Rate
+- A) Change Failure Rate
+- B) Lead Time for Changes
+- C) Failed Deployment Recovery Time
+- D) Deployment Frequency
 
-**Explanation**: **Deployment Frequency** measures how often deployments occur.
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+**Deployment Frequency** measures how often deployments occur.
+
+</details>
 
 ---
 
 #### Question 2
 
-**An elite performer's Lead Time for Changes is:**
+**In DORA's 2023 report, an elite performer's Lead Time for Changes was:**
 
-- [x] A) Less than one hour
-- [ ] B) Between one day and one week
-- [ ] C) Less than one day
-- [ ] D) Between one hour and one day
+- A) Between one week and one month
+- B) Between one day and one week
+- C) Less than one day
+- D) More than one month
 
-**Explanation**: Elite performers have lead times **less than one hour** from commit to production.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+The 2023 elite group took **less than one day** from commit to production. The 2021 report put it at less than one hour, which is why the year matters.
+
+</details>
 
 ---
 
 #### Question 3
 
-**What does MTTR stand for?**
+**What does Failed Deployment Recovery Time measure?**
 
-- [ ] A) Mean Time To Release
-- [ ] B) Mean Time To Recover
-- [x] C) Mean Time To Restore (Service)
-- [ ] D) Mean Time To Rollback
+- A) How long a deployment runs before it reports that it failed
+- B) How long the script runs that puts the older version back
+- C) How long an outage lasts, whatever the cause of it was
+- D) How long it takes to recover from a deployment that failed
 
-**Explanation**: MTTR is **Mean Time To Restore Service**—how long it takes to recover from incidents.
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+It counts failures caused by a deployment. DORA used it to replace time to restore (MTTR), which mixed in other outages.
+
+</details>
 
 ---
 
 #### Question 4
 
-**Elite performers have a Change Failure Rate of:**
+**In DORA's 2023 report, the elite group's Change Failure Rate was:**
 
-- [x] A) 0-15%
-- [ ] B) 16-30%
-- [ ] C) Less than 5%
-- [ ] D) 31-45%
+- A) 5%
+- B) 10%
+- C) 15%
+- D) 64%
 
-**Explanation**: Elite performers maintain a CFR of **0-15%**, significantly better than other performers.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+The groups were at **5%** (elite), 10% (high), 15% (medium) and 64% (low).
+
+</details>
 
 ---
 
@@ -491,26 +531,40 @@ In this lab you will:
 
 **What does Deployment Rework Rate measure?**
 
-- [ ] A) Deployments that fail before reaching production
-- [x] B) Unplanned deployments made in response to production incidents
-- [ ] C) Code changes requested during review
-- [ ] D) Time spent refactoring planned features
+- A) Deployments that fail in a test before they reach production
+- B) Changes to the code that a reviewer asks for before the merge
+- C) Planned time that a team spends on cleaning up older features
+- D) Unplanned deployments made in response to production incidents
 
-**Explanation**: Deployment Rework Rate is the percentage of deployments that
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+Deployment Rework Rate is the percentage of deployments that
 are unplanned responses to production incidents.
+
+</details>
 
 ---
 
 #### Question 6
 
-**Your team deploys once per month. What performance level is this?**
+**Your team deploys twice a week. Which group in DORA's 2023 report deployed that often?**
 
-- [ ] A) Elite
-- [ ] B) High
-- [x] C) Medium
-- [ ] D) Low
+- A) Elite
+- B) High
+- C) Medium
+- D) Low
 
-**Explanation**: Once per month is **Medium** performance (between once per week and once per month).
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Twice a week is in the **High** band (between once per day and once per week). It says how often you deploy, not how well: compare all five metrics, over time.
+
+</details>
 
 ---
 
@@ -518,12 +572,19 @@ are unplanned responses to production incidents.
 
 **Lead Time for Changes measures:**
 
-- [ ] A) Time spent writing code
-- [x] B) Time from commit to production
-- [ ] C) Time in code review
-- [ ] D) Time spent in planning
+- A) Time that a change waits for review
+- B) Time from commit to production
+- C) Time from a ticket to its first release plan
+- D) Time from idea to first commit
 
-**Explanation**: Lead time is **commit to production**—how long code waits in your process.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Lead time is **commit to production**—how long code waits in your process.
+
+</details>
 
 ---
 
@@ -531,12 +592,19 @@ are unplanned responses to production incidents.
 
 **Why do DORA metrics matter to business leaders?**
 
-- [ ] A) They're required for compliance
-- [x] B) They predict profitability, market share, and customer satisfaction
-- [ ] C) They make engineers look good
-- [ ] D) They're easy to game
+- A) Good delivery goes with reaching goals such as profit and customer satisfaction
+- B) They guarantee that a company grows, once every team reaches the elite group
+- C) They show which engineers do the most work, so that leaders can reward them
+- D) Regulators in most industries require companies to report them every year
 
-**Explanation**: DORA metrics are **predictive of business outcomes**—2x more likely to exceed profitability goals, etc.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+In DORA's 2019 report, elite performers were **twice as likely to meet or exceed their organizational performance goals**. It is a link found in survey answers, not a guarantee.
+
+</details>
 
 ---
 
@@ -544,12 +612,19 @@ are unplanned responses to production incidents.
 
 **A team has 20 deployments and 5 failures in a month. What's their CFR?**
 
-- [ ] A) 5%
-- [ ] B) 15%
-- [x] C) 25%
-- [ ] D) 50%
+- A) 5%
+- B) 15%
+- C) 25%
+- D) 50%
 
-**Explanation**: CFR = (5 failures / 20 deploys) × 100 = **25%**
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+CFR = (5 failures / 20 deploys) × 100 = **25%**
+
+</details>
 
 ---
 
@@ -557,12 +632,19 @@ are unplanned responses to production incidents.
 
 **How does a platform like Fawkes improve DORA metrics?**
 
-- [ ] A) By forcing teams to deploy more frequently
-- [ ] B) By hiding failure metrics
-- [x] C) By automating pipelines, testing, and providing fast feedback
-- [ ] D) By reducing the number of engineers needed
+- A) By leaving failed deployments out of the numbers that it reports
+- B) By automating pipelines and tests, and giving fast feedback
+- C) By letting a company deliver with a smaller group of engineers
+- D) By making every team deploy a set number of times each week
 
-**Explanation**: Platforms improve metrics through **automation, quality gates, and fast feedback loops**—making the right things easy.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Platforms improve metrics through **automation, quality gates, and fast feedback loops**—making the right things easy.
+
+</details>
 
 ---
 
@@ -584,7 +666,7 @@ Congratulations! 🎉 You've completed Module 2. Let's recap:
 ✅ **You now understand**:
 
 - The five DORA metrics and what they measure
-- Why these metrics predict business success
+- What the research links these metrics to, and how strong that evidence is
 - How to calculate and interpret DORA metrics
 - The difference between Elite and Low performers
 - How Fawkes automates metrics collection
@@ -600,7 +682,7 @@ Congratulations! 🎉 You've completed Module 2. Let's recap:
 
 **For Developers**:
 
-- You understand what "good" looks like (Elite benchmarks)
+- You can read DORA's performance bands and know which year they come from
 - You can advocate for improvements using data
 - You know how to track your team's progress
 
@@ -665,12 +747,6 @@ Take 2 minutes to think about:
 - [DORA Quick Check](https://dora.dev/quickcheck/) - Assess your team in 5 minutes
 - [Google Cloud DORA Resources](https://cloud.google.com/blog/products/devops-sre/the-2023-accelerate-state-of-devops-report-is-here) - Implementation guides
 
-**🎥 Videos to Watch**:
-
-- "DORA Metrics Explained" by Dr. Nicole Forsgren (15 min)
-- "Why DORA Metrics Matter" by Gene Kim (20 min)
-- "Implementing DORA Metrics" by Charity Majors (30 min)
-
 **🛠️ Tools**:
 
 - [Four Keys Project](https://github.com/dora-team/fourkeys) - Open source DORA metrics tool (historical name: it predates the fifth metric)
@@ -689,14 +765,12 @@ Take 2 minutes to think about:
 
 In Module 3, you'll learn:
 
-- What GitOps is and why it's transforming deployments
-- Declarative infrastructure and desired state
-- How ArgoCD implements GitOps
-- Pull-based vs. push-based deployments
-- Making your first GitOps change
+- How an agent keeps what runs the same as what's in Git
+- What happens when someone changes a running system by hand
+- How to take a mistake back with `git revert`
 
-**Time**: 60 minutes
-**Hands-On**: Make a GitOps deployment using ArgoCD
+**Time**: about 50 minutes
+**Hands-On**: Push to Git, and watch a small agent run your app
 
 **Get Ready**: Think about how your team currently deploys applications. Who has access? How is it documented? What could go wrong?
 
@@ -734,8 +808,8 @@ In Module 3, you'll learn:
 ---
 
 **Module Author**: Fawkes Learning Team
-**Last Updated**: August 2026 — added the DORA five-metric update and
-replaced the simulated Hands-On Lab with a real lab against uFawkesObs
-**Version**: 1.1
+**Last Updated**: December 2026 — each research figure checked against the DORA
+report it comes from
+**Version**: 1.2
 **Based On**: DORA State of DevOps 2023 Report; five-metric update per
 [dora.dev](https://dora.dev/guides/dora-metrics-four-keys/) (2025)

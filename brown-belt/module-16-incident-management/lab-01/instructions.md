@@ -3,9 +3,9 @@
 **Module**: Brown Belt — Module 16: Advanced Incident Management
 **Estimated Time**: 45 minutes
 **Difficulty**: Advanced (Modules 13-15 complete required)
-**Runs against**: [uFawkesObs `v1.0.1`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) (Docker Compose)
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) (Docker Compose)
 
-> **Run for real on 2026-11-10 against `v1.0.1` (stable), from a fresh clone, through the stack's APIs.** The incident is real: you stop a container, the stack's own `ServiceDown` alert fires, and you investigate with the stack's own metrics and logs. The commands ran and the outputs are what they printed (your numbers and times will differ). `validate.sh` passed 8/8. Grafana's browser-only clicks (Explore) were not exercised: the same queries run through the Prometheus, Loki and Alertmanager APIs. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
+> **Run for real on 2026-12-28 against `v1.2.0` (stable), after Module 15 on the same stack, through the stack's APIs.** The incident is real: you stop a container, the stack's own `ServiceDown` alert fires, and you investigate with the stack's own metrics and logs. The commands ran and the outputs are what they printed (your numbers and times will differ). `validate.sh` passed 8/8. Grafana's browser-only clicks (Explore) were not exercised: the same queries run through the Prometheus, Loki and Alertmanager APIs. See the [audit](../../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
 
 ---
 
@@ -29,14 +29,14 @@ uFawkesObs ships the whole detect → investigate → verify loop in Docker Comp
 
 ## Prerequisites
 
-**Required**: the uFawkesObs stack from Module 13, running at `v1.0.1`
+**Required**: the uFawkesObs stack from Module 13, running at `v1.2.0`
 
 ```bash
 cd ~/dojo-labs/uFawkesObs
 make status
 ```
 
-**Expected**: every container `Up`, and every health endpoint `✅`.
+**Expected**: every container `Up`, and every health endpoint `✅`. If nothing is running, start it with `make up-dora`, then run `./scripts/wait-healthy.sh`.
 
 **Required**: Modules 13, 14, 15 completed
 
@@ -46,7 +46,7 @@ make status
 
 ## Step 0 — Read the Theory First (if you haven't)
 
-This lab assumes you've read the [Module 16 theory](../README.md#theory--concepts-20-minutes) up through "Incident Command System (ICS)". You should be able to name the incident lifecycle phases, ICS roles, and RCA methods.
+This lab assumes you've read the [Module 16 theory](../README.md#theory-summary-20-minutes) up through "Incident Command System (ICS)". You should be able to name the incident lifecycle phases, ICS roles, and RCA methods.
 
 ---
 
@@ -325,7 +325,7 @@ docker compose start node-exporter    # in case it is still stopped
 rm -f ~/dojo-labs/incident-roles.md ~/dojo-labs/incident-timeline.txt ~/dojo-labs/postmortem-*.md
 ```
 
-`make down` does not stop this stack at this version: it runs `docker compose down` without the profiles the stack started with ([uFawkesObs#617](https://github.com/paruff/uFawkesObs/issues/617)). To stop it, use `docker compose --profile '*' down`.
+To stop the stack, run `make down`. Its data stays in `data/`.
 
 ---
 

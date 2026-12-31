@@ -23,13 +23,16 @@ By the end of this module, you will be able to:
 
 ### Why It Matters
 
-**The Problem**: Modern software delivery involves dozens of tools, complex configurations, and countless decisions that slow teams down. According to the 2023 State of DevOps Report:
+**The Problem**: Modern software delivery involves dozens of tools, complex configurations, and countless decisions that slow teams down.
 
-- Elite performers deploy **417 times more frequently** than low performers
-- They have a **5,788 times lower** change failure rate
-- Their lead time for changes is **6,570 times faster**
+**The Solution**: Internal Delivery Platforms abstract away complexity and provide "golden paths" that help teams move fast while maintaining quality and security.
 
-**The Solution**: Internal Delivery Platforms abstract away complexity and provide "golden paths" that enable teams to move fast while maintaining quality and security.
+**What the research shows**: DORA's survey data finds real gains from platforms, and a real cost:
+
+- **Gains**: teams in organizations with a dedicated platform team reported 6% higher team productivity, and productivity was 5% higher where people could finish their tasks on the platform without another team ([DORA 2024 summary](https://dora.dev/research/2024/2024-DORA-Report-Infographic.pdf)).
+- **Cost**: people using a platform reported 8% lower delivery throughput than those without one ([DORA 2024 summary](https://dora.dev/research/2024/2024-DORA-Report-Infographic.pdf)). DORA also warns that change stability can drop if a platform isn't carefully managed ([DORA on platform engineering](https://dora.dev/capabilities/platform-engineering/)).
+
+These are associations in survey answers, not guarantees. That's why this course has you measure delivery before and after a change.
 
 **Your Role**: Understanding IDPs is the foundation for everything else in this dojo. You can't improve what you don't understand.
 
@@ -41,7 +44,7 @@ You've mastered this module when you can:
 - Navigate the uFawkesDevX Backstage portal confidently
 - Identify which uFawkesDevX components serve which developer needs
 - Articulate the difference between "platform" and "just some scripts"
-- Scaffold a new service using a golden-path template and register it in Backstage
+- Scaffold a new service using a golden-path template and register it with the Score service
 
 ---
 
@@ -110,16 +113,16 @@ Platform Engineering: *"What do you need to be productive? Let me build that for
 - Version releases and communicate changes
 - Provide documentation and support
 
-### Team Topologies & Enabling Teams
+### Team Topologies & Platform Teams
 
-The book *Team Topologies* by Matthew Skelton and Manuel Pais introduces four fundamental team types. Platform teams are **Enabling Teams**.
+The book *Team Topologies* by Matthew Skelton and Manuel Pais introduces four fundamental team types. As a platform engineer, you are on a **platform team**. Definitions are summarized from [the authors' key concepts](https://teamtopologies.com/key-concepts).
 
 #### The Four Team Types
 
 1. **Stream-Aligned Teams**: Product/feature teams that deliver value to customers
-2. **Enabling Teams**: Help stream-aligned teams overcome obstacles (platform teams!)
+2. **Enabling Teams**: Help stream-aligned teams overcome obstacles and spot missing capabilities
 3. **Complicated Subsystem Teams**: Specialists for complex subsystems
-4. **Platform Teams**: Provide internal services to reduce cognitive load
+4. **Platform Teams**: Provide a compelling internal product that speeds up stream-aligned teams (this is you!)
 
 #### Platform Team Responsibilities
 
@@ -135,7 +138,7 @@ As a platform engineer, your job is to:
 
 #### The Developer Productivity Crisis
 
-Modern developers spend **70-80% of their time** on non-value-added activities:
+Without a platform, delivery work often includes:
 
 - Waiting for environments to be provisioned
 - Debugging CI/CD failures
@@ -145,27 +148,30 @@ Modern developers spend **70-80% of their time** on non-value-added activities:
 
 #### The Business Impact
 
+What organizations hope to change. Check each one with your own before-and-after numbers.
+
 Without a platform:
 
-- **Slower time to market**: Weeks or months to deploy new services
+- **Slower time to market**: New services wait on tickets and handoffs
 - **Higher operational costs**: Manual work doesn't scale
 - **Increased risk**: No standardization leads to security vulnerabilities
 - **Developer attrition**: Frustrated developers leave for better experiences
 
-With a platform:
+What a platform aims for:
 
-- **Faster deployments**: From weeks to minutes
-- **Lower costs**: Automation reduces manual work by 60-80%
+- **Faster starts**: Self-service in place of tickets
+- **Lower costs**: Less repeated manual work
 - **Better security**: Security built into golden paths
-- **Happier developers**: NPS increases by 30-50 points
+- **Happier developers**: Less friction, measured with regular surveys
 
 #### Real-World Example: Spotify
 
-Spotify's Backstage (which uFawkesDevX uses!) reduced their time to:
+Spotify built Backstage, which uFawkesDevX uses. Spotify's own engineering blog reports:
 
-- **Provision a new service**: From 4 weeks → 5 minutes
-- **Deploy to production**: From 2 hours → 10 minutes
-- **Onboard a new developer**: From 2 weeks → 1 day
+- **Start a new website**: from about 14 days to less than five minutes, using golden paths in Backstage ([Spotify Engineering, 2020](https://engineering.atspotify.com/2020/8/how-we-improved-developer-productivity-for-our-devops-teams))
+- **Time to a new engineer's tenth pull request**: from over 60 days to 20 after Backstage was introduced ([Spotify, 2021](https://backstage.spotify.com/blog/how-backstage-made-our-developers-more-effective))
+
+This is one company's account of its own tool, with no comparison group. Read it as an example, not as what you should expect.
 
 ### uFawkesDevX Platform Architecture
 
@@ -301,7 +307,7 @@ uFawkesDevX provides a complete IDP developer experience plane built on industry
 
 ### Lab Overview
 
-You'll start the uFawkesDevX platform, explore the Backstage catalog, scaffold a new service using a golden-path Cookiecutter template, and register it in Backstage.
+You'll start the uFawkesDevX platform, explore the Backstage catalog, scaffold a new service using a golden-path Cookiecutter template, and register it with the Score service.
 
 **Time Estimate**: 20 minutes
 **Difficulty**: Beginner (basic Docker knowledge required)
@@ -312,14 +318,13 @@ You'll start the uFawkesDevX platform, explore the Backstage catalog, scaffold a
 
 When you start this lab, you'll provision:
 
-- ✅ uFawkesDevX v1.0.1 stack running locally in Docker Compose
-- ✅ Local PostgreSQL with required databases (coder, backstage, score)
+- ✅ uFawkesDevX v1.6.0 stack running locally in Docker Compose
 - ✅ Backstage catalog pre-populated with uFawkes plane components
 - ✅ Golden-path Cookiecutter templates ready to use
 
 **Environment will be available as long as you keep the containers running.**
 
-➡️ **[Lab 01: Deploy a Service via Golden Path Template](white-belt/module-01-what-is-idp/lab-01/instructions.md)**
+➡️ **[Lab 01: Deploy a Service via Golden Path Template](../../white-belt/module-01-what-is-idp/lab-01/instructions.md)**
 
 This lab walks you through starting the uFawkesDevX platform, exploring the Backstage catalog, and scaffolding a new service (`hello-devx`) using the Fawkes golden path template.
 
@@ -337,12 +342,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **What is the primary purpose of an Internal Delivery Platform?**
 
-- [ ] A) Replace all existing tools with a single monolithic system
-- [x] B) Provide self-service golden paths that reduce cognitive load for developers
-- [ ] C) Control everything developers do to enforce policies
-- [ ] D) Eliminate the need for DevOps or platform engineers
+- A) Give developers self-service golden paths, so they have less to keep in mind
+- B) Replace all the tools a company has with one system that does everything
+- C) Control what developers do, so that every team follows the same policies
+- D) Make DevOps and platform engineers unnecessary, by automating their work
 
-**Explanation**: IDPs are about **enabling developers** through self-service and curated tools, not controlling or replacing everything.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+IDPs are about **enabling developers** through self-service and curated tools, not controlling or replacing everything.
+
+</details>
 
 ---
 
@@ -350,12 +362,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **According to Team Topologies, what type of team is a platform team?**
 
-- [ ] A) Stream-aligned team
-- [x] B) Enabling team
-- [ ] C) Complicated subsystem team
-- [ ] D) Infrastructure team
+- A) A stream-aligned team, like the teams that build products
+- B) An enabling team, which coaches other teams for a while
+- C) A complicated-subsystem team, for work that needs specialists
+- D) A platform team, which is a type of its own
 
-**Explanation**: Platform teams are **enabling teams** that help stream-aligned teams overcome obstacles and reduce cognitive load.
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+**Platform team** is one of the four types. It provides an internal product that speeds up stream-aligned teams. An enabling team is different: it helps a stream-aligned team overcome obstacles.
+
+</details>
 
 ---
 
@@ -363,12 +382,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **What does "Platform as a Product" mean?**
 
-- [ ] A) Selling your platform to external customers
-- [x] B) Treating internal developers as customers and measuring their satisfaction
-- [ ] C) Using product management tools to track platform development
-- [ ] D) Making the platform a commercial product
+- A) Selling the platform to customers outside the company, for a profit
+- B) Treating developers as customers, and measuring how satisfied they are
+- C) Tracking the platform's development in a product management tool
+- D) Buying a finished platform from a vendor instead of building your own
 
-**Explanation**: It means treating **developers as customers**, understanding their needs, and measuring satisfaction—just like a real product.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+It means treating **developers as customers**, understanding their needs, and measuring satisfaction—just like a real product.
+
+</details>
 
 ---
 
@@ -376,12 +402,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **Which of these is NOT a characteristic of a well-designed IDP?**
 
-- [ ] A) Self-service capabilities
-- [ ] B) Opinionated but flexible
-- [x] C) Forces all teams to use exactly the same tools with no exceptions
-- [ ] D) Built on industry standards
+- A) Developers can get what they need without opening a ticket
+- B) Every team must use the same tools, with no exceptions
+- C) It has opinions about tools, but leaves room to differ
+- D) It is built on open and widely used industry standards
 
-**Explanation**: Good platforms are **opinionated but provide escape hatches**. Forcing everyone into identical workflows leads to teams routing around the platform.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Good platforms are **opinionated but provide escape hatches**. Forcing everyone into identical workflows leads to teams routing around the platform.
+
+</details>
 
 ---
 
@@ -389,12 +422,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **What is Backstage in the uFawkesDevX platform?**
 
-- [ ] A) The CI/CD pipeline tool
-- [x] B) The developer portal that provides a single pane of glass
-- [ ] C) The Kubernetes orchestration system
-- [ ] D) The monitoring and observability tool
+- A) The developer portal: one place to find services and tools
+- B) The monitoring tool that collects metrics, logs and traces
+- C) The system that starts containers and keeps them running
+- D) The CI/CD tool that builds and tests each change that you push
 
-**Explanation**: **Backstage is the developer portal**—the single interface where developers access all platform services.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+**Backstage is the developer portal**—the single interface where developers access all platform services.
+
+</details>
 
 ---
 
@@ -402,12 +442,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **Why do organizations invest in Internal Delivery Platforms?**
 
-- [ ] A) Because it's a trendy thing to do
-- [ ] B) To give platform teams more control
-- [x] C) To accelerate delivery, reduce costs, and improve developer experience
-- [ ] D) To replace cloud providers
+- A) To give the platform team more control over what is released
+- B) To deliver faster, spend less and make developers' work easier
+- C) To run their own data center in place of a cloud provider
+- D) To follow the example of the large technology companies
 
-**Explanation**: IDPs deliver **business value** through faster delivery, lower costs, better security, and improved developer satisfaction.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+Those are the goals. Whether a platform reaches them has to be measured: DORA's 2024 data shows productivity gains alongside lower throughput.
+
+</details>
 
 ---
 
@@ -415,12 +462,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **What does "golden path" mean in platform engineering?**
 
-- [x] A) The recommended, easy-to-follow path for common use cases
-- [ ] B) The most expensive way to deploy applications
-- [ ] C) A strict requirement that all teams must follow
-- [ ] D) The path used only by senior engineers
+- A) The cheapest set of services that an app can run on
+- B) The way of working that is kept for senior engineers
+- C) The recommended, easy way to do a common task
+- D) The strict set of steps that every team has to follow
 
-**Explanation**: A **golden path** is the easy, paved road for the 80% use case—making the right thing the easy thing.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+A **golden path** is the easy, paved road for the 80% use case—making the right thing the easy thing.
+
+</details>
 
 ---
 
@@ -428,12 +482,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **Which metric is NOT typically used to measure platform success?**
 
-- [ ] A) Developer Net Promoter Score (NPS)
-- [ ] B) Platform adoption rate
-- [ ] C) Time saved per deployment
-- [x] D) Number of tickets closed by the platform team
+- A) Share of teams that use the platform
+- B) Developer Net Promoter Score (NPS)
+- C) Time saved on each deployment
+- D) Tickets closed by the platform team
 
-**Explanation**: Platform success is about **developer outcomes** (NPS, adoption, time saved), not just operational metrics like ticket volume.
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+Platform success is about **developer outcomes** (NPS, adoption, time saved), not just operational metrics like ticket volume.
+
+</details>
 
 ---
 
@@ -441,12 +502,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **In uFawkesDevX, which tool provisions cloud IDE workspaces?**
 
-- [ ] A) Backstage
-- [x] B) Coder
-- [ ] C) Score Service
-- [ ] D) Plugin Manager
+- A) Coder
+- B) Score Service
+- C) Plugin Manager
+- D) Backstage
 
-**Explanation**: **Coder** provisions ephemeral devcontainer workspaces on the host Docker daemon.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+**Coder** provisions ephemeral devcontainer workspaces on the host Docker daemon.
+
+</details>
 
 ---
 
@@ -454,12 +522,19 @@ This lab walks you through starting the uFawkesDevX platform, exploring the Back
 
 **What is a common pitfall when building an IDP?**
 
-- [x] A) Building in isolation without talking to developers
-- [ ] B) Using industry-standard open-source tools
-- [ ] C) Providing documentation and examples
-- [ ] D) Measuring platform adoption and satisfaction
+- A) Measuring how many teams use it, and how happily
+- B) Writing documentation and examples for it
+- C) Building it without talking to developers
+- D) Building it from standard open-source tools
 
-**Explanation**: Building **without developer input** is the #1 pitfall—you end up solving the wrong problems.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Building **without developer input** is the #1 pitfall—you end up solving the wrong problems.
+
+</details>
 
 ---
 
@@ -506,7 +581,7 @@ Congratulations! 🎉 You've completed Module 1. Let's recap:
 
 **For Platform Engineers**:
 
-- You understand your role as an "enabling team"
+- You understand your role as a platform team
 - You know how to treat developers as customers
 - You can articulate the value of the platform to stakeholders
 
@@ -544,12 +619,6 @@ Take 2 minutes to think about:
 - [Backstage Documentation](https://backstage.io/docs/overview/what-is-backstage) - Learn more about Backstage
 - [Platform Engineering Community](https://platformengineering.org) - Join the community
 - [DORA Research](https://dora.dev) - Dive into the research behind DORA metrics
-
-**🎥 Videos to Watch**:
-
-- "What is Platform Engineering?" by Luca Galante (10 min)
-- "Spotify's Backstage Journey" (15 min)
-- "Building a Platform as a Product" by Camille Fournier (30 min)
 
 **💬 Community**:
 

@@ -2,7 +2,7 @@
 
 **Belt Level**: 🟤 Brown Belt
 **Duration**: 3-4 hours
-**Prerequisites**: Module 13 (Observability with uFawkesObs) complete, uFawkesObs v1.0.1 running with DORA profile enabled
+**Prerequisites**: Module 13 (Observability with uFawkesObs) complete, uFawkesObs v1.2.0 running with DORA profile enabled
 **DORA Capabilities**: All five DORA metrics, Monitoring & Observability, Data-Driven Decision Making
 
 ---
@@ -57,13 +57,15 @@ You've mastered this module when you can:
 
 ### The Five DORA Metrics (Refresher)
 
-| Metric | What It Measures | Elite Performance |
+| Metric | What It Measures | Elite group, 2023 |
 |--------|-------------------|-------------------|
-| **Deployment Frequency** | How often you deploy | Multiple per day |
-| **Lead Time for Changes** | Commit → Production time | < 1 hour |
-| **Change Failure Rate** | % of deployments causing failures | 0-15% |
-| **Mean Time to Restore** | Time to recover from failure | < 1 hour |
-| **Deployment Rework Rate** | % of deployments caused by incidents | Lower is better |
+| **Deployment Frequency** | How often you deploy | On demand |
+| **Lead Time for Changes** | Commit → Production time | Less than one day |
+| **Change Failure Rate** | % of deployments causing failures | 5% |
+| **Failed Deployment Recovery Time** | Time to recover from a failed deployment | Less than one hour |
+| **Deployment Rework Rate** | % of deployments caused by incidents | Not measured until 2024 |
+
+The last column is from [DORA's 2023 report](https://dora.dev/research/2023/dora-report/2023-dora-accelerate-state-of-devops-report.pdf), page 12. Use it for scale, not as a target: compare an application with its own past.
 
 Deployment Rework Rate measures unplanned deployments made in response to a production incident. DORA groups Deployment Frequency, Change Lead Time, and Failed Deployment Recovery Time as throughput. Change Failure Rate and Deployment Rework Rate measure instability.
 
@@ -207,7 +209,8 @@ The dora-api accepts events at `POST /event`:
   "repo": "org/my-service",
   "service": "my-service",
   "environment": "production",
-  "commit_sha": "abc123def456",
+  "commit_sha": "3f2a9c41d07be85612fa0c9d7b4e6a1835cd20ef",
+  "first_commit_at": "2026-10-05T11:30:00Z",
   "deployed_at": "2026-10-05T14:30:00Z",
   "status": "success",
   "pipeline_url": "https://ci.example.org/runs/123"
@@ -219,7 +222,7 @@ The dora-api accepts events at `POST /event`:
 | Metric | Computation |
 |--------|-------------|
 | **Deployment Frequency** | `count(deployment_events) / time_window` |
-| **Lead Time for Changes** | `deployment_timestamp - commit_timestamp` (from commit SHA in event) |
+| **Lead Time for Changes** | `deployed_at - first_commit_at`, or `pr_merged_at` when that is all the event has |
 | **Change Failure Rate** | `failed_deployments / total_deployments` (windowed) |
 | **Failed Deployment Recovery Time (FDRT)** | Next successful deployment of the same service after a failed one |
 | **Deployment Rework Rate** | Rework events (hotfix/rollback/patch, matched to a deployment by commit SHA) ÷ total deployments |
@@ -251,7 +254,7 @@ You'll enable the uFawkesObs DORA profile, send test events, and build a complet
 
 **Prerequisites**:
 - ✅ Module 13 (Observability with uFawkesObs) complete
-- ✅ uFawkesObs v1.0.1 running locally with DORA profile enabled (`make up-dora`)
+- ✅ uFawkesObs v1.2.0 running locally with DORA profile enabled (`make up-dora`)
 
 **Tools required**: `curl`, `jq`, `git`, `make`
 
@@ -259,7 +262,7 @@ You'll enable the uFawkesObs DORA profile, send test events, and build a complet
 
 ### Lab Steps
 
-➡️ **[Lab 01: DORA Metrics with uFawkesObs](brown-belt/module-14-dora-deep-dive/lab-01/instructions.md)**
+➡️ **[Lab 01: DORA Metrics with uFawkesObs](../../brown-belt/module-14-dora-deep-dive/lab-01/instructions.md)**
 
 This lab walks you through:
 1. **Verifying DORA Profile** — Confirm dora-api is running (the only service the dora profile adds)
@@ -271,7 +274,7 @@ This lab walks you through:
 4. **Building Executive Dashboard** — Create executive summary dashboard
 4. **Validation** — Run validation script checking all metrics
 
-**Runs against**: [uFawkesObs `v1.0.1`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) with DORA profile
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) with DORA profile
 
 **Validation**: `bash brown-belt/module-14-dora-deep-dive/lab-01/validate.sh`
 
@@ -281,18 +284,25 @@ This lab walks you through:
 
 ### Quiz: DORA Metrics Deep Dive
 
-**Instructions**: Answer all 10 questions. You need 8/10 (80%) to pass. Unlimited attempts allowed.
+**Instructions**: Answer all 11 questions. You need 9 of 11 (at least 80%) to pass. Unlimited attempts allowed.
 
 #### Question 1
 
 **What does P95 lead time represent?**
 
-- [ ] A) Average lead time
-- [ ] B) Fastest lead time
-- [x] C) 95% of deployments complete within this time
-- [ ] D) Slowest lead time
+- A) The time that the slowest deployment took to complete
+- B) The average time that a deployment takes to complete
+- C) 95% of deployments complete within this time
+- D) The time of the fastest 5% of all deployments
 
-**Explanation**: P95 means 95% of deployments complete within this time — the remaining 5% took longer.
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+P95 means 95% of deployments complete within this time — the remaining 5% took longer.
+
+</details>
 
 ---
 
@@ -300,12 +310,19 @@ This lab walks you through:
 
 **How do you calculate Change Failure Rate?**
 
-- [ ] A) Failed deployments × 100
-- [x] B) (Failed deployments / Total deployments) × 100
-- [ ] C) Total deployments / Failed deployments
-- [ ] D) Failed deployments / Successful deployments
+- A) Failed deployments × 100
+- B) (Failed deployments / Successful deployments) × 100
+- C) (Total deployments / Failed deployments) × 100
+- D) (Failed deployments / Total deployments) × 100
 
-**Explanation**: CFR = (Failed deployments / Total deployments) × 100 — percentage of deployments that failed.
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+CFR = (Failed deployments / Total deployments) × 100 — percentage of deployments that failed.
+
+</details>
 
 ---
 
@@ -313,12 +330,19 @@ This lab walks you through:
 
 **What's the Elite benchmark for Deployment Frequency?**
 
-- [ ] A) Once per week
-- [ ] B) Once per day
-- [x] C) Multiple times per day
-- [ ] D) Continuous deployment
+- A) Once per sprint or release
+- B) Once per day, at most
+- C) Multiple times per day
+- D) About once per week
 
-**Explanation**: Elite performers deploy **multiple times per day** (DORA research).
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+Elite performers deploy **multiple times per day** (DORA research).
+
+</details>
 
 ---
 
@@ -326,12 +350,19 @@ This lab walks you through:
 
 **What does MTTR measure?**
 
-- [ ] A) Time to write code
-- [ ] B) Time to test
-- [x] C) Time to restore service after incident
-- [ ] D) Time to deploy
+- A) Time to run all the tests for a change
+- B) Time to restore service after an incident
+- C) Time to write the code for a new feature
+- D) Time to deploy a change to production
 
-**Explanation**: MTTR = Mean Time to Restore = time from incident detection to service restoration.
+<details>
+<summary>Show answer</summary>
+
+**Answer: B**
+
+MTTR = Mean Time to Restore = time from incident detection to service restoration.
+
+</details>
 
 ---
 
@@ -339,12 +370,19 @@ This lab walks you through:
 
 **Why track team-level DORA metrics separately?**
 
-- [ ] A) To rank teams
-- [x] B) To identify improvement opportunities specific to each team
-- [ ] C) To punish low performers
-- [ ] D) It's not necessary
+- A) To find what each team in particular could improve
+- B) To rank the teams, and to reward the best of them
+- C) To find the low performers, and to replace them
+- D) To avoid having to measure the whole organization
 
-**Explanation**: Team-level metrics reveal context (legacy vs greenfield, team size, domain) that organization-level metrics hide.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+Team-level metrics reveal context (legacy vs greenfield, team size, domain) that organization-level metrics hide.
+
+</details>
 
 ---
 
@@ -352,77 +390,119 @@ This lab walks you through:
 
 **What does high DF + low CFR indicate?**
 
-- [ ] A) Luck
-- [x] B) Mature CI/CD with good quality gates
-- [ ] C) Metrics are broken
-- [ ] D) Too much testing
+- A) Mature CI/CD with good quality gates
+- B) A lucky month, which won't come back
+- C) Too much time spent on testing
+- D) A mistake in how the metrics are computed
 
-**Explanation**: High deployment frequency with low change failure rate = mature CI/CD pipeline with effective quality gates.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+High deployment frequency with low change failure rate = mature CI/CD pipeline with effective quality gates.
+
+</details>
 
 ---
 
-#### Question 6
+#### Question 7
 
 **Where are the DORA metrics computed in uFawkesObs?**
 
-- [ ] A) In a standalone compute container
-- [ ] B) In Prometheus recording rules only
-- [x] C) In dora-api's in-process compute loop, exposed on `/metrics`
-- [ ] D) In Grafana
+- A) In Prometheus, with recording rules and nothing else
+- B) In dora-api itself, which shows them on `/metrics`
+- C) In a container of its own that does only the computing
+- D) In Grafana, each time that you open the dashboard
 
-**Explanation**: dora-api reads events from SQLite, computes the DORA metrics in-process on an interval, and exposes them on `/metrics` — Prometheus scrapes that endpoint (job `dora-api`).
+<details>
+<summary>Show answer</summary>
 
----
+**Answer: B**
 
-#### Question 7
+dora-api reads events from SQLite, computes the DORA metrics in-process on an interval, and exposes them on `/metrics` — Prometheus scrapes that endpoint (job `dora-api`).
 
-**How do you enable the DORA profile in uFawkesObs?**
-
-- [ ] A) Set `DORA_ENABLED=true` in .env
-- [x] B) Run `make up-dora`
-- [ ] C) Deploy separate DORA stack
-- [ ] D) Configure in Grafana UI
-
-**Explanation**: Run `make up-dora` to start the stack with the DORA profile — core observability plus **dora-api**, which computes the DORA metrics in-process (self-contained, SQLite).
-
----
-
-#### Question 7
-
-**What does `stages.image_scan.fail_on: CRITICAL` do?**
-
-- [ ] A) Scans only CRITICAL vulnerabilities
-- [ ] B) Ignores CRITICAL vulnerabilities
-- [x] C) Fails the build if CRITICAL vulnerabilities found
-- [ ] D) Reports only CRITICAL vulnerabilities
-
-**Explanation**: `fail_on: CRITICAL` sets the severity threshold — the build **fails** if any CRITICAL vulnerabilities are found.
+</details>
 
 ---
 
 #### Question 8
 
-**How does uFawkesObs handle artifact retention?**
+**How do you enable the DORA profile in uFawkesObs?**
 
-- [ ] A) Manual cleanup via Harbor UI
-- [x] B) `advanced.artifacts.retention` in `.fawkespipe.yml`
-- [ ] C) Manual Docker image pruning
-- [ ] D) Kubernetes TTL controller
+- A) Deploy a separate DORA stack
+- B) Switch it on in Grafana's settings
+- C) Set `DORA_ENABLED=true` in `.env`
+- D) Run `make up-dora`
 
-**Explanation**: uFawkesPipe uses `advanced.artifacts.retention` in `.fawkespipe.yml` to configure artifact retention period (in days).
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+Run `make up-dora` to start the stack with the DORA profile — core observability plus **dora-api**, which computes the DORA metrics in-process (self-contained, SQLite).
+
+</details>
+
+---
+
+#### Question 9
+
+**You send a successful deployment without `first_commit_at` or `pr_merged_at`. What does dora-api do?**
+
+- A) It refuses the event, because a field is missing
+- B) It takes the time of the last commit from Git
+- C) It counts the deployment, but has no lead time for it
+- D) It counts the deployment, with a lead time of zero
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: C**
+
+dora-api never looks in Git. It works out lead time from the times that you send, so an event without them counts for Deployment Frequency only.
+
+</details>
 
 ---
 
 #### Question 10
 
-**What happens when `stages.image_scan.fail_on: CRITICAL` is set and a CRITICAL vulnerability is found?**
+**Your pipeline sends a deployment event, gets no reply, and sends exactly the same event again. How often is it counted?**
 
-- [ ] A) Warning logged, pipeline continues
-- [x] B) Pipeline fails immediately
-- [ ] C) Only logs warning, continues
-- [ ] D) Marks image as quarantined
+- A) Once, because the two events are the same
+- B) Twice, because each event is stored
+- C) Not at all, because the two cancel each other
+- D) Once, but as a failed deployment
 
-**Explanation**: When `fail_on: CRITICAL` is set and a CRITICAL vulnerability is detected, the **pipeline fails immediately**, preventing the vulnerable image from being promoted.
+<details>
+<summary>Show answer</summary>
+
+**Answer: A**
+
+dora-api recognizes an identical event and keeps the first one. So a pipeline can safely try again.
+
+</details>
+
+---
+
+#### Question 11
+
+**A deployment fails at 10:00. At 10:20 you restart the old version by hand. The next deployment succeeds at 11:00. Which recovery time does dora-api report?**
+
+- A) None, because you fixed it by hand
+- B) 20 minutes
+- C) 40 minutes
+- D) 1 hour
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: D**
+
+It measures from the failed deployment to the next successful one, by the time each event arrives. It can't see the restart, so your users may have had the app back sooner than the metric says.
+
+</details>
 
 ---
 

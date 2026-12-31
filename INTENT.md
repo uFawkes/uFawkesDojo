@@ -11,7 +11,8 @@ It teaches platform engineering by having learners build and operate a
 real platform — not by reading about one.
 
 Learners progress through five belt levels (White → Yellow → Green → Brown →
-Black), each covering a slice of the 24 DORA capabilities, each with hands-on
+Black), each covering a slice of 24 DORA capabilities (DORA's earlier
+list; its catalog had 34 on 2026-12-24), each with hands-on
 labs and a certification assessment.
 
 ## Direction (as of 2026-10-06)
@@ -27,7 +28,10 @@ Labs follow the suite's release order and pin a released stack tag, never
 `main`: uFawkesAI (Dojo 0.2), then uFawkesObs, uFawkesPipe and uFawkesDevX.
 uFawkesAI tagged `v2.0.0` on 2026-10-07 (with `fawkes-space:2.0.0`).
 **As of 2026-11-21** the stable tags the labs pin are uFawkesObs `v1.0.1`,
-uFawkesPipe `v2.0.1` and uFawkesDevX `v1.2.0`. Labs written ahead of a release
+uFawkesPipe `v2.0.1` and uFawkesDevX `v1.2.0`. **As of 2026-12-26** White Belt 1 and 4
+and Yellow Belt 5 to 8 pin uFawkesDevX `v1.5.0`, and Yellow Belt 7 pins uFawkesPipe `v3.1.1`.
+**As of 2026-12-28** every lab that uses uFawkesObs pins `v1.2.0`. **As of 2026-12-30** every lab
+that uses uFawkesDevX pins `v1.6.0`. Labs written ahead of a release
 are marked "not yet run for real" until they are verified against a tag that
 exists (see the audit below).
 
@@ -51,21 +55,31 @@ been run, for real").
 - `white-belt/module-00-vibe-coding-to-agentic/lab-01/` ("Start here") — on
   uFawkesAI `v2.0.0`, 14/14, run verbatim end to end, devcontainer included,
   by `start-here-live.yml` on every change to the lab and nightly.
-- `white-belt/module-02-dora-metrics/lab-01/` — on uFawkesObs `v1.1.0-rc.1`
-  (pre-release pin), re-run in #79.
-- `brown-belt/module-13-observability/lab-01/` — on uFawkesObs
-  `v1.1.0-rc.1` (pre-release pin), run verbatim end to end in #86.
+- `white-belt/module-02-dora-metrics/lab-01/` and `lab-02/` — on uFawkesObs `v1.2.0`
+  (and uFawkesAI `v3.2.0` for lab-02). Every command was run from start to finish on
+  2026-12-28; lab-01 runs as written on GitHub's Linux machines nightly.
 - `brown-belt/module-13-observability/` to `module-16-incident-management/`
-  (`lab-01` each) — on uFawkesObs `v1.0.1` (stable), run on 2026-11-10 through
-  the stack's APIs; Grafana's browser-only clicks were not exercised.
-- `white-belt/module-01-what-is-idp/`, `module-03-gitops-principles/` and
-  `module-04-first-deployment/` (`lab-01` each) — on uFawkesDevX `v1.2.0`,
-  run on 2026-11-21 (no database to set up). Not run: Module 1 Step 6 (needs
-  the `coder` CLI). Module 3's Backstage Scaffolder template fails on `v1.2.0`
-  (no `http:post` action) and is documented as such; Module 4 uses Cookiecutter,
-  the Score API and a local container instead of the Scaffolder, Woodpecker and
-  Coder.
-- `yellow-belt/module-05-ci-fundamentals/` to `module-08-artifact-management/`
+  (`lab-01` each) — on uFawkesObs `v1.2.0`. Every command was run from start to finish,
+  one lab after the other on one stack, on 2026-12-28. Grafana's browser-only clicks were
+  not exercised.
+- `white-belt/module-03-gitops-principles/lab-01/` — on Docker and Git alone, with a small
+  agent the lab ships. Every command is run from start to finish on GitHub's Linux machines,
+  first on 2026-12-26, then nightly.
+- `white-belt/module-01-what-is-idp/lab-01/` — on uFawkesDevX `v1.6.0`, run on 2026-12-30 on
+  GitHub's Linux machines, with Step 3 in a real browser. Not run: Step 6 (needs the `coder`
+  CLI). Its commands run nightly, with Module 4's.
+- `white-belt/module-04-first-deployment/lab-01/` — on uFawkesDevX `v1.6.0` and uFawkesObs
+  `v1.2.0`. Every command is run from start to finish on GitHub's Linux machines, nightly.
+- `yellow-belt/module-07-security-scanning/lab-01/` — on uFawkesPipe `v3.1.1`, whose
+  `make ci-exec` runs a pipeline with no server. Every command is run from start to finish on
+  GitHub's Linux machines, first on 2026-12-26, then nightly.
+- `yellow-belt/module-08-artifact-management/lab-01/` — on Docker and a local registry, with
+  uFawkesDevX's app template. Every command is run from start to finish on GitHub's Linux
+  machines, first on 2026-12-26, then nightly.
+- `assessments/white-belt/` — a practical on uFawkesDevX `v1.6.0` and uFawkesObs `v1.2.0`, and two
+  sets of 20 questions. Every command of the practical is run from start to finish on GitHub's
+  Linux machines, first on 2026-12-26, then nightly. No learner has taken it yet.
+- `yellow-belt/module-05-ci-fundamentals/` and `module-06-golden-path/`
   (`lab-01` each) — on uFawkesPipe `v2.0.0`, run on 2026-11-20 and 2026-11-21.
   Several steps needed workarounds that the labs list; it is not a run of an
   unmodified release. They pin uFawkesDevX `v1.2.0` for the `python-flask-app` template: it
@@ -77,9 +91,9 @@ been run, for real").
   the stack, and for BB15 the metric its SLIs use, but not the rules, alerts,
   dashboard or postmortem a student creates. A stack-only pass is not a lab
   pass. It runs `validate.sh`, not the instructions' steps. A second job boots
-  uFawkesDevX at the tag Lab 1 pins, scripts the student half of White Belt 1, 3
+  uFawkesDevX at the tag Lab 1 pins, scripts the student half of White Belt 1
   and 4 (`scripts/run-devx-labs.sh`) and runs their `validate.sh`. Yellow Belt
-  5-8 are not covered: they target uFawkesPipe and verify student artifacts, so
+  5 and 6 are not covered: they target uFawkesPipe and verify student artifacts, so
   they cannot pass on a clean runner without scripting the whole lab (#73).
   A lab-commands check (`scripts/check-lab-commands.sh`, AC-008) also fails the
   nightly when a lab names a `make` target or `localhost` port its pinned tag
@@ -115,7 +129,7 @@ been run, for real").
 - This repo does not host any platform itself — that's `fawkes` and the
   uFawkes stacks. uFawkesDojo is the learning-plane layer on top of them.
 - Not a general DevOps course — scope is specifically the Fawkes/uFawkes IDP
-  family and its golden paths, tied to the 24 DORA capabilities.
+  family and its golden paths, tied to the DORA capabilities.
 - Not a wrapping CLI or automation layer — each stack's own `make`/Woodpecker
   interface is the interface; the Dojo teaches it, it doesn't re-abstract it.
 
@@ -145,7 +159,7 @@ been run, for real").
 
 **Open, needs your call (see spec for detail):**
 - Certification/badge mechanics: not implemented, and no longer claimed
-  on the site. Suggested direction —
+  on the site. The White Belt assessment (2026-12-26) follows the suggested direction:
   a lightweight, self-attested completion artifact tied to a real capstone
   (build/operate something end-to-end), not a verifiable-badge platform,
   per the module-authoring guide's own rule 7 ("badges support competence,

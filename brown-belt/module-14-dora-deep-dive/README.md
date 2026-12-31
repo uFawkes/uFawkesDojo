@@ -2,7 +2,7 @@
 
 **Belt Level**: 🟤 Brown Belt
 **Estimated Time**: 3-4 hours (25 min theory + 60 min lab + 10 min quiz)
-**Prerequisites**: Module 13 completed, uFawkesObs v1.0.1 running with DORA profile
+**Prerequisites**: Module 13 completed, uFawkesObs v1.2.0 running with DORA profile
 **DORA Capability**: All five DORA metrics, Monitoring & Observability, Data-Driven Decision Making
 
 ---
@@ -37,13 +37,15 @@ By the end of this module, you will be able to:
 
 ### The Five DORA Metrics (Refresher)
 
-| Metric | What It Measures | Elite Performance |
+| Metric | What It Measures | Elite group, 2023 |
 |--------|-------------------|-------------------|
-| **Deployment Frequency** | How often you deploy | Multiple per day |
-| **Lead Time for Changes** | Commit → Production time | < 1 hour |
-| **Change Failure Rate** | % of deployments causing failures | 0-15% |
-| **Mean Time to Restore** | Time to recover from failure | < 1 hour |
-| **Deployment Rework Rate** | % of deployments caused by incidents | Lower is better |
+| **Deployment Frequency** | How often you deploy | On demand |
+| **Lead Time for Changes** | Commit → Production time | Less than one day |
+| **Change Failure Rate** | % of deployments causing failures | 5% |
+| **Failed Deployment Recovery Time** | Time to recover from a failed deployment | Less than one hour |
+| **Deployment Rework Rate** | % of deployments caused by incidents | Not measured until 2024 |
+
+The last column is from [DORA's 2023 report](https://dora.dev/research/2023/dora-report/2023-dora-accelerate-state-of-devops-report.pdf), page 12. Use it for scale, not as a target: compare an application with its own past.
 
 ### uFawkesObs DORA Architecture
 
@@ -89,7 +91,7 @@ By the end of this module, you will be able to:
 
 ## Lab
 
-➡️ **[Lab 01: DORA Metrics with uFawkesObs](brown-belt/module-14-dora-deep-dive/lab-01/instructions.md)**
+➡️ **[Lab 01: DORA Metrics with uFawkesObs](lab-01/instructions.md)**
 
 This lab walks you through:
 1. Verifying DORA profile is running (`make up-dora`)
@@ -97,11 +99,11 @@ This lab walks you through:
 3. Querying DORA metrics via PromQL
 4. Building Grafana dashboard with all 5 DORA metrics
 5. Testing failure/recovery scenarios
-5. Configuring DORA-specific alerting
+6. Configuring DORA-specific alerting
 
-**Runs against**: [uFawkesObs `v1.0.1`](https://github.com/paruff/uFawkesObs/releases/tag/v1.0.1) with DORA profile
+**Runs against**: [uFawkesObs `v1.2.0`](https://github.com/uFawkes/uFawkesObs/releases/tag/v1.2.0) with DORA profile
 
-> **Run for real on 2026-11-10 against `v1.0.1` (stable), from a fresh clone, through the stack's APIs.** Grafana's browser-only clicks were not exercised in a browser. See the [audit](../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
+> **Run for real on 2026-12-28 against `v1.2.0` (stable), from a fresh clone, through the stack's APIs.** Grafana's browser-only clicks were not exercised in a browser. See the [audit](../../docs/ai-sdlc/compose-curriculum/audit-2026-10-06.md).
 
 **Prerequisites**: Module 13 completed, uFawkesObs running with `make up-dora`
 
@@ -124,6 +126,6 @@ You have mastered this module when you can:
 
 ## Next Steps
 
-After completing this module, you've completed all Brown Belt modules:
+After completing this module, proceed to:
 
-➡️ **Brown Belt Assessment** — Deploy 2 additional applications, written exam, troubleshooting scenario
+➡️ **[Module 15: SLIs, SLOs, and Error Budgets](../module-15-slis-slos/README.md)**

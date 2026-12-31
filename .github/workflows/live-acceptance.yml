@@ -14,10 +14,17 @@
 # catches stack rot in those labs; it is NOT a lab pass. Their table rows say
 # "stack-only".
 #
-# White Belt 01/03/04 run on uFawkesDevX: one job boots it at the pinned tag,
+# White Belt 03 needs no stack: one job runs every command in it
+# (scripts/run-gitops-lab.sh).
+#
+# White Belt 01/04 run on uFawkesDevX: one job boots it at the pinned tag,
 # scripts the student half (scripts/run-devx-labs.sh) and runs their validate.sh.
 #
-# Deliberately NOT wired here (not silently skipped): Yellow Belt 05-08, which
+# Yellow Belt 07 runs its pipelines with uFawkesPipe's `make ci-exec`, which needs no server:
+# one job runs every command in it (scripts/run-security-lab.sh). Yellow Belt 08 needs only a
+# registry, which it starts itself (scripts/run-artifact-lab.sh).
+#
+# Deliberately NOT wired here (not silently skipped): Yellow Belt 05 and 06, which
 # target uFawkesPipe and verify student artifacts (pipelines, repos). Their
 # checks cannot pass on a clean runner without scripting the whole lab flow —
 # see #73 and docs/live-checks.md.
@@ -28,6 +35,10 @@ on:
     # 02:00 UTC daily — catches stack-side changes overnight.
     - cron: '0 2 * * *'
   workflow_dispatch:
+    inputs:
+      devx_ref:
+        description: 'uFawkesDevX branch or tag to test the White Belt labs against, instead of the one they pin'
+        default: ''
   release:
     types: [published]
 
@@ -124,11 +135,104 @@ jobs:
       make_target: up-dora
       artifact_name: bb-m16-lab-01
 
-  # White Belt 1, 3 and 4 share one stack: uFawkesDevX at the tag Lab 1 pins.
+  white-belt-m03-lab-01:
+    name: White Belt M03 Lab 01 — Let Git Run Your App
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: job-start
+        run: |
+          echo "job-start:$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "sha:${{ github.sha }}"
+          echo "workflow:${{ github.workflow }}"
+          echo "job:${{ github.job }}"
+
+      - name: Check out uFawkesDojo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run the lab from start to finish
+        run: |
+          git config --global user.name "Dojo Nightly"
+          git config --global user.email "nightly@example.com"
+          scripts/run-gitops-lab.sh
+
+      - name: job-finish
+        if: always()
+        run: echo "job-finish:$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+  yellow-belt-m07-lab-01:
+    name: Yellow Belt M07 Lab 01 — Make Security Findings Stop the Pipeline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: job-start
+        run: |
+          echo "job-start:$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "sha:${{ github.sha }}"
+          echo "workflow:${{ github.workflow }}"
+          echo "job:${{ github.job }}"
+
+      - name: Check out uFawkesDojo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out uFawkesDevX at the tag the lab pins
+        env:
+          REF: ${{ inputs.devx_ref }}
+        run: |
+          tag=$(scripts/check-lab-pins.sh --print yellow-belt/module-07-security-scanning/lab-01/instructions.md uFawkesDevX)
+          mkdir -p ~/dojo-labs
+          git clone --depth 1 --branch "${REF:-$tag}" https://github.com/uFawkes/uFawkesDevX.git ~/dojo-labs/uFawkesDevX
+
+      - name: Run the lab from start to finish
+        run: |
+          pipx install cookiecutter
+          git config --global user.name "Dojo Nightly"
+          git config --global user.email "nightly@example.com"
+          scripts/run-security-lab.sh
+
+      - name: job-finish
+        if: always()
+        run: echo "job-finish:$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+  yellow-belt-m08-lab-01:
+    name: Yellow Belt M08 Lab 01 — One Image, From Build to Clean-up
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: job-start
+        run: |
+          echo "job-start:$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "sha:${{ github.sha }}"
+          echo "workflow:${{ github.workflow }}"
+          echo "job:${{ github.job }}"
+
+      - name: Check out uFawkesDojo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out uFawkesDevX at the tag the lab pins
+        env:
+          REF: ${{ inputs.devx_ref }}
+        run: |
+          tag=$(scripts/check-lab-pins.sh --print yellow-belt/module-08-artifact-management/lab-01/instructions.md uFawkesDevX)
+          mkdir -p ~/dojo-labs
+          git clone --depth 1 --branch "${REF:-$tag}" https://github.com/uFawkes/uFawkesDevX.git ~/dojo-labs/uFawkesDevX
+
+      - name: Run the lab from start to finish
+        run: |
+          pipx install cookiecutter
+          git config --global user.name "Dojo Nightly"
+          git config --global user.email "nightly@example.com"
+          scripts/run-artifact-lab.sh
+
+      - name: job-finish
+        if: always()
+        run: echo "job-finish:$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+  # White Belt 1 and 4 and the belt's practical share one stack: uFawkesDevX at the tag Lab 1 pins.
   # The job does the labs' setup half (clone, .env, build, up), scripts the
   # student half (scripts/run-devx-labs.sh) and runs each lab's validate.sh.
   white-belt-devx-labs:
-    name: White Belt M01, M03, M04 Labs — uFawkesDevX
+    name: White Belt M01, M04 Labs and Practical — uFawkesDevX
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -147,9 +251,24 @@ jobs:
         run: echo "tag=$(scripts/check-lab-pins.sh --print white-belt/module-01-what-is-idp/lab-01/instructions.md uFawkesDevX)" >> "$GITHUB_OUTPUT"
 
       - name: Check out uFawkesDevX at that tag, where the labs say
+        env:
+          REF: ${{ inputs.devx_ref || steps.pin.outputs.tag }}
         run: |
           mkdir -p ~/dojo-labs
-          git clone --depth 1 --branch "${{ steps.pin.outputs.tag }}" https://github.com/paruff/uFawkesDevX.git ~/dojo-labs/uFawkesDevX
+          git clone --depth 1 --branch "$REF" https://github.com/uFawkes/uFawkesDevX.git ~/dojo-labs/uFawkesDevX
+
+      # Module 4 reads the metrics of its own releases, so it needs Module 2's stack.
+      - name: Set up uFawkesObs, as Module 2 does
+        run: |
+          tag=$(scripts/check-lab-pins.sh --print white-belt/module-04-first-deployment/lab-01/instructions.md uFawkesObs)
+          git clone --depth 1 --branch "$tag" https://github.com/uFawkes/uFawkesObs.git ~/dojo-labs/uFawkesObs
+          cd ~/dojo-labs/uFawkesObs
+          cp .env.example .env
+          sed -i 's/^GRAFANA_ADMIN_PASSWORD=.*/GRAFANA_ADMIN_PASSWORD=ci-lab-not-a-real-secret/' .env  # pragma: allowlist secret
+          make init
+          sudo chown -R 472 data/grafana
+          sudo chown -R 65534 data/prometheus data/alertmanager
+          sudo chown -R 10001 data/loki data/tempo
 
       - name: Start the stack (Lab 1, Steps 1-2)
         run: |
@@ -159,16 +278,20 @@ jobs:
           gid=$(docker run --rm -v /var/run/docker.sock:/var/run/docker.sock alpine stat -c %g /var/run/docker.sock)
           sed -i "s/^DOCKER_GID=.*/DOCKER_GID=${gid}/" .env
           sed -i "s#^CODER_ACCESS_URL=.*#CODER_ACCESS_URL=http://$(hostname -I | awk '{print $1}'):7080#" .env
-          # The Backstage bundle, built in a container as the lab's Step 2 describes
-          docker run --rm -v "$PWD/backstage:/w" -w /w node:24 sh -c \
-            'node .yarn/releases/yarn-4.13.0.cjs install --immutable && node .yarn/releases/yarn-4.13.0.cjs tsc && node .yarn/releases/yarn-4.13.0.cjs build:backend'
           make build && make up
           make status
 
       - name: Install cookiecutter and run the labs
         run: |
           pipx install cookiecutter
+          git config --global user.name "Dojo Nightly"
+          git config --global user.email "nightly@example.com"
+          sudo mkdir -p /path/to && sudo ln -s "$GITHUB_WORKSPACE" /path/to/uFawkesDojo
           scripts/run-devx-labs.sh
+
+      # The White Belt practical, on the stacks the labs just used
+      - name: Run the White Belt practical
+        run: scripts/run-white-belt-practical.sh
 
       - name: Stack logs on failure
         if: failure()
@@ -192,7 +315,10 @@ jobs:
       - brown-belt-m14-lab-01
       - brown-belt-m15-lab-01
       - brown-belt-m16-lab-01
+      - white-belt-m03-lab-01
       - white-belt-devx-labs
+      - yellow-belt-m07-lab-01
+      - yellow-belt-m08-lab-01
     steps:
       - name: job-start
         run: |
@@ -209,7 +335,10 @@ jobs:
           BB14: ${{ needs.brown-belt-m14-lab-01.result }}
           BB15: ${{ needs.brown-belt-m15-lab-01.result }}
           BB16: ${{ needs.brown-belt-m16-lab-01.result }}
+          WB03: ${{ needs.white-belt-m03-lab-01.result }}
           WBDX: ${{ needs.white-belt-devx-labs.result }}
+          YB07: ${{ needs.yellow-belt-m07-lab-01.result }}
+          YB08: ${{ needs.yellow-belt-m08-lab-01.result }}
         run: |
           {
             echo "## Live Acceptance (Nightly)"
@@ -224,7 +353,10 @@ jobs:
             echo "| Brown Belt M14 Lab 01 — DORA Metrics Deep Dive | ${BB14} |"
             echo "| Brown Belt M15 Lab 01 — SLIs and SLOs (stack-only) | ${BB15} |"
             echo "| Brown Belt M16 Lab 01 — Incident Management (stack-only) | ${BB16} |"
-            echo "| White Belt M01, M03, M04 Labs — uFawkesDevX | ${WBDX} |"
+            echo "| White Belt M03 Lab 01 — Let Git Run Your App | ${WB03} |"
+            echo "| White Belt M01, M04 Labs and Practical — uFawkesDevX | ${WBDX} |"
+            echo "| Yellow Belt M07 Lab 01 — Make Security Findings Stop the Pipeline | ${YB07} |"
+            echo "| Yellow Belt M08 Lab 01 — One Image, From Build to Clean-up | ${YB08} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: job-finish

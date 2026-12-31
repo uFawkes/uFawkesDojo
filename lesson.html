@@ -15,6 +15,8 @@
         --border: #e5e7eb;
         --link: #4f46e5;
         --code-bg: #f9fafb;
+        --right: #15803d;
+        --wrong: #b91c1c;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -26,6 +28,8 @@
           --border: #4b5563;
           --link: #a5b4fc;
           --code-bg: #061723;
+          --right: #dcfce7;
+          --wrong: #fee2e2;
         }
       }
 
@@ -47,7 +51,9 @@
         color: var(--link);
       }
 
-      a:focus-visible {
+      a:focus-visible,
+      summary:focus-visible,
+      input:focus-visible {
         outline: 2px solid var(--link);
         outline-offset: 2px;
       }
@@ -165,6 +171,36 @@
         margin: 1rem 0;
       }
 
+      .lesson-card .quiz {
+        list-style: none;
+        margin-left: 0;
+      }
+
+      .quiz label {
+        display: block;
+        padding: 0.25rem 0;
+        cursor: pointer;
+      }
+
+      .quiz input {
+        accent-color: var(--link);
+        margin-right: 0.5rem;
+      }
+
+      .quiz-result {
+        display: block;
+        font-weight: 600;
+      }
+
+      .lesson-card details {
+        margin-bottom: 1rem;
+      }
+
+      .lesson-card summary {
+        color: var(--link);
+        cursor: pointer;
+      }
+
       .status {
         color: var(--ink);
         text-align: center;
@@ -194,6 +230,7 @@
       <div id="status" class="status">Loading lesson…</div>
     </div>
     <script>
+      const REPO = "https://github.com/uFawkes/uFawkesDojo";
       const params = new URLSearchParams(window.location.search);
       const src = params.get("src");
       const statusEl = document.getElementById("status");
@@ -204,10 +241,67 @@
         statusEl.innerHTML = message;
       }
 
+      // Lessons link to each other as files in the repository. Open those here instead: another
+      // lesson in this page, and anything else, such as a script, on GitHub.
+      function fixLinks() {
+        const site = new URL("./", window.location.href);
+        const lesson = new URL(src, site);
+        for (const link of cardEl.querySelectorAll("a[href]")) {
+          const href = link.getAttribute("href");
+          if (/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) continue;
+          const target = new URL(href, lesson);
+          const path = target.pathname.slice(site.pathname.length);
+          link.href = path.endsWith(".md")
+            ? `lesson.html?src=${path}${target.hash}`
+            : `${REPO}/${path.endsWith("/") ? "tree" : "blob"}/main/${path}`;
+        }
+      }
+
+      // The same heading names as on GitHub, so that a link to a part of a lesson works
+      function nameHeadings() {
+        for (const heading of cardEl.querySelectorAll("h1, h2, h3, h4")) {
+          heading.id = heading.textContent
+            .trim()
+            .toLowerCase()
+            .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+            .replace(/\s/g, "-");
+        }
+        const wanted = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (wanted) wanted.scrollIntoView();
+      }
+
+      // A quiz question is a list of options (A, B, C) with "Answer: B" folded away under it.
+      // Let the learner pick one first. Picking opens the answer.
+      function startQuizzes() {
+        for (const [number, answer] of [...cardEl.querySelectorAll("details")].entries()) {
+          const right = answer.textContent.match(/Answer: ([A-F])/)?.[1];
+          const options = answer.previousElementSibling;
+          if (!right || options?.tagName !== "UL") continue;
+          options.classList.add("quiz");
+          const result = document.createElement("output");
+          result.className = "quiz-result";
+          options.after(result);
+          for (const option of options.children) {
+            const picked = option.textContent.trim()[0];
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `question-${number}`;
+            input.addEventListener("change", () => {
+              result.textContent = picked === right ? "That's right." : `Not this one. The answer is ${right}.`;
+              result.style.color = picked === right ? "var(--right)" : "var(--wrong)";
+              answer.open = true;
+            });
+            label.append(input, ...option.childNodes);
+            option.append(label);
+          }
+        }
+      }
+
       if (!src || src.includes("..") || src.startsWith("/") || src.includes("://")) {
         showError("No valid lesson specified. <a href=\"index.html\">Return to the Dojo</a>.");
       } else {
-        sourceLink.href = `https://github.com/paruff/uFawkesDojo/blob/main/${src}`;
+        sourceLink.href = `${REPO}/blob/main/${src}`;
         fetch(src)
           .then((res) => {
             if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
@@ -215,14 +309,17 @@
           })
           .then((markdown) => {
             cardEl.innerHTML = marked.parse(markdown);
+            fixLinks();
+            startQuizzes();
             cardEl.hidden = false;
             statusEl.hidden = true;
+            nameHeadings();
             document.title = `Fawkes Dojo - ${src.split("/").pop()}`;
           })
           .catch((err) => {
             showError(
               `Could not load this lesson (${err.message}). ` +
-                `<a href="https://github.com/paruff/uFawkesDojo/blob/main/${src}" target="_blank" rel="noopener">View it on GitHub instead ↗</a>`,
+                `<a href="${REPO}/blob/main/${src}" target="_blank" rel="noopener">View it on GitHub instead ↗</a>`,
             );
           });
       }

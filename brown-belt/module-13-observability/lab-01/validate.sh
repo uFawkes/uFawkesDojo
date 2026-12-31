@@ -23,7 +23,7 @@ LOKI_URL="${LOKI_URL:-http://localhost:3100}"
 TEMPO_URL="${TEMPO_URL:-http://localhost:3200}"
 ALERTMANAGER_URL="${ALERTMANAGER_URL:-http://localhost:9093}"
 OTEL_URL="${OTEL_URL:-http://localhost:8888}"
-UF_OBS_DIR="${UF_OBS_DIR:-~/dojo-labs/uFawkesObs}"
+UF_OBS_DIR="${UF_OBS_DIR:-$HOME/dojo-labs/uFawkesObs}"
 
 # Grafana API credentials — anonymous access is disabled by design in
 # uFawkesObs (see SECURITY.md), so the datasource check authenticates.
@@ -95,7 +95,7 @@ check_prerequisites() {
   if [ ${#missing[@]} -eq 0 ]; then
     record_test "Prerequisites" "PASS" "curl, jq, git, make installed"
   else
-    record_test "Prerequisites" "FAIL" "Missing: ${missing[*]} — install jq (brew/apt), pip install cookiecutter"
+    record_test "Prerequisites" "FAIL" "Missing: ${missing[*]} — install them with brew or apt"
   fi
 }
 

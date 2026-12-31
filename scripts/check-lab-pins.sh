@@ -7,7 +7,7 @@
 #       exact ref (AC-007), so it tests what the lab tells students to run.
 #
 #   check-lab-pins.sh [root]
-#       For every lab under [root] (default: repo root), check that each tag its
+#       For every lab and belt practical under [root] (default: repo root), check that each tag its
 #       "Runs against" line names exists upstream (AC-006). Needs the network.
 #       A lab that labels itself "not released yet" or "not yet run for real" is
 #       a warning, not a failure: it says in plain words that its pin is ahead
@@ -57,6 +57,6 @@ while IFS= read -r file; do
       failed=1
     fi
   done < <(pairs "$line")
-done < <(find "$root" -path '*/lab-*/instructions.md' -not -path '*/node_modules/*' | sort)
+done < <(find "$root" \( -path '*/lab-*/instructions.md' -o -path '*/assessments/*/practical.md' \) -not -path '*/node_modules/*' | sort)
 
 exit "$failed"
