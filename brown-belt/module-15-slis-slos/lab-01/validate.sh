@@ -104,7 +104,7 @@ check_ufobs_services() {
     local container="${entry%%:*}"
     local label="${entry##*:}"
 
-    if docker ps --filter "name=^${container}$" --filter "status=running" --format '{{.Names}}' 2> /dev/null | grep -q "^${container}$"; then
+    if grep -q "^${container}$" <<< "$(docker ps --filter "name=^${container}$" --filter "status=running" --format '{{.Names}}' 2> /dev/null)"; then
       local health
       health=$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "${container}" 2> /dev/null || echo "none")
       if [ "$health" = "healthy" ] || [ "$health" = "none" ]; then
@@ -155,7 +155,7 @@ check_rules_loaded() {
   local groups missing=()
   groups=$(curl -s --max-time 10 "${PROMETHEUS_URL}/api/v1/rules" 2>&1 | jq -r '.data.groups[].name' 2>&1 || true)
   for g in dojo-sli-recording dojo-slo-error-budget dojo-slo-alerts; do
-    echo "$groups" | grep -qx "$g" || missing+=("$g")
+    grep -qx "$g" <<< "$groups" || missing+=("$g")
   done
 
   if [ ${#missing[@]} -eq 0 ]; then
@@ -199,7 +199,7 @@ check_slo_alerts() {
   local names
   names=$(curl -s --max-time 10 "${PROMETHEUS_URL}/api/v1/rules?type=alert" 2>&1 | jq -r '.data.groups[].rules[].name' 2>&1 || true)
 
-  if echo "$names" | grep -qx "DojoAvailabilityFastBurn" && echo "$names" | grep -qx "DojoAvailabilitySlowBurn"; then
+  if grep -qx "DojoAvailabilityFastBurn" <<< "$names" && grep -qx "DojoAvailabilitySlowBurn" <<< "$names"; then
     record_test "SLO Alerts" "PASS" "DojoAvailabilityFastBurn and DojoAvailabilitySlowBurn are loaded"
   else
     record_test "SLO Alerts" "FAIL" "Burn rate alerts not found — check dojo-slo-rules.yml and reload Prometheus"

@@ -67,8 +67,8 @@ check_cmd() {
 
 check_container() {
   local name="$1"
-  # Filter in docker, not grep -q: under pipefail grep exiting early can SIGPIPE docker (AF-24).
-  if docker ps --filter "name=^${name}$" --format '{{.Names}}' | grep -q .; then
+  # Read docker from a here-string: under pipefail, grep -q exiting early can SIGPIPE a pipe (AF-24).
+  if grep -q . <<< "$(docker ps --filter "name=^${name}$" --format '{{.Names}}')"; then
     log_ok "Stack: $name container is running"
     return 0
   else

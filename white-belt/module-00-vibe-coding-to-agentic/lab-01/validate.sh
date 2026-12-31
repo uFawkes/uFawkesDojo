@@ -61,7 +61,7 @@ cd "${LAB_DIR}" || exit 1
 
 # ── 2. Pinned CDE image ──────────────────────────────────────────────────
 image="$(grep -E '^\s*"image"' .devcontainer/devcontainer.json 2> /dev/null | head -1)"
-if echo "${image}" | grep -qE 'ghcr\.io/paruff/fawkes-space:2\.0\.0(@sha256:[0-9a-f]{64})?"'; then
+if grep -qE 'ghcr\.io/paruff/fawkes-space:2\.0\.0(@sha256:[0-9a-f]{64})?"' <<< "${image}"; then
   log_ok "CDE image is pinned: $(echo "${image}" | sed -E 's/.*"image": *"([^"]+)".*/\1/')"
 else
   log_fail "CDE image is not pinned to fawkes-space 2.0.0 (found: ${image:-no image line}) → Step 2: restore it with git checkout -- .devcontainer/devcontainer.json"
@@ -114,7 +114,7 @@ if [ -f "${FEATURE}/spec.md" ] && [ -f "${FEATURE}/plan.md" ]; then
     strategy="$(sed -n '/^## Verification Strategy/,$p' "${FEATURE}/plan.md")"
     missing=""
     for r in ${reqs}; do
-      echo "${strategy}" | grep -q "${r}" || missing="${missing} ${r}"
+      grep -q "${r}" <<< "${strategy}" || missing="${missing} ${r}"
     done
     if [ -z "${missing}" ]; then
       log_ok "Every requirement in spec.md has a row in the plan's Verification Strategy"

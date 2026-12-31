@@ -25,7 +25,7 @@ check_tools() {
 check_history() {
   local commits
   commits=$(git -C "$REPO" rev-list --count main 2> /dev/null || echo 0)
-  if [ "$commits" -ge 5 ] && git -C "$REPO" log main --format=%s | grep -q '^Revert '; then
+  if [ "$commits" -ge 5 ] && grep -q '^Revert ' <<< "$(git -C "$REPO" log main --format=%s)"; then
     record_test "History" "PASS" "$commits commits in the shared repository, with a revert among them"
   else
     record_test "History" "FAIL" "expected 5 or more pushed commits and a revert, found $commits: redo Steps 3 to 6, and push"

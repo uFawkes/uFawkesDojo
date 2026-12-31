@@ -19,7 +19,7 @@ stop() {
 }
 
 has_own_history || stop "${APP_DIR} has no Git history of its own yet: finish Task 1 first"
-if git -C "$APP_DIR" log --format=%s | grep -qxF "$SUBJECT"; then
+if grep -qxF "$SUBJECT" <<< "$(git -C "$APP_DIR" log --format=%s)"; then
   stop "Sam's change is already in ${APP}: release it"
 fi
 [ -z "$(git -C "$APP_DIR" status --porcelain)" ] || stop "${APP} has changes you haven't committed: commit them first"

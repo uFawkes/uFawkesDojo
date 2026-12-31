@@ -22,5 +22,6 @@ which runs the tools that aren't hooks (doctor, agent gate, triage,
 | Every hook runs in CI or says why not   | `bash scripts/shift-left.sh check-shift-left-parity` (also a hook): every hook in CI or listed    |
 | CI's two stages pass                     | Both stages run locally as Pre-flight runs them (`SKIP` from `.shift-left.yml`), then CI |
 | The checks actually run in a clone      | `make doctor`                                                                             |
+| A newer linter's findings are fixed, not silenced | `shellcheck` and `shfmt` pass on all files; the lab checks print the same with stubbed `docker` and `curl`, before and after |
 | One Pipe release, no unreleased pin     | `grep -rn "uFawkesPipe" .github/workflows .pre-commit-config.yaml` names only v3.1.2       |
 | Nothing slips back                       | uFawkes.dev's `/status/` matrix, rebuilt daily                                            |

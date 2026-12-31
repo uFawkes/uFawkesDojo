@@ -106,7 +106,7 @@ check_ufobs_services() {
     local container="${entry%%:*}"
     local label="${entry##*:}"
 
-    if docker ps --filter "name=^${container}$" --filter "status=running" --format '{{.Names}}' 2> /dev/null | grep -q "^${container}$"; then
+    if grep -q "^${container}$" <<< "$(docker ps --filter "name=^${container}$" --filter "status=running" --format '{{.Names}}' 2> /dev/null)"; then
       local health
       health=$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "${container}" 2> /dev/null || echo "none")
       if [ "$health" = "healthy" ] || [ "$health" = "none" ]; then
@@ -135,7 +135,7 @@ check_alert_pipeline() {
   rules=$(curl -s --max-time 10 "${PROMETHEUS_URL}/api/v1/rules?type=alert" 2>&1 | jq -r '.data.groups[].rules[].name' 2>&1 || true)
   am_code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "${ALERTMANAGER_URL}/api/v2/status" 2>&1 || echo "000")
 
-  if echo "$rules" | grep -qx "ServiceDown" && [ "$am_code" = "200" ]; then
+  if grep -qx "ServiceDown" <<< "$rules" && [ "$am_code" = "200" ]; then
     record_test "Alert Pipeline" "PASS" "ServiceDown rule is loaded and Alertmanager answers"
   else
     record_test "Alert Pipeline" "FAIL" "ServiceDown loaded? $(echo "$rules" | grep -cx ServiceDown); Alertmanager HTTP $am_code"
