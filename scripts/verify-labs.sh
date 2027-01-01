@@ -124,9 +124,9 @@ emit_lab_02_events() {
     (cd "$ai_dir" && GITHUB_REPOSITORY=your-name/dojo-lab CI_PIPELINE_URL="$ci_url/$n" \
       DORA_INGESTION_URL=http://localhost:8088 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 \
       bash scripts/emit-dora-event.sh deploy-marker --status success --environment production) || {
-      echo "verify-labs: could not emit Lab 02's event from $ai_dir (needs a uFawkesAI checkout at the tag the lab pins)" >&2
-      return 0 # the lab's own self-check then fails and says what is missing
-    }
+        echo "verify-labs: could not emit Lab 02's event from $ai_dir (needs a uFawkesAI checkout at the tag the lab pins)" >&2
+        return 0 # the lab's own self-check then fails and says what is missing
+      }
   done
 }
 

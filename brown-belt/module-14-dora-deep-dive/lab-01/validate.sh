@@ -122,7 +122,7 @@ check_ufobs_services() {
     local container="${entry%%:*}"
     local label="${entry##*:}"
 
-    if docker ps --filter "name=^${container}$" --filter "status=running" --format '{{.Names}}' 2> /dev/null | grep -q "^${container}$"; then
+    if grep -q "^${container}$" <<< "$(docker ps --filter "name=^${container}$" --filter "status=running" --format '{{.Names}}' 2> /dev/null)"; then
       local health
       # {{if .State.Health}} keeps containers without a healthcheck (tempo,
       # otel-collector) at "none"; the bare .State.Health.Status template

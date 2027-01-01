@@ -73,7 +73,7 @@ check_notes() {
 check_environment_history() {
   local commits
   commits=$(git -C "$REPO" rev-list --count main 2> /dev/null || echo 0)
-  if [ "$commits" -ge 3 ] && git -C "$REPO" log main --format=%s | grep -q '^Revert '; then
+  if [ "$commits" -ge 3 ] && grep -q '^Revert ' <<< "$(git -C "$REPO" log main --format=%s)"; then
     record_test "Environment history" "PASS" "$commits commits in ${REPO}, with a revert among them"
   else
     record_test "Environment history" "FAIL" "expected 3 or more pushed commits and a revert in ${REPO}, found $commits: do Task 4"

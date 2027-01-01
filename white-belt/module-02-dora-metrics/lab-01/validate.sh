@@ -52,8 +52,8 @@ check_prerequisites() {
 
 check_container_running() {
   local label="$1" container_name="$2"
-  if docker ps --filter "name=^${container_name}\$" --filter "status=running" \
-    --format '{{.Names}}' 2> /dev/null | grep -q "^${container_name}\$"; then
+  if grep -q "^${container_name}\$" <<< "$(docker ps --filter "name=^${container_name}\$" \
+    --filter "status=running" --format '{{.Names}}' 2> /dev/null)"; then
     record_test "Stack" "PASS" "$label container ($container_name) is running"
   else
     record_test "Stack" "FAIL" \
@@ -69,7 +69,7 @@ check_dora_api_health() {
   body=$(cat /tmp/dora-health-body 2> /dev/null || echo "")
   rm -f /tmp/dora-health-body
 
-  if [ "$http_code" = "200" ] && echo "$body" | grep -q "queue_depth"; then
+  if [ "$http_code" = "200" ] && grep -q "queue_depth" <<< "$body"; then
     record_test "dora-api Health" "PASS" "reachable at ${DORA_API_URL}, response: $body"
   else
     record_test "dora-api Health" "FAIL" \
@@ -87,8 +87,8 @@ check_dora_metrics() {
     --max-time 5 "${DORA_API_URL}/metrics" 2> /dev/null || echo "000")
 
   # An empty /metrics body means no event was ever recorded (AF-16).
-  if [ "$http_code" = "200" ] && curl -s --max-time 5 "${DORA_API_URL}/metrics" 2> /dev/null \
-    | grep -q '^dora_deployment_frequency_per_week'; then
+  if [ "$http_code" = "200" ] && grep -q '^dora_deployment_frequency_per_week' \
+    <<< "$(curl -s --max-time 5 "${DORA_API_URL}/metrics" 2> /dev/null)"; then
     record_test "DORA Compute" "PASS" \
       "dora-api exposes DORA metrics at ${DORA_API_URL}/metrics (compute runs in-process)"
   elif [ "$http_code" = "200" ]; then

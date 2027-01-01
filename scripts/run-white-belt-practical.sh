@@ -24,7 +24,7 @@ must_fail() {
     echo "FAIL the check passed, although $1" >&2
     return 1
   fi
-  grep -F "[✗]" <<< "$out" | grep -qF -- "$2" || {
+  grep -qF -- "$2" <<< "$(grep -F "[✗]" <<< "$out")" || {
     echo "FAIL the check didn't mention '$2', although $1:" >&2
     echo "$out" >&2
     return 1
